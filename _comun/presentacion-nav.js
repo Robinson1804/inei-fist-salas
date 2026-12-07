@@ -17,6 +17,7 @@
       font: 700 14px 'Public Sans', sans-serif; color: #fff; background: #143F6B; border: 0; border-radius: 4px; text-decoration: none; white-space: nowrap; }
     .pres-menu:hover, .pestanas a.pres-menu:hover { background: #0590D3; color: #fff; }
     .pres-menu svg { width: 16px; height: 16px; }
+    .cab .marca .pres-aviso { margin-left: 16px; }
     .pres-aviso { align-self: center; margin-right: 12px; padding: 4px 10px; font: 700 12px 'Public Sans', sans-serif; color: #5C4A00;
       background: #FFF6DB; border: 1px solid #E9D48A; border-radius: 4px; white-space: nowrap; }
     html.pres-ajuste, html.pres-ajuste body { width: 100vw; height: 100vh; overflow: hidden; background: #DDE3EA; }
@@ -39,7 +40,9 @@
       a.href = P.archivos[i]; a.dataset.pres = i;
       if (i + 1 === P.vista) a.setAttribute('aria-current', 'page');
     });
-    nav.prepend(menu(), aviso());
+    nav.prepend(menu());
+    const marca = document.querySelector('.cab .marca');
+    if (marca) marca.append(aviso()); else nav.prepend(aviso());
   } else {
     // Vistas sin pestañas (versión celular): barra propia arriba
     const barra = document.createElement('nav'); barra.className = 'pres-barra';
