@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>01-DIS · V5 Consulta territorial</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/peru-geo.js"></script>
+<script src="../_comun/sala.js"></script>
+<script src="datos-discapacidad.js"></script>
+<script src="datos-v2v5.js"></script>
+<style>
+  .cuerpo.con-pregunta { grid-template-rows: auto 1fr; }
+  .pregunta { grid-template-columns: auto 1fr auto; }
+  .buscar { display: flex; align-items: center; gap: 10px; font: 700 13px 'Montserrat'; color: var(--marino); text-transform: uppercase; white-space: nowrap; }
+  .buscar .caja { font: 600 15px 'Public Sans'; text-transform: none; color: var(--texto); border: 2px solid var(--marino); border-radius: var(--r); padding: 7px 14px; min-width: 300px; }
+  .buscar .caja::before { content: '⌕ '; color: var(--suave); }
+  .sup { display: grid; grid-template-columns: 300px 1fr; gap: 12px; flex: 0 0 auto; }
+  .ubic { display: flex; flex-direction: column; }
+  #mapa { flex: none; display: flex; align-items: center; justify-content: center; padding: 6px; min-height: 0; height: 222px; }
+  #mapa svg { height: 100%; }
+  .ubic .pie-m { white-space: nowrap; font: 600 12px 'Public Sans'; color: var(--suave); padding: 6px 14px 10px; text-align: center; }
+  .tipos { padding: 10px 18px; display: grid; gap: 8px; align-content: center; flex: 1; }
+  .tipos .f { grid-template-columns: 240px 1fr 80px 70px; font-size: 16px; }
+  .tipos .t { height: 18px; }
+  .tipos .p { text-align: right; color: var(--suave); font-weight: 600; }
+  .der { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto 1fr; gap: 12px; min-height: 0; height: 100%; }
+  .der .kpi:last-child .cuerpo-kpi { align-items: stretch; }
+  .der .ancho { grid-column: 1 / -1; }
+  .cmp { display: grid; gap: 7px; width: 100%; }
+  .cmp .f { display: grid; grid-template-columns: 130px 1fr 70px; align-items: center; gap: 10px; font: 600 14px 'Public Sans'; }
+  .cmp .t { height: 16px; background: #EEF1F5; border-radius: 2px; overflow: hidden; }
+  .cmp .t i { display: block; height: 100%; }
+  .cmp .v { text-align: right; font-weight: 800; }
+  .sec2 { font: 500 13px/1.35 'Public Sans'; color: var(--suave); }
+  .tri { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+  .tri > div { padding: 2px 14px; } .tri > div + div { border-left: 1px solid var(--linea); }
+  .tri .rot { font: 700 14px/1.3 'Public Sans'; color: var(--texto); min-height: 36px; }
+  .tri b { display: block; font: 800 36px 'Montserrat'; color: var(--marino); margin: 4px 0; }
+  .vacio { width: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font: 700 14px/1.4 'Public Sans'; color: #3D4652;
+    background: repeating-linear-gradient(135deg, #F4F6F9 0 10px, #E9EDF2 10px 20px); border: 1px dashed #9AA4B2; border-radius: 4px; padding: 16px; }
+  table.rk td { padding: 5px 12px; }
+  .chip.s1 { background: #DCEBF7; color: #0B1B33; } .chip.s2 { background: #9CC8EA; color: #0B1B33; } .chip.s3 { background: #4F9BD6; color: #fff; } .chip.s4 { background: #1F6FB2; color: #fff; } .chip.s5 { background: #143F6B; color: #fff; } table.rk tr.sel td { background: #EAF2FA !important; font-weight: 700; }
+  .poco { font: 700 11px 'Public Sans'; color: #7A5600; background: #FFF4D6; border: 1px solid #F2C230; border-radius: 3px; padding: 1px 5px; margin-left: 6px; }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div class="pregunta" id="preg"></div>
+    <section class="col">
+      <div class="sup">
+        <div class="panel ubic">
+          <div class="banda">Ubicación <small>Amazonas</small></div>
+          <div id="mapa"></div>
+          <div class="pie-m" id="pieM"></div>
+        </div>
+        <div class="panel">
+          <div class="banda">Por tipo de dificultad <small>personas · % de las PcD del distrito</small></div>
+          <div class="barras tipos" id="tipos"></div>
+        </div>
+      </div>
+      <div class="panel" style="flex:1">
+        <div class="banda">Distritos de la provincia de Chachapoyas <small>ordenados por prevalencia oficial · umbral amplio a la derecha</small></div>
+        <table class="rk"><thead><tr><th>Distrito</th><th class="n">Población 5+</th><th class="n">PcD</th><th>Prevalencia oficial</th><th class="n">Amplia</th><th class="n">2+ tipos</th></tr></thead><tbody id="rank"></tbody></table>
+      </div>
+    </section>
+    <section class="der">
+      <div class="kpi">
+        <div class="banda">Personas con discapacidad</div>
+        <div class="cuerpo-kpi" style="flex-direction:column;align-items:flex-start;gap:4px">
+          <div class="cifra m" id="kE"></div>
+          <div class="sec"><b id="kEn"></b> de <span id="kPob"></span> personas de 5+</div>
+          <div class="sec2" id="kA"></div>
+        </div>
+      </div>
+      <div class="kpi">
+        <div class="banda">Con 2 o más tipos</div>
+        <div class="cuerpo-kpi" style="flex-direction:column;align-items:flex-start;gap:4px">
+          <div class="cifra m" id="k2"></div>
+          <div class="sec" id="k2s"></div>
+        </div>
+      </div>
+      <div class="kpi ancho">
+        <div class="banda celeste">Comparación · prevalencia oficial <small>amplia entre paréntesis</small></div>
+        <div class="cuerpo-kpi"><div class="cmp" id="cmp"></div></div>
+      </div>
+      <div class="kpi ancho">
+        <div class="banda gris">Condiciones de las PcD en el distrito <small>Censo 2025 · umbral oficial</small></div>
+        <div class="cuerpo-kpi" style="padding:12px 0"><div class="tri" id="tri"></div></div>
+      </div>
+      <div class="kpi ancho">
+        <div class="banda">Atención del Estado en el distrito <small>RNPCD · certificados · Contigo</small></div>
+        <div class="cuerpo-kpi" style="flex-direction:column;align-items:stretch;justify-content:center;gap:10px">
+          <div class="vacio" style="flex:1;flex-direction:column;gap:6px"><span>Por convenio · CONADIS, MINSA y MIDIS</span><span style="font-weight:500">Inscritos RNPCD, certificados y usuarios de Contigo por distrito de residencia: sin datos abiertos</span></div>
+          <div class="sec2" id="reg"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+const D = window.DATOS_DISC, V = window.DATOS_V2V5, F = V.ficha, { fmt, pct, clase } = Sala;
+Sala.marco({
+  titulo: 'Consulta territorial', sub: 'Ficha de discapacidad por distrito · ejemplo: Chachapoyas (Amazonas)',
+  corte: '15 jul 2026 (Censo 2025)', actualizacion: '07 dic 2026', fuente: 'INEI · CPV 2025 (REDATAM)', frecuencia: 'Censal (decenal)',
+  tablero: '01', vista: 5, territorio: ['Perú', 'Amazonas', 'Chachapoyas', 'Chachapoyas'], periodo: 'Censo 2025', estado: 'real',
+  pie: ['Conteos &lt;10 suprimidos. «Pocos casos»: menos de 1 000 habitantes de 5+ o menos de 20 PcD.', '2017 y 2025 usan preguntas distintas: no se compara el nivel.', 'Descargar ficha (PDF) · datos (CSV)'],
+});
+const ESC = Sala.SEQ([3, 5, 7, 10], v => fmt(v) + ' %');  // prevalencia: un solo tono (no es desempeño)
+const pE = 100 * F.e / F.pob, pA = 100 * F.a / F.pob, am = D.agg['01'], nac = D.nac;
+Sala.pregunta(document.getElementById('preg'), '¿Cómo está mi distrito?',
+  `En <b>Chachapoyas</b>, <b>${fmt(F.e)}</b> personas (${pct(pE)}) tienen discapacidad: por debajo de Amazonas (${pct(100 * am.e / am.pob)}) y cerca del promedio nacional (${pct(100 * nac.e / nac.pob)}).`);
+document.getElementById('preg').insertAdjacentHTML('beforeend', `<div class="buscar">Distrito <span class="caja">Chachapoyas · 010101</span></div>`);
+
+{ const pa = 100 * am.e / am.pob; const c = ESC.find(e => pa < e.hasta); document.getElementById('pieM').innerHTML = `Amazonas: <b style="color:var(--texto)">${pct(pa)}</b> (rango ${c.texto})`; }
+Sala.mapa(document.getElementById('mapa'), { nivel: 'u26', valor: u => u === '01' ? 100 * am.e / am.pob : null, escala: ESC });
+
+const T = [['caminar', 'Caminar o subir escaleras'], ['ver', 'Ver'], ['oir', 'Oír'], ['recordar', 'Recordar o concentrarse'], ['brazos_manos', 'Usar brazos y manos'], ['relacionarse', 'Relacionarse'], ['hablar', 'Hablar o comunicarse']];
+const mx = Math.max(...Object.values(F.tipos));
+document.getElementById('tipos').innerHTML = T.map(([k, t]) => `<div class="f"><span>${t}</span><div class="t"><i style="width:${100 * F.tipos[k] / mx}%"></i></div><span class="v">${fmt(F.tipos[k])}</span><span class="p">${pct(100 * F.tipos[k] / F.e, 0)}</span></div>`).join('');
+
+const tit = s => s.toLowerCase().replace(/(^|\s|-)(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/ (De|Del|La|Las|Los|Y)\b/g, w => w.toLowerCase());
+const sup = n => Sala.suprimido(n, Sala.SUPR_SENSIBLE);
+const filas = Object.entries(D.dist).filter(([u]) => u.startsWith('0101')).map(([u, r]) => ({ u, pob: r[0], e: r[1], a: r[2], p: 100 * r[1] / r[0], pa: 100 * r[2] / r[0] })).sort((x, y) => y.p - x.p);
+const sel = filas.findIndex(f => f.u === '010101');
+const NV = 13, vis = filas.slice(0, NV); if (sel >= NV) vis.push(filas[sel]);
+document.getElementById('rank').innerHTML = vis.map(f => {
+  const poco = f.pob < 1000 || f.e < 20 ? '<span class="poco">pocos casos</span>' : '';
+  return `<tr class="${f.u === '010101' ? 'sel' : ''}"><td class="dist">${tit(D.nombres[f.u][0])}${poco}</td><td class="n">${fmt(f.pob)}</td><td class="n">${sup(f.e) ? '&lt;10' : fmt(f.e)}</td><td class="c">${sup(f.e) ? '—' : Sala.barraCelda(f.p, 25, pct(f.p), f.u === '010101' ? '#0590D3' : '#1F6FB2')}</td><td class="n">${sup(f.e) ? '—' : pct(f.pa)}</td><td class="n">${sup(V.dist2[f.u][0]) ? '&lt;10' : fmt(V.dist2[f.u][0])}</td></tr>`;
+}).join('');
+// 2+ tipos solo disponible por distrito en el CSV de umbrales: se muestra para el distrito seleccionado
+
+document.getElementById('kE').innerHTML = fmt(pE, 1) + '<small> %</small>';
+document.getElementById('kEn').textContent = fmt(F.e); document.getElementById('kPob').textContent = fmt(F.pob);
+document.getElementById('kA').innerHTML = `Amplio (poca dificultad o más): <b>${fmt(F.a)}</b> · ${pct(pA)}`;
+document.getElementById('k2').textContent = fmt(F.e2);
+document.getElementById('k2s').innerHTML = `${pct(100 * F.e2 / F.e, 1)} de las PcD del distrito<br><span class="sec2">Amplio: ${fmt(F.a2)}</span>`;
+const C = [['Chachapoyas', pE, pA, '#143F6B'], ['Amazonas', 100 * am.e / am.pob, 100 * am.a / am.pob, '#4F9BD6'], ['Perú', 100 * nac.e / nac.pob, 100 * nac.a / nac.pob, '#9CC8EA']];
+document.getElementById('cmp').innerHTML = C.map(([t, e, a, c]) => `<div class="f"><span>${t}</span><div class="t"><i style="width:${100 * e / 8}%;background:${c}"></i></div><span class="v">${pct(e)} <span style="color:var(--suave);font-weight:600">(${fmt(a, 1)})</span></span></div>`).join('');
+document.getElementById('cmp').querySelectorAll('.f').forEach(f => f.style.gridTemplateColumns = '130px 1fr 120px');
+document.getElementById('tri').innerHTML = [['Hogares con al menos una PcD', F.hogares, 'hogares'], ['PcD de 15+ que no saben leer ni escribir', F.analf, 'personas'], ['PcD que usan internet, celular o computadora', F.tic, 'personas']]
+  .map(([t, [n, p], u]) => `<div><div class="rot">${t}</div><b>${fmt(p, 1)} %</b><span class="sec2">${fmt(n)} ${u}</span></div>`).join('');
+const ratioAm = 100 * V.rnpcdStock['01'] / am.e;
+document.getElementById('reg').innerHTML = `Dato regional (Amazonas): inscritos RNPCD ${fmt(V.rnpcdStock['01'])} (31 oct 2026) / PcD censadas = <b>${pct(ratioAm, 1)}</b> · no es cobertura.`;
+</script>
+<script>window.PRES={"tablero":"01","nombre":"Discapacidad","vista":5,"archivos":["01-poblacion-discapacidad.html","02-tipos-perfiles.html","03-como-viven.html","04-brecha-atencion.html","05-consulta-territorial.html","06-metodologia.html"],"titulos":["Población con discapacidad","Tipos y perfiles","Cómo viven","Brecha de atención","Consulta territorial","Metodología"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

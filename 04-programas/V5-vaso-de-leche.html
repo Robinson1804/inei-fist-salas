@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es" data-anon="1">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>04-Programas · V5 Vaso de Leche</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/sala.js"></script>
+<script src="../_comun/peru-geo.js"></script>
+<script src="datos-04.js"></script>
+<style>
+  .izq { display: grid; grid-template-columns: 360px 1fr; gap: 12px; min-height: 0; }
+  table.rk td.dist { white-space: normal; line-height: 1.2; }
+  table.rk { table-layout: auto; }
+  .der { display: grid; grid-template-rows: auto auto 1fr; gap: 12px; min-height: 0; }
+  .mapa1 { flex: 1; display: flex; align-items: center; justify-content: center; padding: 8px; min-height: 0; }
+  .mapa1 svg { height: 100%; max-width: 100%; }
+  .leyenda { flex-direction: column; align-items: flex-start; padding: 10px 16px; }
+  .k4 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .k { background: #fff; border: 1px solid var(--linea); border-left: 5px solid var(--marino); border-radius: var(--r); padding: 9px 13px; }
+  .k .p { font: 700 12px 'Montserrat'; color: var(--marino); text-transform: uppercase; letter-spacing: .4px; }
+  .k .c { font: 800 32px/1.15 'Montserrat'; color: var(--marino); }
+  .k .s { font: 500 13px/1.3 'Public Sans'; color: var(--suave); }
+  .k .s b { color: var(--texto); }
+  table.rk td { padding: 4px 10px; font-size: 13.5px; }
+  table.rk th { padding: 7px 10px; font-size: 11.5px; }
+  .al { display: inline-block; font: 700 11px 'Public Sans'; padding: 2px 6px; border-radius: 9px; margin-right: 4px; white-space: nowrap; }
+  .al.cob, .al.gasto, .al.ejec, .al.padron, .al.ctl { background: #E7ECF3; color: #143F6B; }
+  .mas { font: 500 12.5px 'Public Sans'; color: var(--suave); padding: 7px 12px; border-top: 1px solid var(--linea); }
+  .alertas .f { display: grid; grid-template-columns: 26px 1fr 190px 62px; gap: 10px; align-items: center; padding: 7px 14px; border-bottom: 1px solid #E8EBF0; font: 500 14px/1.3 'Public Sans'; }
+  .alertas .f b.n { font: 800 20px 'Montserrat'; color: var(--marino); text-align: right; }
+  .alertas .t { height: 14px; background: #EEF1F5; border-radius: 2px; overflow: hidden; }
+  .alertas .t i { display: block; height: 100%; }
+  .alertas small { display: block; color: var(--suave); font-size: 12px; }
+  .cgr { padding: 10px 16px; font: 500 14px/1.45 'Public Sans'; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; }
+  .cgr .c { font: 800 34px 'Montserrat'; color: var(--marino); }
+  .conv { margin: 0 16px 12px; padding: 8px 12px; border: 1px dashed #9AA4B2; border-radius: 3px; background: repeating-linear-gradient(135deg, #F6F7F9 0 8px, #EEF1F5 8px 16px); font: 500 13px/1.4 'Public Sans'; }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div id="preg"></div>
+    <section class="izq">
+      <div class="panel">
+        <div class="banda">Alertas por municipalidad</div>
+        <div class="mapa1" id="mapa"></div>
+        <div class="leyenda" id="ley"></div>
+      </div>
+      <div class="panel">
+        <div class="banda">Municipalidades con 2 o más alertas <small>45 · orden: alertas, informes de control, cobertura</small></div>
+        <table class="rk" id="tab"></table>
+        <div class="mas" id="mas"></div>
+      </div>
+    </section>
+
+    <section class="der">
+      <div class="k4">
+        <div class="k"><div class="p">Beneficiarios declarados</div><div class="c">1 908 411</div><div class="s"><b>1 139 670</b> de 0 a 6 años · RENAMU, 31-dic-2025</div></div>
+        <div class="k"><div class="p">Cobertura aparente 0-6</div><div class="c">38,3 %</div><div class="s">declarados ÷ <b>2 974 917</b> niños censados de 0-6</div></div>
+        <div class="k"><div class="p">Transferido 2026</div><div class="c">S/ 495,3 M</div><div class="s">ejecución <b>83,2 %</b> (devengado S/&nbsp;473,4&nbsp;M de S/&nbsp;569,2&nbsp;M)</div></div>
+        <div class="k"><div class="p">Gasto por beneficiario</div><div class="c">S/ 267</div><div class="s">mediana municipal · 90 % entre <b>S/ 128 y S/ 504</b></div></div>
+      </div>
+      <div class="panel">
+        <div class="banda">Las cinco alertas <small>municipalidades que la cumplen · umbrales del piloto</small></div>
+        <div class="alertas" id="al"></div>
+      </div>
+      <div class="panel">
+        <div class="banda gris">Control y padrón</div>
+        <div class="cgr">
+          <div class="c">2 757</div><div>informes de control sobre el PVL publicados en <b>2024-2026</b> (Contraloría); <b>57</b> de ellos señalan responsabilidad. Cruce por nombre con la municipalidad: 5 142 de los 5 199 informes de 2016-2026.</div>
+        </div>
+        <div class="conv"><span class="tag previsto">Por convenio</span> Padrón vigente por tipo de beneficiario (2025-II y 2026-I): está en el Sistema PVL del MIDIS, con acceso restringido. Raciones atendidas solo en 1 057 municipalidades (Contraloría, IC 003-2026).</div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+const F = Sala.fmt, D = window.D04;
+const ANON = document.documentElement.dataset.anon === '1';
+Sala.pregunta(document.getElementById('preg'), '¿Qué municipalidades tienen datos del Vaso de Leche que hay que verificar?',
+  '<b>504</b> de las <b>1 891</b> municipalidades tienen al menos una alerta. En <b>339</b>, los niños de 0-6 declarados como beneficiarios superan a los censados (en <b>158</b>, por más del 20 %).');
+Sala.marco({
+  titulo: 'Vaso de Leche: alertas municipales', sub: ANON ? 'Programa del Vaso de Leche · beneficiarios, gasto, padrón y control municipal (anónimo)' : 'Programa del Vaso de Leche · beneficiarios, gasto, padrón y control por municipalidad',
+  corte: '6 dic 2026 · benef. 31 dic 2025', actualizacion: '07 dic 2026', fuente: 'RENAMU · MEF · MIDIS · CGR · Censo', frecuencia: 'Diaria · anual',
+  tablero: '04', vista: 5, territorio: ['Perú'], periodo: '2026', estado: 'preliminar', version: ANON ? 'Final v7 · anónima' : 'Final v7',
+  pie: ['<b>Alertas para verificar, no acusaciones.</b>', 'Beneficiarios autodeclarados (RENAMU 2026) frente a gasto 2026.', 'Población censada 0-6, sin omisión: por eso se reporta también > 120 %.'],
+});
+
+let ESC;
+if (ANON) {
+  // Por región: % de municipalidades con al menos 1 alerta (no identifica municipalidades)
+  const tot = {}, con = {};
+  for (const [ub, n] of Object.entries(D.pvl_dist)) { const u = Sala.unidadDe(ub); tot[u] = (tot[u] || 0) + 1; if (n > 0) con[u] = (con[u] || 0) + 1; }
+  const pc = Object.fromEntries(Object.keys(tot).map(u => [u, 100 * (con[u] || 0) / tot[u]]));
+  ESC = Sala.SEQ([15, 25, 35, 45], v => v + ' %');
+  document.querySelector('#mapa').previousElementSibling.textContent = '% con alertas, por región';
+  Sala.mapa(document.getElementById('mapa'), { nivel: 'u26', valor: c => pc[c] ?? null, escala: ESC });
+  Sala.leyenda(document.getElementById('ley'), ESC, null);
+} else {
+  ESC = [{ hasta: 1, color: 's1', texto: 'Sin alertas · 1 387' }, { hasta: 2, color: 's3', texto: '1 alerta · 459' },
+         { hasta: 3, color: 's4', texto: '2 alertas · 44' }, { hasta: Infinity, color: 's5', texto: '3 alertas · 1' }];
+  Sala.mapa(document.getElementById('mapa'), { nivel: 'dist', valor: c => D.pvl_dist[c] ?? null, escala: ESC });
+  Sala.leyenda(document.getElementById('ley'), ESC, 'Sin municipalidad ejecutora o sin dato');
+}
+
+const ET = { cobertura_mayor_100: ['cob', '1 Cob.'], gasto_atipico: ['gasto', '2 Gasto'], ejecucion_baja: ['ejec', '3 Ejec.'],
+             no_cumplio_padron: ['padron', '4 Padrón'], informe_con_responsabilidad: ['ctl', '5 Control'] };
+const letra = i => { let s = ''; i++; while (i > 0) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+const N = 20, L = D.pvl_lista;
+const nombre = m => m.startsWith('Provincial De ') ? m.slice(14).replace(/ De /g, ' de ') + ' (prov.)' : m.replace(/^Distrital De /, '').replace(/ De /g, ' de ').replace(/ La /g, ' la ');
+const rc = v => v === null ? '—' : v < 100 ? '< 100 %' : v < 150 ? '100-150 %' : '≥ 150 %', rg = v => v === null ? '—' : v < 100 ? '< 100' : v < 300 ? '100-300' : '≥ 300', ri = v => v === 0 ? '0' : v < 5 ? '1-4' : '5 o más';
+document.getElementById('tab').innerHTML = '<thead><tr><th>#</th><th>Municipalidad</th>' + (ANON ? '' : '<th>Región</th>') + '<th>Alertas</th><th class="n">Cob. 0-6</th><th class="n">S/ benef.</th><th class="n">Inf. 24-26</th></tr></thead><tbody>'
+  + L.slice(0, N).map((r, i) => `<tr><td>${i + 1}</td><td class="dist">${ANON ? 'Municipalidad ' + letra(i) : nombre(r.muni)}</td>${ANON ? '' : `<td>${r.dep}</td>`}`
+    + `<td>${r.alertas.map(a => `<span class="al ${ET[a][0]}">${ET[a][1]}</span>`).join('')}</td>`
+    + (ANON ? `<td class="n">${rc(r.cob)}</td><td class="n">${rg(r.gasto)}</td><td class="n">${ri(r.inf)}</td></tr>` : `<td class="n">${r.cob === null ? '—' : Sala.pct(r.cob, 0)}</td><td class="n">${r.gasto === null ? '—' : F(r.gasto)}</td><td class="n">${r.inf}</td></tr>`)).join('') + '</tbody>';
+document.getElementById('mas').innerHTML = `Y <b>${L.length - N}</b> más con 2 alertas. Números = alertas del panel derecho; en 4 casos las alertas 2 y 3 vienen del mismo hecho (gasto casi nulo). `
+  + (ANON ? 'Versión anónima: sin nombres ni región; cifras en rangos.' : '«Niños 0-6 declarados > censados: verificar padrón».');
+
+const AL = [['Cobertura aparente 0-6 > 100 %', 'posible sobrerregistro del padrón · > 120 %: 158', 339, '#143F6B'],
+            ['Gasto por beneficiario atípico', '> 3 o < 0,3 veces la mediana de su provincia', 26, '#143F6B'],
+            ['Ejecución < 50 % al 6-dic', 'umbral propuesto, por validar', 38, '#143F6B'],
+            ['No envió el padrón 2025-I', 'MIDIS, reporte de cumplimiento', 78, '#143F6B'],
+            ['Informe de control con responsabilidad', 'publicado 2023-2026 · Contraloría', 69, '#143F6B']];
+document.getElementById('al').innerHTML = AL.map(([t, s, n, c], i) => `<div class="f"><span class="al ${['cob','gasto','ejec','padron','ctl'][i]}" style="margin:0">${i + 1}</span><div>${t}<small>${s}</small></div>`
+  + `<div class="t"><i style="width:${100 * n / 339}%;background:${c}"></i></div><b class="n">${F(n)}</b></div>`).join('');
+</script>
+<script>window.PRES={"tablero":"04","nombre":"Programas sociales","vista":5,"archivos":["V1-resumen-social.html","V2-cobertura.html","V3-bonos.html","V4-focalizacion.html","V5-vaso-de-leche.html","V6-ejecucion.html","V7-metodologia.html"],"titulos":["Resumen social","Cobertura por programa","Bonos","Focalización","Vaso de Leche (anónima)","Ejecución presupuestal","Metodología"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

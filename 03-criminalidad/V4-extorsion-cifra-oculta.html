@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>03-Criminalidad · V4 Extorsión y cifra oculta</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/sala.js"></script>
+<style>
+  .kfila { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .kpi .cuerpo-kpi { padding: 10px 14px; gap: 12px; }
+  .kpi .cifra { font-size: 40px; }
+  .kpi .sec { font-size: 13px; }
+  .grafico { flex: 1; min-height: 0; padding: 6px 14px 8px; display: flex; flex-direction: column; }
+  .grafico .lienzo { flex: 1; min-height: 0; position: relative; }
+  .grafico .lienzo svg { position: absolute; inset: 0; display: block; }
+  .ley2 { display: flex; flex-wrap: wrap; gap: 4px 20px; font: 600 13px 'Public Sans'; padding: 4px 0 0 58px; }
+  .ley2 span { display: inline-flex; align-items: center; gap: 7px; }
+  .ley2 i { display: inline-block; width: 22px; border-top: 4px solid; }
+  .ley2 i.h { width: 12px; height: 12px; border-radius: 50%; border: 2.5px solid; background: #fff; }
+  .abajo { height: 236px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .barras { padding: 12px 16px; }
+  .barras .f { grid-template-columns: 190px 1fr 80px; font-size: 14px; }
+  .barras .t { height: 16px; }
+  .nota { font: 12px/1.35 'Public Sans'; color: var(--suave); padding: 0 16px 10px; }
+  .der { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+  .eb { flex: 1; padding: 12px 18px; display: grid; gap: 12px; align-content: space-evenly; }
+  .eb .p { display: grid; grid-template-columns: 210px 1fr 96px; align-items: center; gap: 12px; }
+  .eb .p b { display: block; font: 700 15px 'Public Sans'; }
+  .eb .p span { font: 12px 'Public Sans'; color: var(--suave); }
+  .eb .t { height: 30px; background: #EEF1F5; border-radius: 3px; overflow: hidden; }
+  .eb .t i { display: block; height: 100%; }
+  .eb .n { text-align: right; font: 800 22px 'Montserrat'; color: var(--marino); }
+  table.at td, table.at th { text-align: right; } table.at td:first-child, table.at th:first-child { text-align: left; }
+  table.at td { font-size: 15px; padding: 7px 14px; }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div id="preg"></div>
+    <section class="col">
+      <div class="kfila">
+        <div class="kpi"><div class="banda">Víctimas · ENAPRES</div><div class="cuerpo-kpi"><div class="cifra">1,2<small> %</small></div><div class="sec">extorsión, abr–set 2026<br>meta 2026: <b>0,75 %</b></div></div></div>
+        <div class="kpi"><div class="banda gris">Cifra oculta</div><div class="cuerpo-kpi"><div class="cifra">82,2<small> %</small></div><div class="sec"><b>no denunció</b><br>todos los delitos, abr–set 2026</div></div></div>
+        <div class="kpi"><div class="banda">PNP · 2025</div><div class="cuerpo-kpi"><div class="cifra m">26 728</div><div class="sec">denuncias<br>2026: <b>17 978</b>*</div></div></div>
+        <div class="kpi"><div class="banda celeste">Fiscalía · 2025</div><div class="cuerpo-kpi"><div class="cifra m">27 584</div><div class="sec">delitos denunciados<br>2026: <b>19 894</b>*</div></div></div>
+      </div>
+      <div class="panel" style="flex:1">
+        <div class="banda">Extorsión denunciada, 2019–2026 <small>PNP (denuncias SIDPOL) y Ministerio Público (delitos denunciados)</small></div>
+        <div class="grafico"><div class="lienzo" id="serie"></div>
+          <div class="ley2"><span><i style="border-color:#143F6B"></i>PNP · denuncias SIDPOL</span><span><i style="border-color:#0590D3"></i>Ministerio Público · art. 200</span><span><i class="h" style="border-color:#5B6675"></i>2026 ene–oct: parcial, sin línea</span></div>
+        </div>
+      </div>
+      <div class="abajo">
+        <div class="panel">
+          <div class="banda">Denuncias PNP por unidad, 2025 <small>las 3 mayores · IT CEIC p. 9–10</small></div>
+          <div class="barras" id="b1"></div>
+          <div class="nota">Las otras 23 unidades: calculable desde el CSV SIDPOL por distrito y mes (datosabiertos, a oct-2026).</div>
+        </div>
+        <div class="panel">
+          <div class="banda celeste">Fiscalía por distrito fiscal <small>ene–jun 2026 · top 5</small></div>
+          <div class="barras" id="b2"></div>
+          <div class="nota">Los 5 suman el 53,3 % del país. Fuente: nota del MP, 18 jul 2026.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="der">
+      <div class="panel" style="flex:1">
+        <div class="banda">Del delito a la cárcel · extorsión <small>orden de magnitud, no el mismo grupo de casos</small></div>
+        <div class="eb" id="eb"></div>
+        <div class="nota">Cada etapa tiene su periodo y su unidad. El seguimiento caso por caso (denuncia → carpeta → sentencia) requiere convenio PNP–MP–PJ–INPE.</div>
+      </div>
+      <div class="panel">
+        <div class="banda gris">Atentados al transporte por extorsión <small>Lima Metropolitana y Callao · MP</small></div>
+        <table class="rk at"><thead><tr><th>Periodo</th><th>Fallecidos</th><th>Lesionados</th></tr></thead>
+          <tbody><tr><td>ago–dic 2024</td><td>18</td><td>13</td></tr><tr><td>2025</td><td>77</td><td>63</td></tr><tr><td>ene–may 2026</td><td>57</td><td>55</td></tr><tr><td><b>Total</b></td><td><b>152</b></td><td><b>131</b></td></tr></tbody></table>
+        <div class="nota" style="padding-top:8px">Boletín del MP, corte 31 may 2026: monitoreo de prensa verificado con la matriz de muertes del IML.</div>
+      </div>
+      <div class="kpi">
+        <div class="banda gris">Denuncia de la extorsión <span class="tag previsto">Calculable</span></div>
+        <div class="cuerpo-kpi" style="flex-direction:column;align-items:flex-start;gap:6px"><div class="sec" style="font-size:14px">El informe ENAPRES no publica qué parte de las víctimas de extorsión denuncia. <b>Se calcula con los microdatos ENAPRES 2025</b> (módulo de seguridad ciudadana, código 2074), abiertos. Nunca se muestra como 0 mientras tanto.</div></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+const F = Sala.fmt;
+Sala.marco({
+  titulo: 'Extorsión: denuncia y cifra oculta', sub: 'Lo denunciado ante la PNP y la Fiscalía frente a lo que declaran las víctimas (ENAPRES)',
+  corte: 'Oct 2026 · ENAPRES set 2026', actualizacion: '07 dic 2026', fuente: 'PNP · MP · INEI · PJ · INPE', frecuencia: 'Mensual (ENAPRES: semestre móvil)',
+  tablero: '03', vista: 4, territorio: ['Perú'], periodo: '2019–2026', estado: 'real', version: 'Final v6',
+  pie: ['* 2026: enero a octubre.', 'PNP 2026: nueva definición sin chantaje ni tentativa (corte de serie).', 'ENAPRES: población urbana 15+.', 'Igual periodo: PNP, Tableau al 31 oct 2026; MP, INEI y nota MP 18 jul 2026.'],
+});
+Sala.pregunta(document.getElementById('preg'), '¿Cuánta extorsión no se denuncia?',
+  'La extorsión denunciada se multiplicó por siete desde 2019 (PNP: <b>3 705 → 26 728</b>). Aun así, <b>8 de cada 10</b> víctimas de algún delito no denuncian, y en 2025 hubo apenas <b>316 condenas</b> por extorsión entre enero y setiembre.');
+document.fonts.ready.then(() => {
+  // Serie 2019–2025 + 2026 parcial (hueco, sin línea)
+  const el = document.getElementById('serie'), W = el.clientWidth, H = el.clientHeight, pl = 58, pr = 40, pt = 20, pb = 28;
+  const A = ['2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026*'];
+  const pnp = [3705, 2689, 4539, 16066, 22320, 21915, 26728], mp = [3917, 2305, 4119, 11642, 21247, 21746, 27584];
+  const max = 30000, x = i => pl + i * (W - pl - pr) / 7, y = v => pt + (H - pt - pb) * (1 - v / max);
+  let g = '';
+  for (let t = 0; t <= max; t += 10000) g += `<line x1="${pl}" x2="${W - pr}" y1="${y(t)}" y2="${y(t)}" stroke="#E8EBF0"/><text x="${pl - 8}" y="${y(t) + 4}" text-anchor="end" font-size="12" fill="#5B6675">${F(t)}</text>`;
+  A.forEach((a, i) => g += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="13" font-weight="600" fill="#3D4652">${a}</text>`);
+  const rx = (x(6) + x(7)) / 2;
+  g += `<line x1="${rx}" x2="${rx}" y1="${pt}" y2="${H - pb}" stroke="#5B6675" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${rx - 6}" y="${y(1500)}" text-anchor="end" font-size="12" font-weight="700" fill="#3D4652" paint-order="stroke" stroke="#fff" stroke-width="4">2026: PNP cambia la definición</text>`;
+  const ln = (d, c, w) => `<path d="${d.map((v, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(v)).join('')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  g += ln(mp, '#0590D3', 3.5) + ln(pnp, '#143F6B', 4.5);
+  const lab = (v, i, c, dy) => `<text x="${x(i)}" y="${y(v) + dy}" text-anchor="middle" font-size="13" font-weight="800" fill="${c}" paint-order="stroke" stroke="#fff" stroke-width="4">${F(v)}</text>`;
+  pnp.forEach((v, i) => { g += `<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="#143F6B"/>` + lab(v, i, '#143F6B', v >= mp[i] ? -12 : 22); });
+  mp.forEach((v, i) => { g += `<circle cx="${x(i)}" cy="${y(v)}" r="4.5" fill="#0590D3"/>` + lab(v, i, '#0379B3', v > pnp[i] ? -12 : 22); });
+  g += `<circle cx="${x(7) - 12}" cy="${y(17978)}" r="7" fill="#fff" stroke="#143F6B" stroke-width="3"/><text x="${x(7) - 24}" y="${y(17978) + 5}" text-anchor="end" font-size="13" font-weight="800" fill="#143F6B">17 978</text>`;
+  g += `<circle cx="${x(7) + 12}" cy="${y(19894)}" r="7" fill="#fff" stroke="#0590D3" stroke-width="3"/><text x="${x(7) + 12}" y="${y(19894) - 14}" text-anchor="middle" font-size="13" font-weight="800" fill="#0379B3">19 894</text>`;
+  { const bw = 330, bh = 78, bx = x(0) + 10, by = y(28500);
+  g += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="3" fill="#fff" stroke="#D5DAE1"/>`
+    + `<text x="${bx + 10}" y="${by + 19}" font-size="12" font-weight="800" fill="#143F6B">2026 frente a igual periodo 2025</text>`
+    + `<text x="${bx + 10}" y="${by + 39}" font-size="12" fill="#1C2430">PNP ene–oct: 23 221 → 17 549 · <tspan font-weight="800">−24,4 %</tspan>*</text>`
+    + `<text x="${bx + 10}" y="${by + 58}" font-size="12" fill="#1C2430">MP ene–jun: 14 206 → 11 946 · <tspan font-weight="800">−15,9 %</tspan></text>`
+    + `<text x="${bx + 10}" y="${by + 73}" font-size="10.5" fill="#5B6675">* nueva definición PNP 2026: la caída no es comparable</text>`; }
+  el.innerHTML = `<svg width="${W}" height="${H}" font-family="Public Sans">${g}</svg>`;
+
+  const bar = (rows, max, col) => rows.map(r => `<div class="f"><span>${r[0]}</span><div class="t"><i style="width:${100 * r[1] / max}%;background:${col}"></i></div><span class="v">${F(r[1])}</span></div>`).join('');
+  document.getElementById('b1').innerHTML = bar([['Lima Metropolitana', 11192], ['La Libertad', 4400], ['Piura', 2842]], 11192, '#143F6B');
+  document.getElementById('b2').innerHTML = bar([['Lima Este', 1638], ['La Libertad', 1435], ['Lima Centro', 1309], ['Lima Norte', 1163], ['Lima Sur', 1155]], 1638, '#0590D3');
+
+  const E = [['Denuncias PNP', '2025 · SIDPOL', 26728, '#143F6B'], ['Delitos denunciados al MP', '2025 · art. 200', 27584, '#0590D3'],
+    ['Internos por extorsión', 'INPE · stock a set 2026 (659 sentenciados)', 1717, '#6B7684'], ['Personas condenadas', 'PJ · ene–set 2025', 316, '#3D4652']];
+  document.getElementById('eb').innerHTML = E.map(e => `<div class="p"><div><b>${e[0]}</b><span>${e[1]}</span></div><div class="t"><i style="width:${Math.max(1.2, 100 * e[2] / 27584)}%;background:${e[3]}"></i></div><div class="n">${F(e[2])}</div></div>`).join('');
+});
+</script>
+<script>window.PRES={"tablero":"03","nombre":"Criminalidad","vista":4,"archivos":["V1-resumen-metas.html","V2-homicidios-conciliados.html","V3-mapa-territorial.html","V4-extorsion-cifra-oculta.html","V5-otros-delitos.html","V6-confianza-metodo.html"],"titulos":["Resumen de seguridad","Homicidios conciliados","Mapa territorial","Extorsión y cifra oculta","Otros delitos","Confianza y método"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

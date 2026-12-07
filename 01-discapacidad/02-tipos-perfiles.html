@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>01-DIS · V2 Tipos y perfiles</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/peru-geo.js"></script>
+<script src="../_comun/sala.js"></script>
+<script src="datos-discapacidad.js"></script>
+<script src="datos-v2v5.js"></script>
+<style>
+  .cuerpo.con-pregunta { grid-template-rows: auto 1fr; }
+  .der { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto 1fr; gap: 12px; min-height: 0; height: 100%; }
+  .der .ancho { grid-column: 1 / -1; }
+  .pregunta .umb { display: flex; align-items: center; gap: 10px; font: 700 13px 'Montserrat'; color: var(--marino); text-transform: uppercase; white-space: nowrap; }
+  .pregunta { grid-template-columns: auto 1fr auto; }
+  .seg { display: flex; border: 1px solid var(--linea); border-radius: var(--r); overflow: hidden; font: 600 13px 'Public Sans'; text-transform: none; }
+  .seg span { padding: 6px 12px; color: var(--suave); } .seg span.on { background: var(--marino); color: #fff; }
+  /* Barras dobles por tipo */
+  .dob { display: grid; gap: 10px; padding: 12px 18px; flex: 1; align-content: center; }
+  .dob .f { display: grid; grid-template-columns: 230px 1fr 132px; align-items: center; gap: 12px; font: 500 15px 'Public Sans'; }
+  .dob .bb { display: grid; gap: 3px; }
+  .dob .bb .t { height: 13px; background: #EEF1F5; border-radius: 2px; overflow: hidden; }
+  .dob .bb .t i { display: block; height: 100%; }
+  .dob .v { text-align: right; font: 700 15px 'Public Sans'; color: var(--marino); }
+  .dob .v span { color: #0379B3; font-weight: 600; }
+  .ley2 { display: flex; gap: 18px; font: 600 13px 'Public Sans'; padding: 0 18px 10px; color: var(--suave); }
+  .ley2 i { display: inline-block; width: 14px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: middle; }
+  /* Pirámide */
+  .pir { display: grid; grid-template-rows: repeat(17, 1fr); gap: 2px; padding: 8px 18px 4px; flex: 1; min-height: 0; }
+  .pir .f { display: grid; grid-template-columns: 1fr 62px 1fr; align-items: center; gap: 6px; font: 600 11.5px 'Public Sans'; min-height: 0; }
+  .pir .h, .pir .m { display: flex; align-items: center; gap: 5px; height: 100%; }
+  .pir .h { justify-content: flex-end; } .pir .h i, .pir .m i { display: block; height: 78%; border-radius: 1px; }
+  .pir .h i { background: #143F6B; } .pir .m i { background: #0590D3; }
+  .pir .g { text-align: center; color: var(--suave); }
+  .pir b { font: 700 11.5px 'Public Sans'; color: var(--texto); min-width: 30px; }
+  .pir .h b { text-align: right; }
+  .pirley { display: flex; justify-content: space-between; padding: 0 18px 8px; font: 700 13px 'Public Sans'; }
+  .pirley .hh { color: #143F6B; } .pirley .mm { color: #0379B3; }
+  .duo2 { display: flex; justify-content: space-around; width: 100%; }
+  .duo2 > div { text-align: center; }
+  .rot { font: 700 15px 'Public Sans'; color: var(--marino); margin-bottom: 4px; }
+  .sec2 { font: 500 13px/1.35 'Public Sans'; color: var(--suave); }
+  .grandes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; }
+  .grandes div { text-align: center; border: 1px solid #E8EBF0; border-radius: 4px; padding: 14px 2px; }
+  .grandes small { display:block; }
+  .grandes b { display: block; font: 800 26px 'Montserrat'; color: var(--marino); }
+  .grandes small { font: 600 12px 'Public Sans'; color: var(--suave); }
+  .grandes .on { background: #EAF2FA; border-color: #9CC8EA; }
+  #mult .f { grid-template-columns: 110px 1fr 92px; font-size: 15px; }
+  #mult .t { height: 14px; }
+  #mult { gap: 6px; }
+  #edadN .f { grid-template-columns: 120px 1fr 110px 70px; font-size: 16px; }
+  #edadN .t { height: 20px; }
+  #edadN { gap: 7px; }
+  #edadN .p { text-align: right; color: var(--suave); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div class="pregunta" id="preg"></div>
+    <section class="col">
+      <div class="panel" style="flex:0 0 auto">
+        <div class="banda">Por tipo de dificultad <small>% de la población de 5 y más años</small></div>
+        <div class="dob" id="dob"></div>
+        <div class="ley2"><span><i style="background:#143F6B"></i>Oficial (mucha dificultad o no puede)</span><span><i style="background:#9CC8EA"></i>Amplio (poca dificultad o más)</span><span style="margin-left:auto">Una persona puede tener más de un tipo</span></div>
+      </div>
+      <div class="panel" style="flex:1">
+        <div class="banda">Pirámide · % con discapacidad por edad y sexo <small>umbral oficial · grupos quinquenales</small></div>
+        <div class="pirley"><span class="hh">◀ Hombres</span><span class="mm">Mujeres ▶</span></div>
+        <div class="pir" id="pir"></div>
+      </div>
+    </section>
+    <section class="der">
+      <div class="kpi">
+        <div class="banda">Sexo</div>
+        <div class="cuerpo-kpi"><div class="duo2">
+          <div><div class="rot">Hombres</div><div class="cifra m" id="kH"></div><div class="sec2" id="kHs"></div></div>
+          <div><div class="rot">Mujeres</div><div class="cifra m" id="kM"></div><div class="sec2" id="kMs"></div></div>
+        </div></div>
+      </div>
+      <div class="kpi">
+        <div class="banda gris">Urbano y rural · 2025</div>
+        <div class="cuerpo-kpi"><div class="duo2">
+          <div><div class="rot">Urbano 2025</div><div class="cifra m" id="kU"></div><div class="sec2" id="kUs"></div></div>
+          <div><div class="rot">Rural 2025</div><div class="cifra m" id="kR"></div><div class="sec2" id="kRs"></div></div>
+        </div></div>
+      </div>
+      <div class="kpi ancho">
+        <div class="banda celeste">Por grandes grupos de edad <small>% oficial · amplio debajo</small></div>
+        <div class="cuerpo-kpi"><div class="grandes" id="grandes"></div></div>
+      </div>
+      <div class="kpi">
+        <div class="banda">Número de tipos por persona</div>
+        <div class="cuerpo-kpi" style="flex-direction:column;align-items:stretch;justify-content:center"><div class="barras" id="mult"></div>
+          <div class="sec2" id="multNota" style="margin-top:8px"></div></div>
+      </div>
+      <div class="kpi">
+        <div class="banda">Severidad extrema</div>
+        <div class="cuerpo-kpi" style="flex-direction:column;align-items:flex-start;justify-content:center">
+          <div class="cifra m" id="kNP"></div>
+          <div class="sec"><b id="kNPp"></b> de la población de 5+ <b>no puede</b> realizar al menos una de las 7 actividades</div>
+        </div>
+      </div>
+      <div class="kpi ancho">
+        <div class="banda">¿Dónde están las personas? · PcD por grupo de edad <small>personas · umbral oficial</small></div>
+        <div class="cuerpo-kpi" style="flex-direction:column;align-items:stretch;justify-content:center"><div class="barras" id="edadN"></div>
+          <div class="sec2" style="margin-top:10px"><b>6 de cada 10</b> personas con discapacidad tienen 60 años o más.</div></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+const D = window.DATOS_DISC, V = window.DATOS_V2V5, { fmt, pct } = Sala;
+const P = D.nac.pob;
+Sala.pregunta(document.getElementById('preg'), '¿Qué tipo de dificultad, a qué edad, en qué sexo y dónde?',
+  `<b>Caminar</b> y <b>ver</b> son las dificultades más frecuentes. La discapacidad se concentra después de los 60 años (<b>20,5 %</b>), es algo mayor en mujeres y más alta en el área rural.`);
+document.getElementById('preg').insertAdjacentHTML('beforeend', `<div class="umb">Umbral <div class="seg"><span class="on">Oficial</span><span>Amplio</span></div></div>`);
+
+const T = [['caminar', 'Caminar o subir escaleras'], ['ver', 'Ver, incluso con lentes'], ['oir', 'Oír, incluso con audífono'], ['brazos_manos', 'Usar brazos y manos'], ['recordar', 'Recordar o concentrarse'], ['relacionarse', 'Relacionarse con los demás'], ['hablar', 'Hablar o comunicarse']];
+const mxA = Math.max(...T.map(([k]) => V.tiposA[k])) / P * 100;
+document.getElementById('dob').innerHTML = T.map(([k, t]) => {
+  const e = 100 * D.tipos[k] / P, a = 100 * V.tiposA[k] / P;
+  return `<div class="f"><span>${t}</span><div class="bb"><div class="t"><i style="width:${100 * e / mxA}%;background:#143F6B"></i></div><div class="t"><i style="width:${100 * a / mxA}%;background:#9CC8EA"></i></div></div><span class="v">${pct(e, 2)} <span>· ${pct(a, 2)}</span></span></div>`;
+}).join('');
+
+V.piramide.forEach(r => r.g = r.g.replace('–más', '+'));
+const grupos = [...new Set(V.piramide.map(r => r.g))].reverse();
+const mx = Math.max(...V.piramide.map(r => r.e));
+document.getElementById('pir').innerHTML = grupos.map(g => {
+  const h = V.piramide.find(r => r.g === g && r.s === 'H').e, m = V.piramide.find(r => r.g === g && r.s === 'M').e;
+  return `<div class="f"><div class="h"><b>${fmt(h, 1)}</b><i style="width:${86 * h / mx}%"></i></div><div class="g">${g}</div><div class="m"><i style="width:${86 * m / mx}%"></i><b>${fmt(m, 1)}</b></div></div>`;
+}).join('');
+
+const sx = (k, id) => { const [p, e, a] = V.sexo[k]; document.getElementById(id).innerHTML = fmt(100 * e / p, 1) + '<small> %</small>'; document.getElementById(id + 's').innerHTML = `<b>${fmt(e)}</b> personas<br>amplio ${pct(100 * a / p)}`; };
+sx('H', 'kH'); sx('M', 'kM');
+const ar = (k, id) => { const [p, e] = D.area[k]; document.getElementById(id).innerHTML = fmt(100 * e / p, 1) + '<small> %</small>'; document.getElementById(id + 's').innerHTML = `<b>${fmt(e)}</b> personas<br>amplio ${pct(100 * V.areaA[k] / p)}`; };
+ar('URBANA', 'kU'); ar('RURAL', 'kR');
+document.getElementById('grandes').innerHTML = V.edadGrande.map(([g, e, a], i) => `<div class="${i === 4 ? 'on' : ''}"><small>${g} años</small><b>${fmt(e, 1)} %</b><small>${fmt(a, 1)} %</small></div>`).join('');
+
+const M = V.multiple, m4 = M['4'] + M['5'] + M['6'] + M['7'];
+const MF = [['1 tipo', M['1']], ['2 tipos', M['2']], ['3 tipos', M['3']], ['4 a 7 tipos', m4]];
+const mm = Math.max(...MF.map(x => x[1]));
+document.getElementById('mult').innerHTML = MF.map(([t, v]) => `<div class="f"><span>${t}</span><div class="t"><i style="width:${100 * v / mm}%;background:#1F6FB2"></i></div><span class="v">${fmt(v)}</span></div>`).join('');
+document.getElementById('multNota').innerHTML = `<b>${fmt(D.nac.e2)}</b> personas tienen 2 o más tipos (${pct(100 * D.nac.e2 / D.nac.e)} de las PcD)`;
+document.getElementById('edadN').innerHTML = V.edadGrandeN.map(([g, e]) => `<div class="f"><span>${g} años</span><div class="t"><i style="width:${100 * e / 993252}%"></i></div><span class="v">${fmt(e)}</span><span class="p">${pct(100 * e / D.nac.e, 1)}</span></div>`).join('');
+const NP = Object.values(V.nopuede).reduce((s, v) => s + v, 0);
+document.getElementById('kNP').textContent = fmt(NP);
+document.getElementById('kNPp').textContent = pct(100 * NP / P, 1);
+
+Sala.marco({
+  titulo: 'Tipos y perfiles de la discapacidad', sub: 'Personas de 5 y más años con dificultad permanente, según tipo, edad, sexo y área',
+  corte: '15 jul 2026 (Censo 2025)', actualizacion: '07 dic 2026', fuente: 'INEI · CPV 2025 (REDATAM)', frecuencia: 'Censal (decenal)',
+  tablero: '01', vista: 2, territorio: ['Perú', 'Todos los departamentos'], periodo: 'Censo 2025', estado: 'real',
+  pie: ['Los % por tipo no suman el total (5,3 %): una persona puede tener varios tipos.', 'Grado leve = «poca dificultad».', 'Área urbana: centros poblados de 2 000+ habitantes.', '2017 y 2025 usan preguntas distintas: no se compara el nivel.'],
+});
+</script>
+<script>window.PRES={"tablero":"01","nombre":"Discapacidad","vista":2,"archivos":["01-poblacion-discapacidad.html","02-tipos-perfiles.html","03-como-viven.html","04-brecha-atencion.html","05-consulta-territorial.html","06-metodologia.html"],"titulos":["Población con discapacidad","Tipos y perfiles","Cómo viven","Brecha de atención","Consulta territorial","Metodología"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

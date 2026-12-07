@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="lamina" content="390x844 scroll">
+<title>05-PCM · V4 Portada en celular</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/sala.js"></script>
+<style>
+  html, body { width: 390px; height: auto; background: var(--pared); }
+  .movil { width: 390px; }
+  .top { background: #fff; border-bottom: 4px solid var(--marino); padding: 10px 14px; display: flex; align-items: center; gap: 10px; }
+  .top img { height: 40px; }
+  .top h1 { font: 800 17px/1.15 'Montserrat'; color: var(--marino); text-transform: uppercase; }
+  .top p { font: 12px 'Public Sans'; color: var(--suave); }
+  .sec { padding: 12px 14px 4px; font: 700 12px 'Montserrat'; color: var(--marino); text-transform: uppercase; letter-spacing: .4px; display: flex; justify-content: space-between; }
+  .sec a { font: 600 13px 'Public Sans'; color: #0379B3; text-transform: none; letter-spacing: 0; }
+  .nac { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 14px; }
+  .nac div { background: #fff; border: 1px solid var(--linea); border-top: 4px solid var(--marino); border-radius: var(--r); padding: 8px 10px; }
+  .nac b { display: block; font: 800 22px/1.1 'Montserrat'; color: var(--marino); }
+  .nac span { font: 12px/1.3 'Public Sans'; color: var(--suave); }
+  .alerta { margin: 0 14px 6px; background: #fff; border: 1px solid var(--linea); border-left: 5px solid var(--naranja); border-radius: 3px; padding: 8px 10px; font: 13px/1.35 'Public Sans'; }
+  .alerta b { display: block; }
+  .orden { display: flex; gap: 6px; padding: 0 14px 6px; }
+  .orden span { flex: 1; text-align: center; min-height: 44px; display: grid; place-items: center; border: 1px solid var(--linea); border-radius: 4px; font: 700 13px 'Public Sans'; color: var(--suave); background: #fff; }
+  .orden span.on { background: var(--marino); color: #fff; border-color: var(--marino); }
+  ul.lista { list-style: none; margin: 0 14px 14px; background: #fff; border: 1px solid var(--linea); border-radius: var(--r); }
+  ul.lista li { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; padding: 9px 12px; min-height: 56px; border-top: 1px solid #EDF0F4; align-items: center; }
+  ul.lista li:first-child { border-top: 0; }
+  .nom { font: 700 15px 'Public Sans'; color: var(--texto); }
+  .nom small { display: block; font: 12px 'Public Sans'; color: var(--suave); font-weight: 400; }
+  .gen { font: 700 12.5px 'Public Sans'; padding: 4px 10px; border-radius: 3px; white-space: nowrap; color: #0B1B33; }
+  .chips { grid-column: 1 / -1; display: flex; gap: 5px; }
+  .chips span { font: 700 11.5px 'Public Sans'; padding: 2px 7px; border-radius: 3px; color: #0B1B33; }
+  .rojo { background: var(--rojo); color: #fff !important; } .naranja { background: var(--naranja); } .amarillo { background: var(--amarillo); } .verde { background: var(--verde); } .gris { background: #E4E7EC; color: #4A5462 !important; border: 1px dashed #A9B1BD; }
+  .chips .tag { margin-left: auto; font-size: 11px; padding: 2px 6px; }
+  .pie-m b { color: var(--texto); }
+  .pie-m { padding: 10px 14px 18px; font: 12px/1.4 'Public Sans'; color: var(--suave); }
+</style>
+</head>
+<body>
+<div class="movil">
+  <div class="top"><img src="../_comun/logo-inei.png" alt="INEI"><div><h1>Monitoreo integral PCM</h1><p>26 territorios · 4 tableros · act. 07 dic 2026</p></div></div>
+  <div class="sec">Cifras nacionales</div>
+  <div class="nac">
+    <div><b>1 637 090</b><span>personas con discapacidad (5,3 %) · Censo 2025</span></div>
+    <div style="border-top-color:#0379B3"><b style="color:#6B7684">—</b><span>bajo aviso naranja o rojo · <span class="tag previsto">Previsto</span></span></div>
+    <div style="border-top-color:#6B7684"><b>10,1</b><span>homicidios por 100 mil (2024) · meta 8,5</span></div>
+    <div><b>1 de 2</b><span>bonos FEN con norma publicada (07 dic)</span></div>
+  </div>
+  <div class="sec">Alertas del día <a>Ver todas (5) ›</a></div>
+  <div class="alerta" style="border-left-color:var(--rojo)"><b>Aviso SENAMHI n.° 501 · nivel extremo</b>Costa norte y sierra · 06 al 08 dic · 89 provincias</div>
+  <div class="alerta"><b>Bono anunciado sin norma</b>S/ 500 a damnificados (S/ 200: DU 021-2026)</div>
+  <div class="alerta" style="border-left-color:var(--rojo)"><b>Piura pasa a rojo en El Niño <span class="tag previsto">ejemplo</span></b>Ejemplo de la regla "paso a rojo"</div>
+  <div class="sec">Territorios <span style="font-weight:600;text-transform:none;color:var(--suave)">F y P: colores de ejemplo</span></div>
+  <div class="orden"><span class="on">Peor estado primero</span><span>Orden oficial</span></div>
+  <ul class="lista" id="lista"></ul>
+  <div class="pie-m"><span class="tag prelim">Preliminar</span> D = Discapacidad · F = El Niño · C = Criminalidad · P = Programas. Cada estado lleva ícono y palabra. Toca un territorio para abrir su ficha.<br><br><b>Fuentes:</b> D: Censo 2025 (INEI) y RNPCD (CONADIS, 31 oct 2026) · F: aviso SENAMHI n.° 501 (emitido 04 dic) · C: tasa de homicidios 2024 (CEIC/INEI) · P: DU 021-2026 (06 dic). Estados F, P y general: <b>ejemplo</b>.<br><b>Fecha de corte:</b> 07 dic 2026.</div>
+</div>
+<script>
+const U = [['01','Amazonas'],['02','Áncash'],['03','Apurímac'],['04','Arequipa'],['05','Ayacucho'],['06','Cajamarca'],['07','Callao'],['08','Cusco'],['09','Huancavelica'],['10','Huánuco'],['11','Ica'],['12','Junín'],['13','La Libertad'],['14','Lambayeque'],['LM','Lima Metropolitana'],['LP','Lima Provincias'],['16','Loreto'],['17','Madre de Dios'],['18','Moquegua'],['19','Pasco'],['20','Piura'],['21','Puno'],['22','San Martín'],['23','Tacna'],['24','Tumbes'],['25','Ucayali']];
+// Mismos estados de EJEMPLO que la portada V1
+const EJ = { f: 'vavavnavvaavnravaavgrvavra', p: 'nnrvagvanrrnvvvagrvnavgavn' };
+// C real: tasa de homicidios 2024 (CEIC/INEI)
+const H24 = [7.0, 9.1, 4.9, 8.5, 4.3, 4.9, 20.3, 6.7, 4.8, 5.8, 13.5, 6.0, 16.1, 5.4, 11.8, 15.8, 3.4, 17.8, 8.5, 13.2, 8.3, 11.5, 4.9, 4.8, 18.0, 8.8];
+const kH = v => v <= 8.5 ? 'v' : v <= 10.1 ? 'a' : v <= 15 ? 'n' : 'r';
+const N = { v: ['verde', '✓', 'Adecuado'], a: ['amarillo', '!', 'Atención'], n: ['naranja', '▲', 'Alerta'], r: ['rojo', '●', 'Crítico'], g: ['gris', '–', 'Sin dato'] };
+const orden = 'gvanr';
+const filas = U.map(([c, nom], i) => {
+  const s = [EJ.f[i], kH(H24[i]), EJ.p[i]];
+  const peor = s.reduce((a, b) => orden.indexOf(b) > orden.indexOf(a) ? b : a, 'g');
+  return { nom, s, peor, h: H24[i] };
+}).sort((a, b) => orden.indexOf(b.peor) - orden.indexOf(a.peor));
+document.getElementById('lista').innerHTML = filas.map(f => `<li><span class="nom">${f.nom}<small>C: homicidios 2024 · ${Sala.fmt(f.h, 1)}</small></span><span class="gen ${N[f.peor][0]}">${N[f.peor][1]} ${N[f.peor][2]}</span>
+  <span class="chips"><span class="gris">D –</span>${['F', 'C', 'P'].map((l, j) => `<span class="${N[f.s[j]][0]}">${l} ${N[f.s[j]][1]}</span>`).join('')}<span class="tag previsto">EJEMPLO</span></span></li>`).join('');
+</script>
+<script>window.PRES={"tablero":"05","nombre":"Portada PCM","vista":4,"archivos":["01-portada-pcm.html","02-ficha-territorial.html","03-ficha-tecnica.html","04-portada-celular.html"],"titulos":["Portada PCM","Ficha territorial","Ficha técnica","Portada en celular"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

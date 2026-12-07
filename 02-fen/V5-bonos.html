@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>02-FEN · V5 Bonos</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/peru-geo.js"></script>
+<script src="../_comun/sala.js"></script>
+<style>
+  .col { gap: 10px; }
+  .emb { padding: 12px 18px 10px; display: grid; gap: 9px; }
+  .emb .paso { display: grid; grid-template-columns: 230px 1fr 150px; align-items: center; gap: 14px; }
+  .emb .et b { display: block; font: 700 15px 'Public Sans'; color: var(--texto); }
+  .emb .et span { font: 13px/1.25 'Public Sans'; color: var(--suave); }
+  .emb .barra { height: 38px; background: #EEF1F5; border-radius: 3px; overflow: hidden; display: flex; }
+  .emb .barra i { display: block; height: 100%; }
+  .emb .vacio { width: 100%; display: flex; align-items: center; justify-content: center; font: 700 13px 'Public Sans'; color: #3D4652;
+    background: repeating-linear-gradient(135deg, #F4F6F9 0 8px, #E6EAF0 8px 16px); border: 1px dashed #9AA4B2; border-radius: 3px; gap: 8px; }
+  .emb .num { text-align: right; font: 800 24px 'Montserrat'; color: var(--marino); }
+  .emb .num small { display: block; font: 600 12px 'Public Sans'; color: var(--suave); }
+  .emb .num.nd { color: #9AA4B2; }
+  .duo2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex: none; min-height: 0; }
+  .panel.p200 { flex: 1; }
+  .p200 .emb { flex: 1; align-content: space-evenly; }
+  .p200 .emb .barra { height: 48px; }
+  #emb500 .paso { grid-template-columns: 190px 1fr 36px; }
+  #emb500 .barra { height: 40px; }
+  .conv li { font-size: 15px; padding: 8px 0; }
+  .der { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+  table.cum { width: 100%; border-collapse: collapse; font: 14px 'Public Sans'; }
+  table.cum th { background: #F4F6F9; font: 700 12px 'Montserrat'; text-transform: uppercase; color: var(--marino); padding: 8px 10px; text-align: center; border-bottom: 1px solid var(--linea); }
+  table.cum th:first-child { text-align: left; }
+  table.cum td { padding: 8px 10px; border-bottom: 1px solid #EEF1F5; text-align: center; font-size: 15px; }
+  table.cum td:first-child { text-align: left; font-weight: 600; color: var(--texto); font-size: 14px; }
+  table.cum td small { display: block; font: 500 12px 'Public Sans'; color: var(--suave); }
+  .kpi .cuerpo-kpi { padding: 10px 16px; }
+  .kpi .cifra { font-size: 40px; }
+  .conv { list-style: none; padding: 6px 16px 10px; display: grid; gap: 6px; }
+  .conv li { display: grid; grid-template-columns: 210px 1fr; gap: 10px; font: 14px/1.3 'Public Sans'; padding: 4px 0; border-bottom: 1px solid #EEF1F5; }
+  .conv li:last-child { border-bottom: 0; }
+  .conv b { color: var(--marino); }
+  .estados .barras .f { grid-template-columns: 150px 1fr 70px 52px; }
+  .estados .barras .p { text-align: right; color: var(--suave); font-weight: 600; }
+  .nota { font: 13px/1.35 'Public Sans'; color: var(--suave); padding: 0 18px 10px; }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div id="preg"></div>
+    <section class="col">
+      <div class="panel p200">
+        <div class="banda">Bono preventivo FEN S/ 200 por persona <small>DU 021-2026 · paga Pensión 65 · 90 días para cobrar</small></div>
+        <div class="emb" id="emb200"></div>
+      </div>
+      <div class="duo2">
+        <div class="panel">
+          <div class="banda gris">Bono FEN S/ 500 por hogar damnificado <small>S/ 300 + S/ 200</small></div>
+          <div class="emb" id="emb500"></div>
+          <div class="nota">Anunciado por el MEF (3 dic) para hogares con vivienda, bienes o medios de vida dañados según SINPAD. <b>Sin norma al 07 dic.</b> Denominador: hogares damnificados de INDECI (por convenio).</div>
+        </div>
+        <div class="panel estados">
+          <div class="banda celeste">Bono de arrendamiento (BAE) <small>MVCS · S/ 500 al mes hasta 24 meses</small></div>
+          <div class="cuerpo-kpi" style="padding:12px 18px 6px;display:flex;gap:18px;align-items:baseline">
+            <div style="font:800 40px 'Montserrat';color:var(--marino);white-space:nowrap">5 154</div>
+            <div class="sec" style="font:500 14px/1.35 'Public Sans';color:var(--suave)">bonos otorgados en <b style="color:var(--texto)">231 distritos</b> (todas las emergencias 2026), estado al <b style="color:var(--texto)">31 oct</b></div>
+          </div>
+          <div style="padding:4px 18px 8px"><div class="barras" id="bae"></div></div>
+          <div class="nota">RM 433-2026-VIVIENDA (24 nov): S/ 10 mill. para el FEN; aún sin convocatoria FEN. Datos sin ubigeo ni monto.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="der">
+      <div class="panel">
+        <div class="banda">¿Qué se sabe de cada bono? <small>estado al 07 dic</small></div>
+        <table class="cum">
+          <thead><tr><th>Paso</th><th>S/ 200</th><th>S/ 500</th><th>BAE</th></tr></thead>
+          <tbody>
+            <tr><td>Norma publicada</td><td><span class="si">✓</span><small>DU 021 · 06 dic</small></td><td><span class="no">✗</span><small>pendiente</small></td><td><span class="si">✓</span><small>RM 433 · 24 nov</small></td></tr>
+            <tr><td>Lista de distritos con ubigeo</td><td><span class="no">✗</span><small>344, por criterios</small></td><td><span class="no">✗</span></td><td><span class="nd">—</span><small>por convocatoria</small></td></tr>
+            <tr><td>Padrón aprobado</td><td><span class="no">✗</span><small>previsto ~22 dic</small></td><td><span class="no">✗</span></td><td><span class="si">✓</span><small>por RM</small></td></tr>
+            <tr><td>Avance de pago publicado</td><td><span class="no">✗</span><small>no lo exige el DU</small></td><td><span class="no">✗</span></td><td><span class="si">✓</span><small>mensual, sin ubigeo</small></td></tr>
+            <tr><td>Gasto visible en el MEF</td><td><span class="si">✓</span><small>Pensión 65 · act. 5002306</small></td><td><span class="no">✗</span></td><td><span class="si">✓</span><small>MVCS · act. 5006266</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="kpis" style="grid-template-columns:1fr 1fr">
+        <div class="kpi"><div class="banda">Monto previsto S/ 200</div>
+          <div class="cuerpo-kpi"><div class="cifra m">S/ 538,2<small> mill.</small></div></div>
+          <div class="nota" style="padding:0 16px 8px">DU 021-2026 · transferencia al pliego MIDIS</div></div>
+        <div class="kpi"><div class="banda celeste">BAE · gasto MVCS 2026</div>
+          <div class="cuerpo-kpi"><div class="cifra m">52,7<small> %</small></div><div class="sec">S/ 22,3 de <b>S/ 42,3 mill.</b> (PIM)</div></div>
+          <div class="nota" style="padding:0 16px 8px">Consulta Amigable MEF · 05 dic</div></div>
+      </div>
+      <div class="panel" style="flex:1">
+        <div class="banda gris">Para medir el cobro hacen falta 3 convenios</div>
+        <ul class="conv">
+          <li><b>MIDIS + Banco de la Nación</b><span>Padrón, abonados y cobros del bono S/ 200 por ubigeo, semanal (agregado, celdas &lt;5 suprimidas)</span></li>
+          <li><b>INDECI</b><span>Hogares damnificados por distrito (SINPAD): denominador del bono S/ 500</span></li>
+          <li><b>Fondo MIVIVIENDA</b><span>BAE por ubigeo y monto, quincenal</span></li>
+        </ul>
+        <div class="nota">Excluidos del S/ 200: usuarios de Juntos, Pensión 65 y Contigo, y beneficiarios de los bonos pescador (DU 019) y ONP (DU 018). Detalle de esos bonos: tablero 04.</div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+const { fmt, pct } = Sala;
+function embudo(el, pasos, base) {
+  el.innerHTML = pasos.map((p, i) => {
+    const barra = p.v === null
+      ? `<div class="vacio">${p.estado}</div>`
+      : `<i style="width:${100 * p.v / base}%;background:${i ? '#0590D3' : '#143F6B'}"></i>`;
+    return `<div class="paso"><div class="et"><b>${p.t}</b><span>${p.nota}</span></div><div class="barra">${barra}</div>
+      <div class="num ${p.v === null ? 'nd' : ''}">${p.v === null ? '—' : fmt(p.v)}<small>${p.sub ?? ''}</small></div></div>`;
+  }).join('');
+}
+embudo(document.getElementById('emb200'), [
+  { t: '0 · Población objetivo INEI', nota: 'Censo 2025 + pobreza − exclusiones', v: null, estado: 'Previsto · cálculo INEI en curso' },
+  { t: '1 · Previstos', nota: 'MEF, 03 dic · 344 distritos', v: 2690852, sub: 'personas' },
+  { t: '2 · Padrón aprobado', nota: 'Resolución de Pensión 65', v: null, estado: 'Previsto · ~22 dic' },
+  { t: '3 · Abonados', nota: 'Cuenta, billetera o ventanilla', v: null, estado: 'Requiere convenio MIDIS + BN' },
+  { t: '4 · Cobrados', nota: 'Plazo: 90 días desde el padrón', v: null, estado: 'Requiere convenio MIDIS + BN' },
+], 2690852);
+embudo(document.getElementById('emb500'), [
+  { t: 'Hogares damnificados', nota: 'SINPAD', v: null, estado: 'Requiere convenio INDECI' },
+  { t: 'Padrón · 1.ª armada', nota: 'S/ 300', v: null, estado: 'Sin norma' },
+  { t: 'Cobro · 2.ª armada', nota: 'S/ 200, a 30 días', v: null, estado: 'Sin norma' },
+], 1);
+const B = [['Cobrando', 3641, '#143F6B'], ['Cancelado (24 meses)', 1314, '#4F9BD6'], ['Suspendido', 181, '#9AA4B2'], ['Nunca cobró', 18, '#5B6675']];
+document.getElementById('bae').innerHTML = B.map(([t, v, c]) =>
+  `<div class="f"><span>${t}</span><div class="t"><i style="width:${100 * v / 3641}%;background:${c}"></i></div><span class="v">${fmt(v)}</span><span class="p">${pct(100 * v / 5154, 0)}</span></div>`).join('');
+document.querySelectorAll('.emb .paso').forEach(()=>{});
+document.querySelector('#emb500').style.gap = '9px';
+Sala.pregunta(document.getElementById('preg'), '¿Llega la ayuda?',
+  'El bono de S/ 200 ya tiene norma para <b>2 690 852 personas</b> (S/ 538,2 mill.), pero <b>el padrón aún no se aprueba y nadie publica el cobro</b>; el bono de S/ 500 sigue <b>sin norma</b>. Solo el BAE publica avance (3 641 hogares cobrando).');
+Sala.marco({
+  titulo: 'Bonos Fenómeno El Niño', sub: 'Del previsto al cobrado: bono preventivo S/ 200, bono FEN S/ 500 y bono de arrendamiento',
+  corte: '07 dic 2026', actualizacion: '07 dic 2026', fuente: 'El Peruano · MEF · MIDIS · MVCS', frecuencia: 'Por norma / semanal',
+  tablero: '02', vista: 5, pestanas: ['Situación del día', 'Amenaza a 72 h', 'Exposición', 'Emergencias, vías y salud', 'Bonos', 'Presupuesto y obras', 'Sequía sur', 'Metodología'],
+  territorio: ['Perú', 'Todos los departamentos'], periodo: 'Dic 2026', estado: 'real', version: 'Final v3 · 7-dic-2026',
+  pie: ['Pasos sin dato: rayados con su estado, nunca como cero.', 'Pagos: solo agregados por ubigeo (Ley 29733).', 'BAE: datos abiertos MVCS, corte 31 oct 2026.'],
+});
+</script>
+<script>window.PRES={"tablero":"02","nombre":"Fenómeno El Niño","vista":5,"archivos":["V1-situacion-del-dia.html","V2-amenaza-72h.html","V3-exposicion.html","V4-emergencias.html","V5-bonos.html","V6-presupuesto-obras.html","V7-sequia-sur.html","V8-metodologia.html"],"titulos":["Situación del día","Amenaza a 72 h","Exposición","Emergencias, vías y salud","Bonos","Presupuesto y obras","Sequía sur","Metodología"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

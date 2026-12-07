@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>05-PCM · V1 Portada</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/peru-geo.js"></script>
+<script src="../_comun/sala.js"></script>
+<script src="../01-discapacidad/datos-discapacidad.js"></script>
+<style>
+  .cuerpo { grid-template-columns: 56fr 44fr; }
+  table.mat { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.mat th { background: var(--marino); color: #fff; font: 700 12px 'Montserrat'; text-transform: uppercase; padding: 7px 8px; text-align: left; }
+  table.mat th.t { text-align: center; }
+  table.mat tr.cob td { background: #EEF2F7; font: 600 11.5px 'Public Sans'; color: var(--suave); text-align: center; padding: 4px; border-bottom: 1px solid var(--linea); }
+  table.mat td { padding: 1px 8px; border-bottom: 1px solid #EDF0F4; height: 22px; white-space: nowrap; }
+  table.mat tr.corte td { background: #F7F9FC; font: 600 11px 'Public Sans'; color: var(--suave); text-align: center; padding: 3px; border-bottom: 1px solid var(--linea); }
+  table.mat tbody tr:nth-child(even) td { background: #FAFBFC; }
+  table.mat td.u { font-weight: 700; color: var(--marino); }
+  table.mat td.nd { color: var(--suave); text-align: right; font-size: 12.5px; }
+  table.mat td.c { text-align: center; }
+  .est { display: inline-flex; align-items: center; justify-content: center; gap: 5px; width: 132px; height: 18px; border-radius: 3px; font: 700 11.5px 'Public Sans'; color: #0B1B33; }
+  .est.rojo { background: var(--rojo); color: #fff; } .est.naranja { background: var(--naranja); } .est.amarillo { background: var(--amarillo); }
+  .est.verde { background: var(--verde); } .est.gris { background: #E4E7EC; color: #4A5462; border: 1px dashed #A9B1BD; }
+  .est .fl { font-size: 10px; opacity: .85; }
+  .est.general { width: 112px; box-shadow: inset 0 0 0 2px rgba(0,0,0,.15); }
+  .der { display: grid; grid-template-rows: auto 1fr; gap: 12px; min-height: 0; }
+  .nac { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .nac .kpi .cuerpo-kpi { padding: 8px 14px; gap: 12px; }
+  .nac .kpi .cifra { font-size: 34px; }
+  .nac .kpi .sec { font-size: 13px; }
+  .nac .kpi .banda small { font-weight: 600; }
+  .abajo { display: grid; grid-template-columns: 330px 1fr; gap: 12px; min-height: 0; }
+  .botones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 8px; }
+  .botones span { text-align: center; font: 700 12px 'Public Sans'; padding: 6px 2px; border: 1px solid var(--linea); border-radius: 3px; color: var(--suave); }
+  .botones span.on { background: var(--marino); color: #fff; border-color: var(--marino); }
+  #mapa { flex: 1; min-height: 0; display: flex; justify-content: center; padding: 4px 8px; }
+  #mapa svg { height: 100%; }
+  .leyenda.v { flex-direction: column; align-items: flex-start; gap: 4px; font-size: 12px; }
+  .alertas { list-style: none; padding: 6px 12px; display: grid; gap: 8px; overflow: hidden; }
+  .alertas li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; padding: 8px 10px; border: 1px solid var(--linea); border-left-width: 5px; border-radius: 3px; font: 13px/1.35 'Public Sans'; }
+  .alertas li .ic { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 800 15px 'Montserrat'; color: #fff; }
+  .alertas li b { display: block; font-size: 13.5px; color: var(--texto); }
+  .alertas li small { color: var(--suave); font-size: 12px; }
+  .alertas li.r { border-left-color: var(--rojo); } .alertas li.r .ic { background: var(--rojo); }
+  .alertas li.n { border-left-color: var(--naranja); } .alertas li.n .ic { background: var(--naranja); color: #2A1600; }
+  .alertas li.g { border-left-color: #5E6977; } .alertas li.g .ic { background: #5E6977; }
+  .regla { font: 12px/1.35 'Public Sans'; color: var(--suave); padding: 6px 12px; border-top: 1px solid var(--linea); }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div id="preg"></div>
+    <section class="panel">
+      <div class="banda">Semáforo de 26 territorios × 4 tableros <small>03: 2024 oficial · 02, 04 y estado general: <span class="tag previsto" style="background:#fff">colores de ejemplo</span></small></div>
+      <table class="mat">
+        <thead><tr><th>#</th><th>Territorio</th><th style="text-align:right">Distritos</th><th class="t">01 Discapacidad</th><th class="t">02 El Niño</th><th class="t">03 Criminalidad</th><th class="t">04 Programas</th><th class="t">Estado general <span class="tag previsto" style="background:#fff;font-size:11px;padding:1px 4px">ejemplo</span></th></tr></thead>
+        <tbody id="mat"></tbody>
+      </table>
+      <div class="regla" style="margin-top:auto">Umbrales impresos · 03 homicidios por 100 mil (2024 oficial): ✓ ≤ 8,5 (nivel meta nacional 2028) · ! 8,5–10,1 · ▲ 10,1–15 · ● &gt; 15. 02 y 04: umbrales en validación. Al tocar una celda: indicador, valor y corte.</div>
+    </section>
+
+    <section class="der">
+      <div class="nac">
+        <div class="kpi"><div class="banda">01 · Personas con discapacidad <small>Censo 2025</small></div>
+          <div class="cuerpo-kpi"><div class="cifra">1 637 090</div><div class="sec"><b>5,3 %</b> de 5+ años<br>Corte: 15 jul 2026</div></div></div>
+        <div class="kpi"><div class="banda celeste">02 · Población bajo aviso <small>naranja o rojo · hoy</small></div>
+          <div class="cuerpo-kpi"><div class="cifra previsto-cifra">—</div><div class="sec"><span class="tag previsto">Previsto</span><br>Avisos SENAMHI × Censo 2025 (cruce INEI)</div></div></div>
+        <div class="kpi"><div class="banda gris">03 · Homicidios por 100 mil hab.</div>
+          <div class="cuerpo-kpi"><div class="cifra">10,1</div><div class="sec">Línea base 2024 (CEIC)<br><b>Meta 8,5 al 2028</b> · DS 001-2026-IN</div></div></div>
+        <div class="kpi"><div class="banda">04 · Bonos en curso</div>
+          <div class="cuerpo-kpi"><div class="cifra m">1 <small>de 2</small></div><div class="sec">con norma publicada al 07 dic<br>S/ 200: DU 021-2026 (06 dic) · S/ 500: sin norma</div></div></div>
+      </div>
+      <div class="abajo">
+        <div class="panel">
+          <div class="banda">Mapa por tablero <small>03 · tasa 2024</small></div>
+          <div class="botones"><span>Discap.</span><span>El Niño</span><span class="on">Crimin.</span><span>Program.</span></div>
+          <div id="mapa"></div>
+          <div class="leyenda" id="ley" style="font-size:12px;gap:4px 10px"></div>
+        </div>
+        <div class="panel">
+          <div class="banda rojo">Alertas del día <small>generadas por regla</small></div>
+          <ul class="alertas">
+            <li class="r"><span class="ic">●</span><div><b>Aviso SENAMHI n.° 501: lluvia de nivel extremo</b>Costa norte y sierra · vigente del 06 al 08 dic · 89 provincias<br><small>Regla 1 · emitido el 04 dic · IDESEP/SENAMHI · <span class="tag real">real</span></small></div></li>
+            <li class="n"><span class="ic">S/</span><div><b>Bono anunciado sin norma publicada</b>S/ 500 a damnificados FEN: sin decreto al 07 dic (el S/ 200 salió con el DU 021-2026 el 06 dic)<br><small>Regla 3 · El Peruano · <span class="tag real">real</span></small></div></li>
+            <li class="g"><span class="ic">⏱</span><div><b>Decreto de emergencia DS 149-2026-PCM</b>Vence hacia el 02 ene 2027: se alertará a 7 días del vencimiento<br><small>Regla 2 · próxima alerta · <span class="tag real">real</span></small></div></li>
+            <li class="r"><span class="ic">▲</span><div><b>Piura pasa a rojo en El Niño</b>Respecto del corte anterior (ejemplo de la regla 4)<br><small>Regla 4 · <span class="tag previsto">ejemplo</span></small></div></li>
+            <li class="g"><span class="ic">?</span><div><b>Fuente desactualizada: daños SINPAD</b>Sin carga hace más de 48 h (ejemplo de la regla 5)<br><small>Regla 5 · <span class="tag previsto">ejemplo</span></small></div></li>
+          </ul>
+          <div class="regla">Las alertas no se escriben a mano: cada una sale de una regla fija (aviso rojo, decreto por vencer, bono sin norma, paso a rojo, fuente vencida).</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+const U = [['01','Amazonas',84],['02','Áncash',166],['03','Apurímac',85],['04','Arequipa',109],['05','Ayacucho',124],['06','Cajamarca',127],['07','Callao',7],['08','Cusco',116],['09','Huancavelica',102],['10','Huánuco',84],['11','Ica',43],['12','Junín',125],['13','La Libertad',84],['14','Lambayeque',38],['LM','Lima Metropolitana',43],['LP','Lima Provincias',128],['16','Loreto',54],['17','Madre de Dios',11],['18','Moquegua',21],['19','Pasco',29],['20','Piura',65],['21','Puno',110],['22','San Martín',78],['23','Tacna',28],['24','Tumbes',13],['25','Ucayali',19]];
+// Estados de EJEMPLO (02, 03, 04): v verde · a amarillo · n naranja · r rojo · g gris. Flecha: + empeora, - mejora, = igual
+const EJ = {
+  fen: 'vavavnavvaavnravaavgrvavra', fenF: '==+==+=-=+=+++=====++=+=+=',
+  cri: 'avvnaarvvaraannrgavgaavvra', criF: '=-=+==+==-==+===-==+=-==+=',
+  pro: 'nnrvagvanrrnvvvagrvnavgavn', proF: '=-+=====+===-===+=========' };
+const N = { v: ['verde', '✓', 'Adecuado'], a: ['amarillo', '!', 'Atención'], n: ['naranja', '▲', 'Alerta'], r: ['rojo', '●', 'Crítico'], g: ['gris', '–', 'Sin dato'] };
+const FL = { '+': '▲', '-': '▼', '=': '=' };
+const orden = 'gvanr';
+const cel = (k, f, txt) => { const [c, i, w] = N[k]; return `<span class="est ${c}">${i} ${txt ?? w}${f && k !== 'g' ? ` <span class="fl">${FL[f]}</span>` : ''}</span>`; };
+// 03: tasa de homicidios 2024 (CEIC/INEI, oficial) · 03-criminalidad/datos/tasa-homicidios-departamento.csv
+const H24 = { '01': 7.0, '02': 9.1, '03': 4.9, '04': 8.5, '05': 4.3, '06': 4.9, '07': 20.3, '08': 6.7, '09': 4.8, '10': 5.8, '11': 13.5, '12': 6.0, '13': 16.1, '14': 5.4, LM: 11.8, LP: 15.8, '16': 3.4, '17': 17.8, '18': 8.5, '19': 13.2, '20': 8.3, '21': 11.5, '22': 4.9, '23': 4.8, '24': 18.0, '25': 8.8 };
+const kH = v => v <= 8.5 ? 'v' : v <= 10.1 ? 'a' : v <= 15 ? 'n' : 'r';
+let cob = { fen: 0, cri: 0, pro: 0 };
+document.getElementById('mat').innerHTML = `<tr class="cob"><td></td><td style="text-align:left">Cobertura de reporte</td><td></td><td>0 de 26 · convenio CONADIS</td><td id="cf"></td><td id="cc"></td><td id="cp"></td><td>peor con dato · ejemplo</td></tr>`
+  + `<tr class="corte"><td></td><td style="text-align:left">Corte · frecuencia</td><td></td><td>RNPCD 31 oct 2026 · mensual</td><td>diaria · ejemplo</td><td>2024 · anual (12 m: previsto)</td><td>mensual · ejemplo</td><td></td></tr>`
+  + U.map(([code, nom, nd], i) => {
+    const s = { fen: EJ.fen[i], cri: kH(H24[code]), pro: EJ.pro[i] };
+    for (const k in s) if (s[k] !== 'g') cob[k]++;
+    const peor = Object.values(s).reduce((a, b) => orden.indexOf(b) > orden.indexOf(a) ? b : a, 'g');
+    return `<tr><td class="nd" style="text-align:left">${i + 1}</td><td class="u">${nom}</td><td class="nd">${nd}</td>
+      <td class="c">${cel('g', null, 'Sin dato · convenio')}</td><td class="c">${cel(s.fen, EJ.fenF[i])}</td><td class="c">${cel(s.cri, null, N[s.cri][2] + ' · ' + Sala.fmt(H24[code], 1))}</td><td class="c">${cel(s.pro, EJ.proF[i])}</td>
+      <td class="c">${cel(peor).replace('class="est', 'class="est general')}</td></tr>`;
+  }).join('');
+document.getElementById('cf').textContent = cob.fen + ' de 26 con dato';
+document.getElementById('cc').textContent = cob.cri + ' de 26 con dato';
+document.getElementById('cp').textContent = cob.pro + ' de 26 con dato';
+const ESC = [{ hasta: 8.5001, color: 'verde', texto: '✓ ≤ 8,5 (nivel meta nacional)' }, { hasta: 10.1001, color: 'amarillo', texto: '! 8,5–10,1' }, { hasta: 15.0001, color: 'naranja', texto: '▲ 10,1–15' }, { hasta: Infinity, color: 'rojo', texto: '● > 15' }];
+Sala.mapa(document.getElementById('mapa'), { nivel: 'u26', valor: c => H24[c] ?? null, escala: ESC });
+Sala.leyenda(document.getElementById('ley'), ESC);
+Sala.pregunta(document.getElementById('preg'), '¿Cómo están hoy los 26 territorios?',
+  'Con la tasa oficial de 2024, <b>15 de 26</b> territorios tienen una tasa de homicidios por debajo de 8,5 por 100 mil (el nivel de la meta nacional 2028) y <b>5 superan los 15</b>: Callao (20,3), Tumbes, Madre de Dios, La Libertad y Lima Provincias. El semáforo de discapacidad espera el convenio con CONADIS.');
+Sala.marco({
+  titulo: 'Monitoreo integral PCM', sub: 'Estado de 26 territorios en 4 tableros: discapacidad, Fenómeno El Niño, criminalidad y programas sociales',
+  corte: 'Por tablero (ver celda)', actualizacion: '07 dic 2026', fuente: 'INEI con datos de entidades rectoras', frecuencia: 'Diaria (FEN) a censal',
+  tablero: '05', vista: 1, territorio: ['Perú', '26 territorios'], periodo: 'Hoy', estado: 'preliminar',
+  pie: ['Celda = peor indicador ancla (máx. 3 por tablero) · ▲ empeora ▼ mejora = igual', 'Umbrales en validación salvo homicidios (meta 8,5)', 'Discapacidad: mide la brecha de registro, no la prevalencia'],
+});
+</script>
+<script>window.PRES={"tablero":"05","nombre":"Portada PCM","vista":1,"archivos":["01-portada-pcm.html","02-ficha-territorial.html","03-ficha-tecnica.html","04-portada-celular.html"],"titulos":["Portada PCM","Ficha territorial","Ficha técnica","Portada en celular"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

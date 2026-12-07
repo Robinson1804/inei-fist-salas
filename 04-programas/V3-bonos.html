@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>04-Programas · V3 Bonos</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/sala.js"></script>
+<style>
+  .izq { display: grid; grid-template-rows: 1fr 236px; gap: 12px; min-height: 0; }
+  .abajo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; min-height: 0; }
+  .der { display: grid; grid-template-rows: auto auto 1fr; gap: 12px; min-height: 0; }
+  .emb { padding: 0 18px 12px; flex: 1; display: flex; flex-direction: column; }
+  .emb .embudo { flex: 1; gap: 0; align-content: space-evenly; }
+  .emb .embudo .barra { min-height: 46px; }
+  .emb.chico .embudo { flex: 0 0 auto; gap: 12px; align-content: start; }
+  .emb.chico .embudo .barra { min-height: 32px; }
+  .emb.chico { padding: 18px 14px 6px; justify-content: flex-start; }
+  .emb.chico .embudo .paso { grid-template-columns: 112px 1fr 86px; }
+  .emb.chico .embudo .num { font-size: 17px; }
+  .obj { padding: 22px 18px 0; display: grid; grid-template-columns: 128px 1fr 104px; gap: 12px; align-items: center; font: 500 12.5px 'Public Sans'; color: var(--suave); }
+  .obj .vac { min-height: 46px; display: flex; align-items: center; justify-content: center; }
+  .obj b { display: block; font: 700 14px 'Public Sans'; color: var(--texto); }
+  .obj .vac { padding: 6px 10px; text-align: center; font: 700 12px 'Public Sans'; color: #3D4652; background: repeating-linear-gradient(135deg, #EEF1F5 0 8px, #E1E5EB 8px 16px); border: 1px dashed #9AA4B2; border-radius: 3px; }
+  .nota { font: 500 12.5px/1.4 'Public Sans'; color: var(--suave); padding: 6px 18px 10px; border-top: 1px solid #E8EBF0; }
+  .nota b { color: var(--texto); }
+  table.sabe td { text-align: center; font-size: 13px; white-space: normal; line-height: 1.25; padding: 6px 8px; }
+  table.sabe td:first-child { text-align: left; font-weight: 600; color: var(--texto); width: 200px; }
+  table.sabe th { text-align: center; } table.sabe th:first-child { text-align: left; }
+  table.sabe small { display: block; color: var(--suave); font-size: 12.5px; }
+  .kk { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .proxy { padding: 10px 16px; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: center; }
+  .proxy .c { font: 800 34px 'Montserrat'; color: var(--marino); }
+  .proxy .s { font: 500 13px/1.35 'Public Sans'; color: var(--suave); }
+  .proxy .s b { color: var(--texto); }
+  .tag.validar { background: #FFF4D6; color: #7A5600; border: 1px solid #F2C230; }
+  .conv { display: grid; grid-template-columns: 190px 1fr; gap: 8px 14px; padding: 10px 16px; font: 500 13.5px/1.35 'Public Sans'; }
+  .conv b { color: var(--marino); }
+  .conv .pie2 { grid-column: 1 / -1; font-size: 12.5px; color: var(--suave); border-top: 1px solid #E8EBF0; padding-top: 8px; }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div id="preg"></div>
+    <section class="izq">
+      <div class="panel">
+        <div class="banda">Bono extraordinario del pescador artesanal S/ 1 500 <small>DU 019-2026 · 2 armadas de S/ 750 · paga FONDEPES vía Banco de la Nación</small></div>
+        <div class="obj"><div><b>0 · Objetivo INEI</b>sin denominador censal</div><div class="vac">Previsto · proxy: beneficiarios 2023-2024 por región (PRODUCE)</div><div class="num" style="text-align:right;font:800 20px Montserrat;color:#143F6B">—</div></div>
+        <div class="emb"><div id="e1"></div></div>
+        <div class="nota"><b>Previsto:</b> S/ 45,6 M (1.ª armada, 15-dic) + S/ 45,2 M (2.ª, 15-feb-2027) · cobro hasta el 31-mar-2027. El padrón <b>no es público</b> (RM 00427-2026-PRODUCE, art. 5): no hay desglose por región. Precedente: en el bono 2024 cobró el <b>91,9 %</b> (datos abiertos de PRODUCE, publicados después).</div>
+      </div>
+      <div class="abajo">
+        <div class="panel">
+          <div class="banda">Bonificación ONP S/ 200 <small>DU 018-2026 · con la pensión de diciembre</small></div>
+          <div class="emb chico"><div id="e2"></div></div>
+        </div>
+        <div class="panel">
+          <div class="banda">Pensión 65 · adicional S/ 350 <small>Ley 32744 · bimestre VI-2026</small></div>
+          <div class="emb chico"><div id="e3"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="der">
+      <div class="panel">
+        <div class="banda">¿Qué se sabe de cada bono? <small>estado al 07 dic</small></div>
+        <table class="rk sabe">
+          <thead><tr><th>Paso</th><th>Pescador</th><th>ONP</th><th>P65 S/ 350</th></tr></thead>
+          <tbody>
+            <tr><td>Norma publicada</td><td><span class="si">✓</span><small>DU 019 · 21 nov</small></td><td><span class="si">✓</span><small>DU 018 · 18 nov</small></td><td><span class="si">✓</span><small>Ley 32744 · 2 nov</small></td></tr>
+            <tr><td>Padrón aprobado y publicado</td><td><span class="no">✗</span><small>aprobado, no publicado</small></td><td><span class="no">✗</span><small>planilla interna</small></td><td><span class="nd">—</span><small>usuarios de P65</small></td></tr>
+            <tr><td>Inicio de pago</td><td><span class="si">✓</span><small>15 dic (1.ª armada)</small></td><td><span class="si">✓</span><small>7 dic</small></td><td><span class="si">✓</span><small>30 nov</small></td></tr>
+            <tr><td>Gasto visible en el MEF</td><td><span class="si">✓</span><small>FONDEPES 5-25-3</small></td><td><span class="no">✗</span><small>mezclado con pensiones</small></td><td><span class="nd">~</span><small>act. 5002306, mezclado</small></td></tr>
+            <tr><td>Cobro publicado</td><td><span class="no">✗</span><small>precedente ex post</small></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td></tr>
+            <tr><td>Nivel más fino abierto</td><td>Nacional</td><td>Nacional</td><td>Departamento</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="kk">
+        <div class="kpi">
+          <div class="banda">Abono del pescador · proxy</div>
+          <div class="proxy"><div class="c">S/ 45 M</div><div class="s"><b>girados en diciembre</b> por FONDEPES (pliego 059, 5-25-3)</div>
+            <div class="s" style="grid-column:1/-1"><span class="tag validar">Por validar</span> Supera 55 878 aptos × S/ 750 = <b>S/ 41,9 M</b>. Girado no es cobrado.</div></div>
+        </div>
+        <div class="kpi">
+          <div class="banda celeste">Bonos FEN · ver tablero 02</div>
+          <div class="proxy"><div class="c">S/ 200</div><div class="s"><b>DU 021-2026</b> (6 dic) · 2,69 M personas · padrón ~22 dic</div>
+            <div class="s" style="grid-column:1/-1">S/ 500 por hogar damnificado: <b>sin norma</b>. BAE: 5 154 bonos.</div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="banda gris">Para medir el cobro hacen falta convenios</div>
+        <div class="conv">
+          <b>Banco de la Nación</b><span>Abonos y cobros por bono, ubigeo, canal y fecha (agregados; celdas &lt; 5 suprimidas).</span>
+          <b>PRODUCE / FONDEPES</b><span>Padrón del pescador por región y pagos por armada.</span>
+          <b>ONP</b><span>Planilla del bono por departamento y cobro.</span>
+          <b>MIDIS · Pensión 65</b><span>Planillas del adicional S/ 350 por ubigeo.</span>
+          <div class="pie2">Esquema común con el tablero 02 (<b>fact_bono</b>): objetivo INEI → previsto → aprobado → abonado → cobrado, por armada y canal.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+Sala.pregunta(document.getElementById('preg'), '¿Se pagaron los bonos?',
+  'Los tres bonos tienen norma, monto y fecha de pago, pero <b>ninguna entidad publica cuánto se cobró</b>: el embudo se corta en el padrón o en el abono, y el cobro requiere convenio con el <b>Banco de la Nación</b>.');
+Sala.marco({
+  titulo: 'Bonos: del previsto al cobrado', sub: 'Pescador artesanal S/ 1 500 · bonificación ONP S/ 200 · adicional de Pensión 65 S/ 350',
+  corte: '07 dic 2026', actualizacion: '07 dic 2026', fuente: 'El Peruano · PRODUCE · ONP · MIDIS · MEF', frecuencia: 'Por norma · diaria (MEF)',
+  tablero: '04', vista: 3, territorio: ['Perú'], periodo: 'Dic 2026', estado: 'preliminar', version: 'Final v5',
+  pie: ['Pasos sin dato: rayados con su estado, nunca como cero.', 'Devengado o girado no es cobrado.', 'Pagos: solo agregados por ubigeo (Ley 29733).'],
+});
+Sala.embudo(document.getElementById('e1'), [
+  { t: '1 · Aprobados', v: 55878, nota: 'RM 00427-2026-PRODUCE · aptos' },
+  { t: '2 · Abonados', v: null, nota: '1.ª armada desde el 15 dic', estado: 'convenio' },
+  { t: '3 · Cobrados', v: null, nota: 'plazo: 31 mar 2027', estado: 'convenio' },
+]);
+Sala.embudo(document.getElementById('e2'), [
+  { t: 'Previstos', v: 689089, nota: 'nota de la ONP' },
+  { t: 'Abonados', v: null, nota: 'planilla dic', estado: 'convenio' },
+  { t: 'Cobrados', v: null, nota: 'ONP / BN', estado: 'convenio' },
+]);
+Sala.embudo(document.getElementById('e3'), [
+  { t: 'Previstos', v: 824351, nota: 'por validar' },
+  { t: 'Abonados', v: null, nota: 'act. 5002306', estado: 'convenio' },
+  { t: 'Cobrados', v: null, nota: 'MIDIS / BN', estado: 'convenio' },
+]);
+</script>
+<script>window.PRES={"tablero":"04","nombre":"Programas sociales","vista":3,"archivos":["V1-resumen-social.html","V2-cobertura.html","V3-bonos.html","V4-focalizacion.html","V5-vaso-de-leche.html","V6-ejecucion.html","V7-metodologia.html"],"titulos":["Resumen social","Cobertura por programa","Bonos","Focalización","Vaso de Leche (anónima)","Ejecución presupuestal","Metodología"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

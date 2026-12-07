@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>04-Programas · V4 Focalización</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/sala.js"></script>
+<script src="../_comun/peru-geo.js"></script>
+<script src="datos-04.js"></script>
+<style>
+  .der { display: grid; grid-template-rows: auto auto auto 1fr; gap: 12px; min-height: 0; }
+  .nota-m { font: 500 13px/1.4 'Public Sans'; color: var(--texto); padding: 8px 14px; background: #F8F9FB; border-top: 1px solid var(--linea); }
+  .nota-m b { color: var(--marino); }
+  .k2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .kc { background: #fff; border: 1px solid var(--linea); border-radius: var(--r); overflow: hidden; }
+  .kc .banda { font-size: 13px; padding: 8px 12px; }
+  .kc .b { padding: 8px 14px 10px; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+  .kc .c { font: 800 46px/1 'Montserrat'; color: var(--marino); }
+  .kc .s { font: 500 13.5px/1.35 'Public Sans'; color: var(--suave); }
+  .kc .s b { color: var(--texto); }
+  table.rk td { padding: 4px 10px; font-size: 14px; }
+  .tabla2 { display: grid; grid-template-columns: 1fr 1fr; }
+  .tabla2 > table + table { border-left: 1px solid var(--linea); }
+  .cv { color: var(--suave); font-size: 12.5px; }
+  .tag.validar { background: #FFF4D6; color: #7A5600; border: 1px solid #F2C230; }
+  table.otros td { font-size: 14px; padding: 5px 10px; }
+  table.otros td.n b { font: 800 16px 'Montserrat'; color: #5B6675; }
+  .pv4 { padding: 12px 16px; display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center; font: 500 14px/1.45 'Public Sans'; }
+  .pv4 b { color: var(--marino); }
+  .pv4 .sello { border: 1px dashed #9AA4B2; border-radius: 3px; padding: 14px 8px; text-align: center; font: 800 14px 'Montserrat'; color: #5B6675; background: repeating-linear-gradient(135deg, #F6F7F9 0 8px, #EEF1F5 8px 16px); }
+  .ok4 { padding: 10px 16px; display: grid; gap: 9px; font: 500 14px/1.4 'Public Sans'; }
+  .ok4 .si { margin-right: 6px; }
+  .cmp { padding: 8px 14px 10px; display: grid; gap: 7px; }
+  .cmp .f { display: grid; grid-template-columns: 150px 1fr 96px; gap: 10px; align-items: center; font: 500 13.5px 'Public Sans'; }
+  .cmp .t { height: 11px; background: #EEF1F5; border-radius: 2px; overflow: hidden; }
+  .cmp .t i { display: block; height: 100%; }
+  .cmp .v { text-align: right; font-weight: 700; }
+  .cmp .lg { font: 500 12.5px 'Public Sans'; color: var(--suave); }
+  .cmp .lg i { display: inline-block; width: 12px; height: 10px; margin: 0 5px 0 12px; vertical-align: -1px; }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div id="preg"></div>
+    <section class="col">
+      <div class="panel" style="flex:1">
+        <div class="duo"><div class="banda">Vaso de Leche · filtración <small>no pobres entre quienes reciben</small></div><div class="banda">Subcobertura <small>pobres con niños 0-6 que no reciben</small></div></div>
+        <div class="mapas"><div id="m1"><span class="etq">Por departamento · ENAHO 2025</span></div><div id="m2"><span class="etq">Gris: suprimido (CV &gt; 15 %)</span></div></div>
+        <div class="leyenda" id="ley"></div>
+        <div class="nota-m"><b>Elegibilidad por pobreza monetaria</b> (ENAHO), no por la clasificación socioeconómica del SISFOH: la filtración aquí <b>no equivale</b> a un error de focalización del SISFOH. Lima Metropolitana y Lima Provincias muestran el valor del departamento de Lima. Inferencia: nacional y departamental, nunca distrital.</div>
+      </div>
+    </section>
+
+    <section class="der">
+      <div class="k2">
+        <div class="kc"><div class="banda">Filtración del Vaso de Leche</div><div class="b"><div class="c">59,3 %</div><div class="s">de los hogares que lo reciben <b>no son pobres</b> · CV 2,1 % · 986 721 hogares</div></div></div>
+        <div class="kc"><div class="banda">Subcobertura del Vaso de Leche</div><div class="b"><div class="c">57,0 %</div><div class="s">de los hogares pobres con niños de 0-6 <b>no lo reciben</b> · CV 2,6 %</div></div></div>
+      </div>
+      <div class="panel">
+        <div class="banda">Filtración por departamento <small>mayor y menor · CV entre paréntesis</small></div>
+        <div class="tabla2" id="rk"></div>
+      </div>
+      <div class="panel">
+        <div class="banda gris">Pensión 65, Juntos y Contigo <span class="tag validar">Por validar</span></div>
+        <div class="pv4">
+          <div class="sello">Sin cifra publicada</div>
+          <div>La regla de vigencia de la ENAHO da <b>44 % más usuarios de Pensión 65</b> que el registro (y 29 % más hogares Juntos). La filtración y la subcobertura de estos programas <b>se publican cuando se valide la regla con el MIDIS</b>. El cruce de personas sí es correcto: el 99,7 % de los usuarios de P65 detectados tiene 65 años o más.</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="banda">¿Por qué el Vaso de Leche sí se publica?</div>
+        <div class="ok4">
+          <div><span class="si">✓</span> La pregunta es directa (recibió en los últimos 3 meses) y no depende de una regla de vigencia.</div>
+          <div><span class="si">✓</span> Precisión alta: CV de 2,1 % (filtración) y 2,6 % (subcobertura), con 3 381 hogares en la muestra.</div>
+          <div><span class="si">✓</span> Coherente con la ENAHO 2018: 60,2 % de hogares no pobres, con Ica y Madre de Dios también arriba.</div>
+          <div><span class="si">✓</span> Controles: reproduce la pobreza oficial de 2025 (25,67 %) y 986 721 hogares beneficiarios.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+const F = Sala.fmt, D = window.D04;
+Sala.pregunta(document.getElementById('preg'), '¿Llegan los programas a los pobres?',
+  '<b>6 de cada 10</b> hogares que reciben Vaso de Leche <b>no son pobres</b>, y casi <b>6 de cada 10</b> hogares pobres con niños pequeños <b>no lo reciben</b>. La filtración va de 47 % en Cajamarca a 91 % en Ica.');
+Sala.marco({
+  titulo: 'Filtración y subcobertura', sub: 'Focalización frente a la pobreza monetaria · ENAHO 2025',
+  corte: 'ENAHO ene–dic 2025', actualizacion: '07 dic 2026', fuente: 'INEI · ENAHO 2025 (módulos 37, 34 y 02)', frecuencia: 'Anual',
+  tablero: '04', vista: 4, territorio: ['Perú'], periodo: '2025', estado: 'preliminar', version: 'Maqueta v5',
+  pie: ['Cálculo propio del INEI, preliminar. CV por linealización (UPM = conglomerado).', 'Celdas con CV > 15 % suprimidas; 10-15 %: usar con cautela.', 'Control: pobreza 2025 = 25,67 % (reproduce la cifra oficial).'],
+});
+
+const ESC = Sala.SEQ([50, 60, 70, 80], v => v + ' %');
+const mapaFoc = (el, arr) => {
+  const v = Object.fromEntries(arr.map(r => [r.dep, r.ok ? r.valor : null]));
+  Sala.mapa(el, { nivel: 'u26', valor: c => v[c === 'LM' || c === 'LP' ? '15' : c] ?? null, escala: ESC });
+};
+mapaFoc(document.getElementById('m1'), D.foc_pvl);
+mapaFoc(document.getElementById('m2'), D.foc_pvl_sub);
+Sala.leyenda(document.getElementById('ley'), ESC, 'Suprimido (CV > 15 %)');
+
+const ok = D.foc_pvl.filter(r => r.ok).sort((a, b) => b.valor - a.valor);
+const tabla = (fs, t) => `<table class="rk"><thead><tr><th>${t}</th><th>Filtración</th></tr></thead><tbody>`
+  + fs.map(r => `<tr><td class="dist">${r.nombre} <span class="cv">(${F(r.cv, 1)})</span></td><td>${Sala.barraCelda(r.valor, 100, Sala.pct(r.valor), '#1F6FB2')}</td></tr>`).join('') + '</tbody></table>';
+document.getElementById('rk').innerHTML = tabla(ok.slice(0, 4), 'Mayor') + tabla(ok.slice(-4).reverse(), 'Menor');
+
+</script>
+<script>window.PRES={"tablero":"04","nombre":"Programas sociales","vista":4,"archivos":["V1-resumen-social.html","V2-cobertura.html","V3-bonos.html","V4-focalizacion.html","V5-vaso-de-leche.html","V6-ejecucion.html","V7-metodologia.html"],"titulos":["Resumen social","Cobertura por programa","Bonos","Focalización","Vaso de Leche (anónima)","Ejecución presupuestal","Metodología"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

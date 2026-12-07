@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>02-FEN · V1 Situación del día</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/peru-geo.js"></script>
+<script src="../_comun/sala.js"></script>
+<script src="datos-fen.js"></script>
+<style>
+  .col { gap: 10px; }
+  .estado { display: grid; grid-template-columns: 1.35fr 1fr 1.1fr; gap: 10px; }
+  .est { background: #fff; border: 1px solid var(--linea); border-radius: var(--r); padding: 9px 14px; border-left: 6px solid var(--marino); }
+  .est.alerta { border-left-color: var(--rojo); }
+  .est .et { font: 700 12px 'Montserrat'; color: var(--suave); text-transform: uppercase; letter-spacing: .4px; }
+  .est .v { font: 800 24px/1.15 'Montserrat'; color: var(--marino); margin-top: 2px; }
+  .est .v .chip { font-size: 14px; vertical-align: 4px; margin-right: 6px; min-width: 0; }
+  .est .n { font: 500 13px/1.3 'Public Sans'; color: var(--suave); margin-top: 2px; }
+  .est .n b { color: var(--texto); }
+  .mapas svg { height: 100%; }
+  .tabla { flex: none; }
+  table.rk td { padding: 5px 12px; }
+  .der { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr) auto; gap: 10px; min-height: 0; }
+  .der .ancho { grid-column: 1 / -1; }
+  .kpi .cuerpo-kpi { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; padding: 8px 16px; }
+  .kpi .fila { display: flex; align-items: baseline; gap: 12px; width: 100%; }
+  .kpi .cifra { font-size: 44px; }
+  .kpi .sec { font-size: 13.5px; }
+  .kpi .fte { font: 600 12.5px 'Public Sans'; color: #5B6675; margin-top: auto; padding: 0 16px 7px; display: flex; justify-content: space-between; gap: 8px; }
+  .prog { width: 100%; height: 10px; background: #EEF1F5; border-radius: 2px; overflow: hidden; }
+  .prog i { display: block; height: 100%; background: var(--celeste); }
+  .bit { list-style: none; padding: 4px 16px 8px; }
+  .bit li { display: grid; grid-template-columns: 64px 92px 1fr; gap: 10px; align-items: baseline; padding: 5px 0; border-bottom: 1px solid #EEF1F5; font: 14px/1.3 'Public Sans'; }
+  .bit li:last-child { border-bottom: 0; }
+  .bit .f { font: 700 13px 'Public Sans'; color: var(--suave); }
+  .bit .t { font: 700 12px 'Public Sans'; text-transform: uppercase; letter-spacing: .4px; padding: 2px 6px; border-radius: 3px; text-align: center; background: #E7EEF6; color: var(--marino); }
+  .bit .t.rojo { background: #FBE6E9; color: #9B1C2C; }
+  .bit b { color: var(--marino); }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div id="preg"></div>
+    <section class="col">
+      <div class="estado">
+        <div class="est alerta"><div class="et">Estado ENFEN · Niño costero</div>
+          <div class="v"><span class="chip rojo">ALERTA</span>Magnitud extraordinaria</div>
+          <div class="n">dic-feb; fuerte mar-may · Niño central <b>muy fuerte</b> · Comunicado <b>N° 21-2026</b> (30 nov) · próximo: <b>14 dic</b></div></div>
+        <div class="est" style="position:relative"><span class="tag previsto" style="position:absolute;right:10px;top:8px">Rezago 2 meses</span><div class="et">ICEN (Niño 1+2)</div>
+          <div class="v">+4,50 °C</div>
+          <div class="n"><b>Cálido extraordinario</b> · IGP, dato a setiembre 2026 (rezago ~2 meses)</div></div>
+        <div class="est"><div class="et">Estado de emergencia</div>
+          <div class="v">1 380 distritos</div>
+          <div class="n">DS 149-2026-PCM · vence el <b>02 ene 2027</b> · faltan <b>26 días</b></div></div>
+      </div>
+      <div class="panel" style="flex:1">
+        <div class="duo"><div class="banda">Aviso de lluvia para hoy <small>SENAMHI N° 501 · 07 dic · 1 893 distritos</small></div><div class="banda">Riesgo por inundación <small>CENEPRED · dic 2026 – feb 2027</small></div></div>
+        <div class="mapas"><div id="mAviso"></div><div id="mRiesgo"></div></div>
+        <div class="duo" style="border-top:1px solid var(--linea)"><div class="leyenda" id="lA" style="border:0"></div><div class="leyenda" id="lR" style="border:0;border-left:1px solid var(--linea)"></div></div>
+      </div>
+      <div class="panel tabla">
+        <div class="banda">Distritos críticos hoy: riesgo muy alto y aviso naranja o rojo <small id="nCrit"></small></div>
+        <table class="rk">
+          <thead><tr><th>Región</th><th>Provincia</th><th>Distrito</th><th>Población en zona inundable</th><th class="c">Aviso hoy</th><th class="c">Riesgo</th></tr></thead>
+          <tbody id="rank"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="der">
+      <div class="kpi"><div class="banda rojo">Avisos meteorológicos vigentes</div>
+        <div class="cuerpo-kpi"><div class="fila"><div class="cifra">5</div><div class="sec"><b>3 en nivel extremo</b>: lluvia en costa norte y sierra (N° 501), calor diurno y nocturno (N° 503-504)</div></div></div>
+        <div class="fte"><span>SENAMHI · 06 dic 22:25</span></div></div>
+      <div class="kpi"><div class="banda naranja">Población bajo aviso de lluvia</div>
+        <div class="cuerpo-kpi"><div class="fila"><div class="cifra" id="kPobAv"></div><div class="sec">habitantes en <b id="kDistAv"></b> distritos con aviso <b>naranja o rojo</b> hoy</div></div></div>
+        <div class="fte"><span>SENAMHI N° 501 × Censo 2025 · cálculo INEI</span></div></div>
+      <div class="kpi"><div class="banda">Ríos sobre umbral</div>
+        <div class="cuerpo-kpi"><div class="fila"><div class="cifra">1</div><div class="sec"><b>Chira</b> (Pte. Simón Rodríguez): <b>1 359 m³/s, 105 %</b> del umbral de emergencia · 9 estaciones en alerta de 144</div></div></div>
+        <div class="fte"><span>ANA · SENAMHI · 07 dic 05:00</span></div></div>
+      <div class="kpi"><div class="banda">Emergencias por lluvias intensas</div>
+        <div class="cuerpo-kpi"><div class="fila"><div class="cifra">6 389</div><div class="sec">desde el <b>1 de marzo</b> (inicio del evento) · de <b>16 968</b> emergencias de todo tipo en el país</div></div></div>
+        <div class="fte"><span>INDECI · SINPAD · 06 dic</span></div></div>
+      <div class="kpi"><div class="banda celeste">Ejecución del gasto FEN</div>
+        <div class="cuerpo-kpi"><div class="fila"><div class="cifra">29,8<small> %</small></div><div class="sec">S/ 852,4 mill. devengados de <b>S/ 2 865,0 mill.</b></div></div><div class="prog"><i style="width:29.8%"></i></div></div>
+        <div class="fte"><span>MEF · BI Emergencia FEN · 05 dic</span></div></div>
+      <div class="kpi"><div class="banda gris">Bono preventivo S/ 200 <span class="tag previsto" style="background:#fff">Previsto</span></div>
+        <div class="cuerpo-kpi"><div class="fila"><div class="cifra m">2 690 852</div><div class="sec">personas previstas · <b>S/ 538,2 mill.</b></div></div><div class="sec">DU 021-2026 (06 dic) · padrón previsto <b>~22 dic</b> · cobro: por convenio</div></div>
+        <div class="fte"><span>MEF · MIDIS · El Peruano</span></div></div>
+      <div class="kpi ancho"><div class="banda">Bitácora del día <small>normas, avisos y reportes</small></div>
+        <ul class="bit">
+          <li><span class="f">06 dic</span><span class="t">Norma</span><span>Se publica el <b>DU 021-2026</b>: Bono Extraordinario FEN de S/ 200</span></li>
+          <li><span class="f">06 dic</span><span class="t">COEN</span><span>Reporte Complementario <b>N° 17037</b> e Informe de Emergencia N° 2665</span></li>
+          <li><span class="f">04 dic</span><span class="t rojo">Aviso</span><span>SENAMHI <b>N° 501</b>: lluvia de nivel extremo en costa norte y sierra, 06-08 dic</span></li>
+          <li><span class="f">02 dic</span><span class="t">Daños</span><span>Piura: <b>947 damnificados</b> y 539 viviendas inhabitables (balance del Comando FEN) <span class="tag prelim">Preliminar</span></span></li>
+          <li><span class="f">30 nov</span><span class="t">ENFEN</span><span>Comunicado <b>N° 21-2026</b>: se mantiene la alerta de El Niño costero</span></li>
+        </ul></div>
+    </section>
+  </main>
+</div>
+<script>
+const D = window.DATOS_FEN, { fmt } = Sala;
+const AV = [ { hasta: 1, color: 'gris', texto: 'Sin aviso' }, { hasta: 2, color: 'verde', texto: 'Nivel 1' }, { hasta: 3, color: 'amarillo', texto: 'Nivel 2' }, { hasta: 4, color: 'naranja', texto: 'Nivel 3' }, { hasta: Infinity, color: 'rojo', texto: 'Nivel 4 · extremo' } ];
+const RI = [ { hasta: 1, color: 'verde', texto: 'Bajo' }, { hasta: 2, color: 'amarillo', texto: 'Medio' }, { hasta: 3, color: 'naranja', texto: 'Alto' }, { hasta: Infinity, color: 'rojo', texto: 'Muy alto' } ];
+Sala.mapa(document.getElementById('mAviso'), { nivel: 'dist', valor: u => D.dist[u] ? D.dist[u][5] : null, escala: AV });
+Sala.mapa(document.getElementById('mRiesgo'), { nivel: 'dist', valor: u => D.dist[u] ? D.dist[u][0] : null, escala: RI });
+Sala.leyenda(document.getElementById('lA'), AV.slice(1), 'Sin aviso');
+Sala.leyenda(document.getElementById('lR'), RI);
+
+const r = D.res;
+document.getElementById('kPobAv').textContent = fmt(r.aviso3.pob + r.aviso4.pob);
+document.getElementById('kDistAv').textContent = fmt(r.aviso3.dist + r.aviso4.dist);
+
+const tit = s => s.toLowerCase().replace(/(^|\s|-)(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/ (De|Del|La|Las|Los|Y)\b/g, w => w.toLowerCase());
+const crit = Object.entries(D.dist).filter(([u, v]) => v[0] === 3 && v[5] >= 3).sort((a, b) => b[1][1] - a[1][1]);
+document.getElementById('nCrit').textContent = `${crit.length} distritos · ${fmt(crit.reduce((s, [, v]) => s + v[1], 0))} personas`;
+const mx = crit[0][1][1];
+document.getElementById('rank').innerHTML = crit.slice(0, 5).map(([u, v]) => {
+  const [d, p, dep] = D.nombres[u];
+  return `<tr><td>${tit(dep)}</td><td>${tit(p)}</td><td class="dist">${tit(d)}</td><td style="width:34%">${Sala.barraCelda(v[1], mx, fmt(v[1]))}</td>
+    <td class="c"><span class="chip ${v[5] === 4 ? 'rojo' : 'naranja'}">Nivel ${v[5]}</span></td><td class="c"><span class="chip rojo">Muy alto</span></td></tr>`;
+}).join('');
+
+Sala.pregunta(document.getElementById('preg'), '¿Cómo estamos hoy?',
+  `El Niño costero sigue en <b>alerta con magnitud extraordinaria</b>; hoy <b>${fmt(r.aviso3.pob + r.aviso4.pob)}</b> personas viven en distritos con aviso de lluvia naranja o rojo, el río <b>Chira supera su umbral de emergencia</b> y se ha ejecutado solo el <b>29,8 %</b> del gasto FEN.`);
+
+Sala.marco({
+  titulo: 'Sala de situación Fenómeno El Niño', sub: 'Estado del evento, amenaza, daños, gasto y bonos · Perú',
+  corte: '07 dic 2026 08:00', actualizacion: '07 dic 2026', fuente: 'ENFEN · SENAMHI · ANA · INDECI · MEF', frecuencia: 'Diaria',
+  tablero: '02', vista: 1, pestanas: ['Situación del día', 'Amenaza a 72 h', 'Exposición', 'Emergencias, vías y salud', 'Bonos', 'Presupuesto y obras', 'Sequía sur', 'Metodología'],
+  territorio: ['Perú', 'Todos los departamentos'], periodo: 'Hoy', estado: 'preliminar', version: 'Final v3 · 7-dic-2026',
+  pie: ['Aviso × distrito: centroide del distrito en el polígono del aviso; población Censo 2025.',
+        'Damnificados: balance del Comando FEN (preliminar), no consolidado nacional.',
+        'Límites referenciales (no oficiales).'],
+});
+</script>
+<script>window.PRES={"tablero":"02","nombre":"Fenómeno El Niño","vista":1,"archivos":["V1-situacion-del-dia.html","V2-amenaza-72h.html","V3-exposicion.html","V4-emergencias.html","V5-bonos.html","V6-presupuesto-obras.html","V7-sequia-sur.html","V8-metodologia.html"],"titulos":["Situación del día","Amenaza a 72 h","Exposición","Emergencias, vías y salud","Bonos","Presupuesto y obras","Sequía sur","Metodología"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

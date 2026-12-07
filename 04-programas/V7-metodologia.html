@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>04-Programas · V7 Metodología</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/sala.js"></script>
+<style>
+  .der { display: grid; grid-template-rows: 1fr auto; gap: 12px; min-height: 0; }
+  table.rk td { padding: 5px 10px; font-size: 13.5px; white-space: normal; line-height: 1.3; vertical-align: top; }
+  table.rk td.f { font-weight: 700; color: var(--marino); white-space: nowrap; }
+  .fr { display: inline-block; font: 700 12px 'Public Sans'; padding: 2px 8px; border-radius: 10px; white-space: nowrap; }
+  .fr.dia { background: #DCEBF7; color: #143F6B; } .fr.mes { background: #EEF1F5; color: #3D4652; } .fr.viejo { background: #fff; color: #3D4652; border: 1px solid #9AA4B2; } .fr.conv { background: #fff; border: 1px dashed #9AA4B2; color: #5B6675; }
+  .calc { padding: 4px 16px 8px; display: grid; grid-template-columns: 170px 1fr; font: 500 13.5px/1.4 'Public Sans'; }
+  .calc > b { color: var(--marino); padding: 7px 0; border-bottom: 1px solid #E8EBF0; }
+  .calc > span { padding: 7px 0; border-bottom: 1px solid #E8EBF0; }
+  .calc > b:nth-last-child(2), .calc > span:last-child { border-bottom: none; }
+  .est { padding: 10px 14px 12px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .e { border: 1px solid var(--linea); border-top: 4px solid var(--marino); border-radius: var(--r); padding: 7px 9px; font: 500 12.5px/1.35 'Public Sans'; color: var(--suave); }
+  .e b { display: block; font: 800 14px 'Montserrat'; color: var(--texto); margin-bottom: 2px; }
+  .e.p { border-top-color: #F2C230; } .e.v { border-top-color: #F2C230; border-top-style: double; } .e.pv { border-top: 4px dashed #9AA4B2; } .e.c { border-top: 4px dashed #6B7684; }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div id="preg"></div>
+    <section class="col">
+      <div class="panel">
+        <div class="banda">Fecha de corte por fuente <small>frescura al 07 dic 2026</small></div>
+        <table class="rk">
+          <thead><tr><th>Fuente</th><th>Qué aporta</th><th>Último corte</th><th>Acceso</th><th>Frescura</th></tr></thead>
+          <tbody>
+            <tr><td class="f">MEF · Datos Abiertos</td><td>Devengado diario y transferencias (PVL, PCA, MIDIS)</td><td>06 dic 2026</td><td>Abierta (API)</td><td><span class="fr dia">Al día</span></td></tr>
+            <tr><td class="f">MIDIS · InfoMIDIS</td><td>Usuarios por programa y distrito (API)</td><td>oct 2026 · bim. V</td><td>Abierta (API)</td><td><span class="fr mes">~1 mes</span></td></tr>
+            <tr><td class="f">El Peruano · PRODUCE · ONP</td><td>Normas, padrones y cifras de los bonos</td><td>07 dic 2026</td><td>Abierta</td><td><span class="fr dia">Al día</span></td></tr>
+            <tr><td class="f">Contraloría</td><td>Informes de control del PVL (buscador JSON)</td><td>30 nov 2026</td><td>Abierta</td><td><span class="fr dia">Al día</span></td></tr>
+            <tr><td class="f">INEI · Censos 2025</td><td>Población por edad y distrito (REDATAM)</td><td>15 jul 2026</td><td>Abierta</td><td><span class="fr mes">Censal</span></td></tr>
+            <tr><td class="f">INEI · ENAHO 2025</td><td>Programas declarados y pobreza (módulos 37, 34 y 02)</td><td>2025 anual</td><td>Abierta</td><td><span class="fr mes">Anual</span></td></tr>
+            <tr><td class="f">INEI · RENAMU 2026</td><td>Beneficiarios del PVL por tipo y municipalidad</td><td>31 dic 2025</td><td>Abierta</td><td><span class="fr viejo">~1 año</span></td></tr>
+            <tr><td class="f">MIDIS · padrón PVL</td><td>Cumplimiento del envío del padrón</td><td>2025-I</td><td>Abierta</td><td><span class="fr viejo">~1 año</span></td></tr>
+            <tr><td class="f">INEI · mapa de pobreza</td><td>Pobreza distrital (solo intervalo)</td><td>2018</td><td>Abierta</td><td><span class="fr viejo">8 años · no se usa</span></td></tr>
+            <tr><td class="f">Banco de la Nación</td><td>Abonos y cobros de bonos y programas</td><td>—</td><td>Convenio</td><td><span class="fr conv">Por convenio</span></td></tr>
+            <tr><td class="f">MIDIS · PGH (SISFOH)</td><td>Hogares por clasificación socioeconómica</td><td>—</td><td>Convenio</td><td><span class="fr conv">Por convenio</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel" style="flex:1">
+        <div class="banda">Discrepancias y alertas de calidad <small>detectadas al armar el tablero</small></div>
+        <table class="rk">
+          <thead><tr><th>Tema</th><th>Qué se encontró</th><th>Qué hacemos</th></tr></thead>
+          <tbody>
+            <tr><td class="f">Totales de P65 y Contigo</td><td>824 351 y 142 771 idénticos en todos los cortes de InfoMIDIS (ago-2024 a oct-2026), aunque los distritos cambian</td><td>Sello «Por validar»; consulta al MIDIS</td></tr>
+            <tr><td class="f">Vigencia en la ENAHO</td><td>La regla P713 da 44 % más usuarios de P65 y 29 % más hogares Juntos que el registro</td><td>Sin cifra de filtración para P65, Juntos y Contigo</td></tr>
+            <tr><td class="f">Beneficiarios del PVL</td><td>Tres cifras distintas: declarados (RENAMU), registrados (padrón MIDIS) y atendidos (Contraloría)</td><td>Se usa RENAMU y la diferencia se trata como alerta</td></tr>
+            <tr><td class="f">Bono del pescador</td><td>FONDEPES giró S/ 45 M; 55 878 aptos × S/ 750 = S/ 41,9 M</td><td>Proxy «Por validar»; girado no es cobrado</td></tr>
+            <tr><td class="f">Población censada</td><td>REDATAM cuenta población censada, sin la omisión (que solo aparece en los tabulados, por nombre)</td><td>Cobertura &gt; 100 % = alerta de dato; en el PVL se reporta también &gt; 120 %</td></tr>
+            <tr><td class="f">Pobreza distrital</td><td>El último mapa es de 2018 y solo trae un intervalo, sin pobreza extrema</td><td>No se usa como denominador; se pide un mapa nuevo con el Censo 2025</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="der">
+      <div class="panel">
+        <div class="banda">Cómo se calcula <small>métodos propios del INEI</small></div>
+        <div class="calc">
+          <b>Cobertura bruta</b><span>Usuarios (InfoMIDIS) ÷ <b>toda</b> la población del tramo de edad (Censo 2025, población censada). No es la cobertura sobre la población objetivo pobre, que queda «Por convenio».</span>
+          <b>Filtración y subcobertura</b><span>ENAHO 2025, pobreza monetaria (no la CSE del SISFOH). CV por linealización (UPM = conglomerado); celdas con CV &gt; 15 % suprimidas. Inferencia nacional y departamental.</span>
+          <b>Gasto por usuario</b><span>Devengado 2026 (MEF) ÷ usuarios de oct-2026. Incluye gasto administrativo; la unidad va escrita (escolar, hogar abonado…).</span>
+          <b>Alertas del PVL</b><span>Cinco alertas por municipalidad con umbrales del piloto: cobertura 0-6 &gt; 100 %, gasto fuera de 0,3-3 veces la mediana provincial, ejecución &lt; 50 %, sin padrón, informe con responsabilidad.</span>
+          <b>Embudo de bonos</b><span>Objetivo INEI → previsto → aprobado → abonado → cobrado (esquema <b>fact_bono</b> común con el tablero 02). Un paso sin dato se dibuja rayado, nunca como cero.</span>
+          <b>Privacidad</b><span>Solo agregados; celdas &lt; 5 suprimidas (Ley 29733). En la versión publicada del PVL, municipalidades anónimas, mapa por región y cifras en rangos.</span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="banda">Estado de cada cifra <small>etiqueta visible en la lámina</small></div>
+        <div class="est">
+          <div class="e"><b>Real</b>Sale directo de la fuente</div>
+          <div class="e p"><b>Preliminar</b>Cálculo propio del INEI sin validar</div>
+          <div class="e v"><b>Por validar</b>Hay una duda concreta sobre el dato</div>
+          <div class="e pv"><b>Previsto</b>El dato aún no existe</div>
+          <div class="e c"><b>Por convenio</b>Solo con acuerdo de datos</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+Sala.pregunta(document.getElementById('preg'), '¿Por qué creer estas cifras?',
+  'Cada cifra lleva su fuente, su fecha de corte y su estado. Usuarios, gasto y focalización del Vaso de Leche son <b>abiertos y verificables</b>; el <b>cobro de los bonos</b> y la <b>cobertura sobre los pobres</b> dependen de convenios con el MIDIS y el Banco de la Nación.');
+Sala.marco({
+  titulo: 'Metodología', sub: 'Fuentes, fechas de corte, métodos de cálculo y alertas de calidad del tablero de programas sociales',
+  corte: '07 dic 2026', actualizacion: '07 dic 2026', fuente: 'INEI · inventario de 94 fuentes', frecuencia: 'Con cada actualización',
+  tablero: '04', vista: 7, territorio: ['Perú'], periodo: 'Vigente', estado: 'real', version: 'Final v2',
+  pie: ['Inventario completo: 94 fuentes verificadas el 07 dic 2026.', 'Cálculos: MEF Datos Abiertos, InfoMIDIS, INEI (Censos 2025, ENAHO 2025, RENAMU 2026) y Contraloría.'],
+});
+</script>
+<script>window.PRES={"tablero":"04","nombre":"Programas sociales","vista":7,"archivos":["V1-resumen-social.html","V2-cobertura.html","V3-bonos.html","V4-focalizacion.html","V5-vaso-de-leche.html","V6-ejecucion.html","V7-metodologia.html"],"titulos":["Resumen social","Cobertura por programa","Bonos","Focalización","Vaso de Leche (anónima)","Ejecución presupuestal","Metodología"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

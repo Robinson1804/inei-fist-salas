@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>02-FEN · V2 Amenaza a 72 h</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/peru-geo.js"></script>
+<script src="../_comun/sala.js"></script>
+<script src="datos-fen.js"></script>
+<style>
+  .col { gap: 10px; }
+  .tabla { flex: none; }
+  table.rk td { padding: 6px 12px; }
+  .der { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr auto; gap: 10px; min-height: 0; }
+  .der .ancho { grid-column: 1 / -1; }
+  .kpi .cuerpo-kpi { padding: 10px 16px; }
+  .kpi .cifra { font-size: 44px; }
+  .fte { font: 600 12.5px 'Public Sans'; color: #5B6675; padding: 0 16px 8px; }
+  table.av { width: 100%; flex: 1; border-collapse: collapse; font: 14px 'Public Sans'; }
+  table.av td { padding: 11px 12px; border-bottom: 1px solid #EEF1F5; vertical-align: middle; }
+  table.av td.n { font: 800 15px 'Montserrat'; color: var(--marino); width: 56px; }
+  table.av td.v { color: var(--suave); white-space: nowrap; font-size: 13px; }
+  table.av .chip { min-width: 84px; font-size: 12px; }
+  .emb { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 10px 16px 12px; }
+  .emb > div { border: 1px solid var(--linea); border-radius: 4px; padding: 8px 10px; }
+  .emb b { display: block; font: 800 28px 'Montserrat'; color: var(--marino); }
+  .emb span { font: 600 13px 'Public Sans'; color: var(--suave); }
+  .emb .tr { height: 10px; background: #EEF1F5; border-radius: 2px; overflow: hidden; margin: 6px 0 4px; }
+  .emb .tr i { display: block; height: 100%; }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div id="preg"></div>
+    <section class="col">
+      <div class="panel" style="flex:1">
+        <div class="duo"><div class="banda">Aviso de lluvia por distrito <small>SENAMHI N° 501 · 07 dic</small></div><div class="banda">Población bajo aviso naranja o rojo <small>26 unidades</small></div></div>
+        <div class="mapas"><div id="mAv"></div><div id="mPob"></div></div>
+        <div class="duo" style="border-top:1px solid var(--linea)"><div class="leyenda" id="lAv" style="border:0"></div><div class="leyenda" id="lPob" style="border:0;border-left:1px solid var(--linea)"></div></div>
+      </div>
+      <div class="panel tabla">
+        <div class="banda">Ríos frente a su umbral de emergencia <small>ANA · reporte N° 684-2026 · 07 dic</small></div>
+        <table class="rk">
+          <thead><tr><th>Río</th><th>Estación</th><th class="n">Caudal (m³/s)</th><th class="n">Umbral de emergencia</th><th>Caudal / umbral</th><th class="c">Estado</th></tr></thead>
+          <tbody id="rios"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="der">
+      <div class="kpi"><div class="banda naranja">Bajo aviso naranja o rojo</div>
+        <div class="cuerpo-kpi"><div class="cifra" id="kPob"></div><div class="sec">personas en <b id="kDis"></b> distritos</div></div>
+        <div class="fte">Aviso N° 501 × Censo 2025 · cálculo INEI</div></div>
+      <div class="kpi"><div class="banda rojo">Nivel 4 · extremo</div>
+        <div class="cuerpo-kpi"><div class="cifra" id="kP4"></div><div class="sec">personas en <b id="kD4"></b> distritos</div></div>
+        <div class="fte">lluvia en costa norte y sierra</div></div>
+      <div class="kpi ancho"><div class="banda">Estaciones hidrológicas en alerta <small>144 monitoreadas · 07 dic 05:00</small></div>
+        <div class="cuerpo-kpi"><div class="cifra">9</div><div class="sec"><b>1 en nivel 3</b> (Chira, Pte. Simón Rodríguez) · <b>2 en nivel 2</b> (Bellavista-Napo, Pte. Tocache-Huallaga) · 6 en nivel 1</div></div>
+        <div class="fte">SENAMHI · IDESEP estaciones en monitoreo</div></div>
+      <div class="kpi ancho"><div class="banda">Avisos meteorológicos vigentes <small>SENAMHI · emitidos 04-06 dic</small></div>
+        <table class="av" id="avisos"></table></div>
+      <div class="kpi ancho"><div class="banda celeste">Embalses de la costa y el sur <small>% del volumen útil · ANA</small></div>
+        <div class="emb" id="emb"></div></div>
+    </section>
+  </main>
+</div>
+<script>
+const D = window.DATOS_FEN, { fmt, pct } = Sala;
+const AV = [ { hasta: 1, color: 'gris', texto: 'Sin aviso' }, { hasta: 2, color: 'verde', texto: 'Nivel 1' }, { hasta: 3, color: 'amarillo', texto: 'Nivel 2' }, { hasta: 4, color: 'naranja', texto: 'Nivel 3' }, { hasta: Infinity, color: 'rojo', texto: 'Nivel 4 · extremo' } ];
+Sala.mapa(document.getElementById('mAv'), { nivel: 'dist', valor: u => D.dist[u] ? D.dist[u][5] : null, escala: AV });
+Sala.leyenda(document.getElementById('lAv'), AV.slice(1), 'Sin aviso');
+const u = {};
+for (const [ub, v] of Object.entries(D.dist)) if (v[5] >= 3) { const k = Sala.unidadDe(ub); u[k] = (u[k] ?? 0) + v[6]; }
+const SEQ = [ { hasta: 1, color: 's1', texto: 'Ninguna' }, { hasta: 100000, color: 's2', texto: '< 100 mil' }, { hasta: 300000, color: 's3', texto: '100–300 mil' }, { hasta: 600000, color: 's4', texto: '300–600 mil' }, { hasta: Infinity, color: 's5', texto: '≥ 600 mil' } ];
+Sala.mapa(document.getElementById('mPob'), { nivel: 'u26', valor: k => u[k] ?? 0, escala: SEQ });
+Sala.leyenda(document.getElementById('lPob'), SEQ, null);
+
+const r = D.res;
+document.getElementById('kPob').textContent = fmt(r.aviso3.pob + r.aviso4.pob);
+document.getElementById('kDis').textContent = fmt(r.aviso3.dist + r.aviso4.dist);
+document.getElementById('kP4').textContent = fmt(r.aviso4.pob);
+document.getElementById('kD4').textContent = fmt(r.aviso4.dist);
+
+const RIOS = [['Chira', 'Pte. Simón Rodríguez', 1359.16, 1300], ['Tumbes', 'El Tigre', 576.4, 1000], ['Rímac', 'Chosica', 38.7, 120], ['Piura', 'Puente Ñácara', 284.4, 1100], ['Chillón', 'Obrajillo', 7.1, 27.45]];
+const est = q => q >= 1 ? ['rojo', 'Emergencia'] : q >= 0.9 ? ['naranja', 'Alerta'] : q >= 0.7 ? ['amarillo', 'Vigilancia'] : ['verde', 'Normal'];
+document.getElementById('rios').innerHTML = RIOS.map(([rio, e, q, um]) => { const x = q / um, [c, t] = est(x);
+  return `<tr><td class="dist">${rio}</td><td>${e}</td><td class="n">${fmt(q, 1)}</td><td class="n">${fmt(um, 0)}</td><td style="width:30%">${Sala.barraCelda(Math.min(x, 1.2), 1.2, pct(100 * x, 0), x >= 1 ? '#D7263D' : '#9CC8EA')}</td><td class="c"><span class="chip ${c}">${t}</span></td></tr>`; }).join('');
+
+const AVS = [['501', 'Precipitaciones en la costa norte y sierra', 4, '06 – 08 dic'], ['503', 'Temperatura diurna alta en costa y sierra', 4, '07 – 10 dic'], ['504', 'Temperatura nocturna alta en costa y sierra', 4, '07 – 10 dic'], ['502', 'Incremento de viento en la costa', 2, '06 – 08 dic'], ['505', 'Llovizna en la costa centro y sur', 2, '08 – 10 dic']];
+document.getElementById('avisos').innerHTML = AVS.map(([n, t, l, v]) => `<tr><td class="n">${n}</td><td>${t}</td><td><span class="chip ${l === 4 ? 'rojo' : 'amarillo'}">${l === 4 ? 'Extrema' : 'Moderada'}</span></td><td class="v">${v}</td></tr>`).join('');
+
+const EMB = [['Poechos', 23.9, '05 dic', 'Piura'], ['Tinajones', 46.9, '04 dic', 'Lambayeque'], ['Paucarani', 29.5, '02 dic', 'Tacna']];
+document.getElementById('emb').innerHTML = EMB.map(([n, p, f, d]) => `<div><span>${n} · ${d}</span><b>${pct(p)}</b><div class="tr"><i style="width:${p}%;background:#0590D3"></i></div><span>al ${f}</span></div>`).join('');
+
+Sala.pregunta(document.getElementById('preg'), '¿Dónde va a llover y a cuántos afecta?',
+  `Hoy <b>${fmt(r.aviso3.pob + r.aviso4.pob)} personas</b> viven en <b>${r.aviso3.dist + r.aviso4.dist} distritos</b> con aviso de lluvia naranja o rojo, y el río <b>Chira</b> corre al <b>105 %</b> de su umbral de emergencia.`);
+
+Sala.marco({
+  titulo: 'Amenaza a 72 horas', sub: 'Avisos de lluvia, ríos y embalses frente a la población del Censo 2025',
+  corte: '07 dic 2026 05:00', actualizacion: '07 dic 2026', fuente: 'SENAMHI · ANA · INEI', frecuencia: 'Diaria (varias por día)',
+  tablero: '02', vista: 2, pestanas: ['Situación del día', 'Amenaza a 72 h', 'Exposición', 'Emergencias, vías y salud', 'Bonos', 'Presupuesto y obras', 'Sequía sur', 'Metodología'],
+  territorio: ['Perú', 'Todos los departamentos'], periodo: 'Hoy + 72 h', estado: 'real', version: 'Final v3 · 7-dic-2026',
+  pie: ['Aviso × distrito: centroide del distrito en el polígono del aviso N° 501 (día 07 dic).', 'Estado del río: caudal / umbral de emergencia (≥ 100 % emergencia, ≥ 90 % alerta, ≥ 70 % vigilancia).', 'Límites referenciales (no oficiales).'],
+});
+</script>
+<script>window.PRES={"tablero":"02","nombre":"Fenómeno El Niño","vista":2,"archivos":["V1-situacion-del-dia.html","V2-amenaza-72h.html","V3-exposicion.html","V4-emergencias.html","V5-bonos.html","V6-presupuesto-obras.html","V7-sequia-sur.html","V8-metodologia.html"],"titulos":["Situación del día","Amenaza a 72 h","Exposición","Emergencias, vías y salud","Bonos","Presupuesto y obras","Sequía sur","Metodología"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>02-FEN · V8 Metodología</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/sala.js"></script>
+<style>
+  .col { gap: 10px; }
+  .der { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+  table.rk.d td { white-space: normal; font-size: 13px; line-height: 1.3; padding: 5px 10px; vertical-align: top; }
+  table.rk.d th { font-size: 11.5px; padding: 7px 10px; }
+  table.rk.d td.f { white-space: nowrap; color: var(--suave); }
+  table.rk.d td.fu { font-weight: 700; color: var(--marino); white-space: nowrap; }
+  .chip.s { min-width: 0; font-size: 12px; padding: 2px 8px; white-space: nowrap; }
+  .chip.neutro { background: #EEF1F5; color: #3D4652; }
+  .pasos { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 8px; padding: 10px 16px 4px; }
+  .pasos .p { border: 1px solid var(--linea); border-top: 5px solid; border-radius: 3px; padding: 7px 10px; }
+  .pasos .p b { display: block; font: 800 15px 'Montserrat'; }
+  .pasos .p span { font: 12.5px/1.3 'Public Sans'; color: var(--suave); }
+  .pasos .fl { font: 800 20px 'Montserrat'; color: #5B6675; }
+  .nota { font: 12.5px/1.4 'Public Sans'; color: var(--suave); padding: 4px 16px 8px; }
+  .met { list-style: none; padding: 8px 16px; display: grid; gap: 7px; }
+  .met li { display: grid; grid-template-columns: 150px 1fr; gap: 10px; font: 13.5px/1.35 'Public Sans'; padding-bottom: 6px; border-bottom: 1px solid #EEF1F5; }
+  .met li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .met b { color: var(--marino); font-weight: 700; }
+  .jer { display: grid; grid-template-columns: 120px 1fr; gap: 6px 10px; padding: 8px 16px; font: 13.5px/1.35 'Public Sans'; }
+  .jer > span:nth-child(odd) { font-weight: 700; color: var(--marino); }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div id="preg"></div>
+    <section class="col">
+      <div class="panel" style="flex:1.15">
+        <div class="banda">Fecha de corte por fuente <small>frescura al 07 dic: verde = al día · ámbar = 1 a 4 meses de rezago · rojo = 5 meses o más, o detenida</small></div>
+        <table class="rk d"><thead><tr><th>Fuente</th><th>Qué publica</th><th>Último corte</th><th>Frecuencia</th><th>Acceso</th><th>Frescura</th></tr></thead><tbody id="cortes"></tbody></table>
+      </div>
+      <div class="panel" style="flex:1">
+        <div class="banda">Discrepancias y alertas de calidad <small>detectadas al armar el tablero</small></div>
+        <table class="rk d"><thead><tr><th>Tema</th><th>Fuente A</th><th>Fuente B</th><th>Qué hacemos</th></tr></thead><tbody id="disc"></tbody></table>
+      </div>
+    </section>
+
+    <section class="der">
+      <div class="panel">
+        <div class="banda">Cómo se calcula <small>métodos propios del INEI</small></div>
+        <ul class="met">
+          <li><b>Población bajo aviso</b><span>Distrito cuyo <b>centroide</b> cae en el polígono del aviso SENAMHI (nivel máximo) × población total del Censo 2025. En producción: intersección por manzana.</span></li>
+          <li><b>Población expuesta</b><span>Población en zona susceptible por distrito del <b>escenario CENEPRED</b> (doc. 23732, dic-feb), calculada con el Censo 2025.</span></li>
+          <li><b>Emergencias</b><span>SINPAD, tipo de peligro «lluvias intensas» (693), por <b>fecha del evento</b>, desde el 1 mar 2026 (inicio del evento según ENFEN).</span></li>
+          <li><b>Embudo de bonos</b><span>Población objetivo INEI → previsto → padrón → abonado → cobrado. Un paso sin dato se dibuja <b>rayado con su estado</b>, nunca como cero.</span></li>
+          <li><b>Supresión</b><span>Celdas con menos de 5 casos (menos de 10 en datos sensibles) no se publican. Pagos solo agregados por ubigeo (Ley 29733).</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="banda">Jerarquía de fuentes <small>si dos cifras difieren, manda la primera</small></div>
+        <div class="jer">
+          <span>Daños</span><span>SINPAD (INDECI) › balance del Comando FEN › prensa</span>
+          <span>Presupuesto</span><span>SIAF / Consulta Amigable (MEF) › GeoPerú PP 0068 › notas de prensa</span>
+          <span>Normas y bonos</span><span>El Peruano (texto de la norma) › notas del MEF y MIDIS</span>
+          <span>Amenaza</span><span>ENFEN (estado) › SENAMHI (avisos) › ANA (caudales y embalses)</span>
+        </div>
+      </div>
+      <div class="panel" style="flex:1">
+        <div class="banda celeste">Estado de cada cifra <small>etiqueta visible en la lámina</small></div>
+        <div class="pasos">
+          <div class="p" style="border-top-color:#F2C230"><b>P · Preliminar</b><span>Prensa o balance sin base de datos</span></div><span class="fl">→</span>
+          <div class="p" style="border-top-color:#0590D3"><b>R · Registro</b><span>Base oficial del día (SINPAD, SIAF, SENAMHI)</span></div><span class="fl">→</span>
+          <div class="p" style="border-top-color:#143F6B"><b>D · Definitiva</b><span>Cierre mensual o censal validado</span></div>
+        </div>
+        <div class="nota">Además: <b>Previsto</b> (depende de una norma o un padrón aún no publicados) y <b>Por convenio</b> (no hay fuente abierta). Un dato con más de 48 h en amenaza o daños se muestra en gris como desactualizado.</div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+const FR = { ok: ['verde', 'Al día'], r1: ['amarillo', '~1 mes'], r2: ['amarillo', '2 meses'], r5: ['rojo', '5 meses'], det: ['rojo', 'Detenida'], conv: ['neutro', 'Convenio'] };
+const C = [
+  ['ENFEN', 'Estado de alerta y magnitud', '30 nov 2026', 'Quincenal', 'Abierta', 'ok'],
+  ['SENAMHI', 'Avisos (API e IDESEP)', '06 dic 22:25', 'Varias al día', 'Abierta', 'ok'],
+  ['ANA', 'Caudales, embalses, Titicaca', '07 dic 2026', 'Diaria', 'Abierta (POST)', 'ok'],
+  ['IGP', 'ICEN', 'set 2026', 'Mensual', 'Abierta', 'r2'],
+  ['INDECI · SINPAD API', 'Lista de emergencias', '06 dic 2026', 'Diaria', 'Abierta', 'ok'],
+  ['INDECI · SINPAD capa', 'Daños por distrito', '12 may 2026', '—', 'Abierta', 'det'],
+  ['CENEPRED', 'Escenario de riesgo (doc. 23732)', '04 dic 2026', 'Trimestral', 'Abierta', 'ok'],
+  ['MEF · GeoPerú', 'Gasto FEN y PP 0068', '05 – 07 dic', 'Diaria', 'Abierta', 'ok'],
+  ['MVCS', 'Bono de arrendamiento (BAE)', '31 oct 2026', 'Mensual', 'Abierta', 'r1'],
+  ['SENAMHI', 'Sequía distrital (SPI-3)', 'jul 2026', '—', 'Abierta', 'r5'],
+  ['MIDIS · BN', 'Padrón y cobro de bonos', '—', '—', 'Convenio', 'conv'],
+];
+document.getElementById('cortes').innerHTML = C.map(([f, q, c, fr, a, e]) =>
+  `<tr><td class="fu">${f}</td><td>${q}</td><td class="f">${c}</td><td class="f">${fr}</td><td class="f">${a}</td><td><span class="chip s ${FR[e][0]}">${FR[e][1]}</span></td></tr>`).join('');
+const D = [
+  ['Avance de ANIN', 'GeoPerú: <b>85,3 %</b> (PIM S/ 4 019 mill., 164 proyectos)', 'Consulta Amigable, pliego ANIN: PIM S/ 191 mill.', 'Se muestra con nota; se pide aclaración a MEF y ANIN'],
+  ['Fecha del BI del MEF', 'Cabecera: «12 jun 2026»', 'Dato: 05 dic 2026 (coincide con El Peruano)', 'Se usa la fecha del dato, no la de la cabecera'],
+  ['Damnificados en Piura', 'Comando FEN: <b>947</b> (02 dic)', 'Titular de prensa (sin verificar): «más de 6 000»', 'Manda el Comando FEN; se marca Preliminar'],
+  ['Obras paralizadas', 'INFObras: <b>1 529</b> paralizadas (todas)', 'Contraloría: 1 508 en puntos críticos', 'Universos distintos: se muestran ambas'],
+  ['Comunicado ENFEN vigente', 'Vigente: <b>N° 21-2026</b> (30 nov)', 'Fuentes que aún citan el N° 20', 'Se verifica en enfen.imarpe.gob.pe'],
+  ['Usuarios de programas', 'InfoMIDIS: Pensión 65 y Contigo', 'Totales idénticos en todos los cortes', 'Por validar con el MIDIS'],
+];
+document.getElementById('disc').innerHTML = D.map(([t, a, b, q]) => `<tr><td class="fu">${t}</td><td>${a}</td><td>${b}</td><td>${q}</td></tr>`).join('');
+Sala.pregunta(document.getElementById('preg'), '¿Por qué creer estas cifras?',
+  'Cada cifra lleva su fuente, su fecha de corte y su estado. La amenaza, las emergencias y el gasto están <b>al día y abiertos</b>; los <b>daños y el cobro de bonos dependen de convenios</b> con INDECI y MIDIS, y lo que no existe se muestra como tal, nunca como cero.');
+Sala.marco({
+  titulo: 'Metodología', sub: 'Fuentes, fechas de corte, métodos de cálculo y discrepancias del tablero FEN',
+  corte: '07 dic 2026', actualizacion: '07 dic 2026', fuente: 'INEI · inventario de 145 fuentes', frecuencia: 'Con cada actualización',
+  tablero: '02', vista: 8, pestanas: ['Situación del día', 'Amenaza a 72 h', 'Exposición', 'Emergencias, vías y salud', 'Bonos', 'Presupuesto y obras', 'Sequía sur', 'Metodología'],
+  territorio: ['Perú'], periodo: 'Vigente', estado: 'real', version: 'Final v4 · 7-dic-2026',
+  pie: ['Inventario completo: 02-emergencias-fen/fuentes-consumibles.csv (145 fuentes verificadas el 07 dic 2026).', 'Fichas de indicador: indicadores.md (A1–H4).'],
+});
+</script>
+<script>window.PRES={"tablero":"02","nombre":"Fenómeno El Niño","vista":8,"archivos":["V1-situacion-del-dia.html","V2-amenaza-72h.html","V3-exposicion.html","V4-emergencias.html","V5-bonos.html","V6-presupuesto-obras.html","V7-sequia-sur.html","V8-metodologia.html"],"titulos":["Situación del día","Amenaza a 72 h","Exposición","Emergencias, vías y salud","Bonos","Presupuesto y obras","Sequía sur","Metodología"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

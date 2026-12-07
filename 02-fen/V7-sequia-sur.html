@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>02-FEN · V7 Sequía sur</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/peru-geo.js"></script>
+<script src="../_comun/sala.js"></script>
+<script src="datos-v7.js"></script>
+<style>
+  .col { gap: 10px; }
+  .arriba { flex: 1; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 10px; min-height: 0; }
+  .mapa1 { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 8px 8px; min-height: 0; position: relative; }
+  .mapa1 svg { height: 100%; max-width: 100%; opacity: .8; }
+  .mapa1 .tag { position: absolute; top: 10px; left: 10px; }
+  #serie { flex: 1; padding: 12px 0 0; min-height: 0; }
+  .tabla { flex: none; }
+  table.rk td, table.rk th { padding: 5px 10px; }
+  .der { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; gap: 10px; min-height: 0; }
+  .der .ancho { grid-column: 1 / -1; }
+  .kpi .cuerpo-kpi { padding: 10px 16px; }
+  .kpi .cifra { font-size: 40px; }
+  .fte { font: 600 12.5px 'Public Sans'; color: #5B6675; padding: 0 16px 8px; }
+  .pron { padding: 14px 16px; font: 16px/1.5 'Public Sans'; }
+  .pron li { padding: 6px 0 !important; }
+  .pron li { margin-left: 18px; padding: 3px 0; }
+  .pron b { color: var(--marino); }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div id="preg"></div>
+    <section class="col">
+      <div class="arriba">
+        <div class="panel"><div class="banda">Sequía agrícola por distrito <small>SPI-3 · SENAMHI</small></div>
+          <div class="mapa1" id="mapa"><span class="tag previsto">Dato de julio 2026 · desactualizado</span></div><div class="leyenda" id="ley"></div></div>
+        <div class="panel"><div class="banda">Nivel del lago Titicaca <small>cm sobre la cota 3 808 m s. n. m. · Muelle Enafer (Puno) · ANA</small></div>
+          <div id="serie"></div></div>
+      </div>
+      <div class="panel tabla">
+        <div class="banda">Embalses del sur con menor almacenamiento <small>% del volumen útil · ANA · 30 nov – 05 dic</small></div>
+        <table class="rk">
+          <thead><tr><th>Embalse</th><th>Departamento</th><th class="n">Volumen útil (<span style="text-transform:none">hm³</span>)</th><th>Almacenado</th><th class="n">Fecha</th></tr></thead>
+          <tbody id="rank"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="der">
+      <div class="kpi"><div class="banda">Lago Titicaca</div>
+        <div class="cuerpo-kpi"><div class="cifra m">3 808,32</div><div class="sec">m s. n. m. · <b id="kBaja"></b> desde junio · en descenso</div></div>
+        <div class="fte">ANA · 05 dic · sin cota normal publicada</div></div>
+      <div class="kpi"><div class="banda celeste">Embalses del sur</div>
+        <div class="cuerpo-kpi"><div class="cifra m" id="kEmb"></div><div class="sec">del volumen útil (promedio ponderado de <b id="kEmbN"></b> embalses)</div></div>
+        <div class="fte">Arequipa, Ayacucho, Cusco, Moquegua, Puno y Tacna</div></div>
+      <div class="kpi ancho"><div class="banda gris">Distritos con sequía agrícola (SPI-3 ≤ −1) <span class="tag previsto" style="background:#fff">Rezago 5 meses</span></div>
+        <div class="cuerpo-kpi"><div class="cifra m" id="kSec"></div><div class="sec">distritos · <b id="kSecP"></b> habitantes (Censo 2025) · dato de <b>julio 2026</b>: no usar como semáforo de hoy</div></div>
+        <div class="fte">SENAMHI IDESEP · se pide actualización decadal</div></div>
+      <div class="kpi ancho"><div class="banda">Qué se espera <small>ENFEN · Comunicado N° 21-2026</small></div>
+        <ul class="pron">
+          <li>Lluvias de <b>normales a bajo lo normal</b> en la sierra sur y el altiplano hasta febrero.</li>
+          <li>El <b>Titicaca</b> seguiría por debajo de su nivel normal.</li>
+          <li>Caudales amazónicos del centro y sur <b>bajo lo normal</b>.</li>
+          <li>Riesgo por déficit hídrico por distrito: escenario CENEPRED (doc. 22787) · <span class="tag previsto">Cálculo previsto</span></li>
+        </ul></div>
+    </section>
+  </main>
+</div>
+<script>
+const V = window.DATOS_V7, { fmt, pct } = Sala;
+const SP = [ { hasta: -1.999, color: 'rojo', texto: 'Extremo (≤ −2)' }, { hasta: -1.499, color: 'naranja', texto: 'Severo' }, { hasta: -0.999, color: 'amarillo', texto: 'Moderado' }, { hasta: 1, color: 'verde', texto: 'Normal' }, { hasta: Infinity, color: 'azul', texto: 'Húmedo (≥ 1)' } ];
+Sala.mapa(document.getElementById('mapa'), { nivel: 'dist', valor: u => V.spi[u] ?? null, escala: SP });
+Sala.leyenda(document.getElementById('ley'), SP);
+const t = V.titicaca.filter(x => x[1] !== null);
+const et = t.map(([f], i) => { const [d, m] = f.split('-'); return (i % 4 === 0) ? `${+d}/${+m}` : ''; });
+const baja = Math.round(100 * (t[0][1] - t[t.length - 1][1]));
+document.getElementById('kBaja').textContent = '−' + baja + ' cm';
+const sur = V.emb;
+document.getElementById('kEmb').innerHTML = fmt(V.embPond, 1) + '<small> %</small>';
+document.getElementById('kEmbN').textContent = sur.length;
+document.getElementById('kSec').textContent = fmt(V.secos);
+document.getElementById('kSecP').textContent = fmt(V.pobSecos);
+document.getElementById('rank').innerHTML = sur.slice(0, 6).map(([n, d, f, vu, p]) =>
+  `<tr><td class="dist">${n}</td><td>${d}</td><td class="n">${fmt(vu, 1)}</td><td style="width:36%">${Sala.barraCelda(p, 100, pct(p), '#0590D3')}</td><td class="n">${f.replace('-Dic', ' dic').replace('-Nov', ' nov')}</td></tr>`).join('');
+Sala.pregunta(document.getElementById('preg'), '¿Hay riesgo de sequía en el sur?',
+  `El Titicaca bajó <b>${baja} cm desde junio</b> y sigue descendiendo; los embalses del sur guardan <b>${fmt(V.embPond, 1)} %</b> de su volumen útil y Bamputañe está al <b>1,0 %</b>. El monitoreo distrital de sequía tiene <b>5 meses de rezago</b>.`);
+Sala.marco({
+  titulo: 'Sequía en el sur', sub: 'El otro frente de El Niño: lluvia deficitaria, embalses y lago Titicaca',
+  corte: '05 dic 2026', actualizacion: '07 dic 2026', fuente: 'ANA · SENAMHI · ENFEN', frecuencia: 'Semanal',
+  tablero: '02', vista: 7, pestanas: ['Situación del día', 'Amenaza a 72 h', 'Exposición', 'Emergencias, vías y salud', 'Bonos', 'Presupuesto y obras', 'Sequía sur', 'Metodología'],
+  territorio: ['Perú', 'Sur'], periodo: 'Jun – dic 2026', estado: 'preliminar', version: 'Final v3 · 7-dic-2026',
+  pie: ['Fase 2 del tablero. SPI-3: índice estandarizado de precipitación a 3 meses (escala oficial McKee).', 'Embalses del sur: promedio ponderado por volumen útil.', 'Límites referenciales.'],
+});
+const elS = document.getElementById('serie');
+Sala.serie(elS, { etiquetas: et, series: [{ nombre: 'Nivel del lago Titicaca (cm sobre 3 808 m, semanal)', color: '#143F6B', datos: t.map(x => Math.round(100 * (x[1] - 3808))) }], dec: 0, redondo: true, alto: elS.clientHeight - 58 });
+</script>
+<script>window.PRES={"tablero":"02","nombre":"Fenómeno El Niño","vista":7,"archivos":["V1-situacion-del-dia.html","V2-amenaza-72h.html","V3-exposicion.html","V4-emergencias.html","V5-bonos.html","V6-presupuesto-obras.html","V7-sequia-sur.html","V8-metodologia.html"],"titulos":["Situación del día","Amenaza a 72 h","Exposición","Emergencias, vías y salud","Bonos","Presupuesto y obras","Sequía sur","Metodología"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

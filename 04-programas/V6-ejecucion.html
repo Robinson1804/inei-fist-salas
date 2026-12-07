@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>04-Programas · V6 Ejecución presupuestal</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/sala.js"></script>
+<script src="../_comun/peru-geo.js"></script>
+<script src="datos-04.js"></script>
+<style>
+  .izq { display: grid; grid-template-rows: 1fr 285px; gap: 12px; min-height: 0; }
+  .der { display: grid; grid-template-rows: auto auto 1fr; gap: 12px; min-height: 0; }
+  .prog { padding: 8px 18px; display: grid; gap: 7px; align-content: center; flex: 1; }
+  .prog .f { display: grid; grid-template-columns: 200px 1fr 118px 64px 168px; gap: 12px; align-items: center; font: 500 15px 'Public Sans'; }
+  .prog .f b.nm { font-weight: 700; color: var(--texto); white-space: nowrap; }
+  .prog .t { position: relative; height: 22px; background: #E6ECF3; border-radius: 2px; }
+  .prog .t i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--marino); border-radius: 2px; }
+  .prog .m { text-align: right; font-size: 13.5px; color: var(--suave); }
+  .prog .m b { color: var(--texto); }
+  .prog .p { text-align: right; font: 800 18px 'Montserrat'; color: var(--marino); }
+  .prog .gu { text-align: right; } .prog .gu b { font: 800 17px 'Montserrat'; color: var(--marino); display: block; } .prog .gu small { font: 500 12px 'Public Sans'; color: var(--suave); }
+  .prog .f { min-height: 40px; }
+  .prog .f.cab { font: 700 12px 'Public Sans'; color: var(--suave); text-transform: uppercase; letter-spacing: .3px; }
+  .prog .ley { font: 500 13px 'Public Sans'; color: var(--suave); }
+  .prog .ley i { display: inline-block; width: 14px; height: 12px; margin: 0 6px 0 16px; vertical-align: -1px; border-radius: 2px; }
+  .lienzo { flex: 1; min-height: 0; position: relative; padding: 4px 12px 6px; }
+  .lienzo svg { position: absolute; inset: 0; }
+  .kbig { padding: 10px 16px 12px; display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: center; }
+  .kbig .c { font: 800 50px/1 'Montserrat'; color: var(--marino); }
+  .kbig .s { font: 500 14px/1.4 'Public Sans'; color: var(--suave); }
+  .kbig .s b { color: var(--texto); }
+  .k2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .kc { background: #fff; border: 1px solid var(--linea); border-radius: var(--r); overflow: hidden; }
+  .kc .banda { font-size: 13px; padding: 8px 12px; }
+  .kc .b { padding: 8px 12px 10px; }
+  .kc .c { font: 800 38px/1.05 'Montserrat'; color: var(--marino); }
+  .kc .s { font: 500 13px/1.35 'Public Sans'; color: var(--suave); }
+  .kc .s b { color: var(--texto); }
+  .mapa1 { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 6px; }
+  .mapa1 svg { height: 100%; max-width: 100%; }
+  .lado { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .nm2 { font: 500 12.5px/1.4 'Public Sans'; color: var(--suave); padding: 0 14px 10px; }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div id="preg"></div>
+    <section class="izq">
+      <div class="panel">
+        <div class="banda">Avance por programa del MIDIS <small>devengado ÷ PIM · millones de soles</small></div>
+        <div class="prog" id="prog"></div>
+      </div>
+      <div class="panel">
+        <div class="banda">Devengado mensual del MIDIS, 2026 <small>millones de soles</small></div>
+        <div class="lienzo" id="mes"></div>
+      </div>
+    </section>
+
+    <section class="der">
+      <div class="kpi">
+        <div class="banda">MIDIS · pliego 040</div>
+        <div class="kbig"><div class="c">91,8 %</div><div class="s">devengado <b>S/ 7 011,7 M</b> de un PIM de <b>S/ 7 640,5 M</b> · al 6 de diciembre</div></div>
+      </div>
+      <div class="k2">
+        <div class="kc"><div class="banda celeste">Vaso de Leche · municipios</div><div class="b"><div class="c">83,2 %</div><div class="s">S/ 473,4 M de <b>S/ 569,2 M</b> · <b>1 891</b> municipalidades (detalle en V5)</div></div></div>
+        <div class="kc"><div class="banda celeste">Complementación alimentaria</div><div class="b"><div class="c">87,6 %</div><div class="s">S/ 501,9 M de <b>S/ 572,9 M</b> · <b>251</b> ejecutoras, sobre todo provinciales</div></div></div>
+      </div>
+      <div class="panel">
+        <div class="banda">Avance por departamento de la meta <small>MIDIS · de 84,1 % a 96,9 %</small></div>
+        <div class="lado"><div class="mapa1" id="mapa"></div><div class="leyenda" id="ley"></div></div>
+        <div class="nm2">Es el departamento de la <b>meta presupuestal</b>, no la residencia del usuario: las unidades ejecutoras están en Lima.</div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+const F = Sala.fmt, D = window.D04;
+Sala.pregunta(document.getElementById('preg'), '¿Cuánto del presupuesto social se ha gastado?',
+  'Pensión 65 y Contigo ejecutaron el <b>99 %</b>; <b>Juntos (85,5 %)</b> y la <b>alimentación escolar (88,5 %)</b> van más lentos. El Vaso de Leche municipal está en <b>83,2 %</b>.');
+Sala.marco({
+  titulo: 'Ejecución presupuestal social', sub: 'PIM y devengado 2026 de los programas del MIDIS y de los gobiernos locales',
+  corte: '06 dic 2026', actualizacion: '07 dic 2026', fuente: 'MEF · Datos Abiertos (devengado diario)', frecuencia: 'Diaria',
+  tablero: '04', vista: 6, territorio: ['Perú'], periodo: '2026', estado: 'real', version: 'Final v4',
+  pie: ['Diciembre es parcial: no es una caída.', 'Por usuario = devengado 2026 ÷ usuarios oct-2026 (incluye gasto administrativo; P65, el adicional de S/ 350).', 'MIDIS por departamento de la meta.'],
+});
+
+const P = [['Alimentación escolar (PAE)', 2544.1, 2252.5, 'S/ 541', 'por escolar'], ['Pensión 65', 2106.5, 2090.4, 'S/ 2 536', 'por usuario · por validar'], ['Juntos', 1079.7, 923.2, 'S/ 1 249', 'por hogar abonado'], ['Cuna Más', 1040.4, 934.9, '—', 'sin unidad común'],
+           ['FONCODES', 340.5, 328.1, 'S/ 2 114', 'por hogar en proyecto'], ['Contigo', 273.6, 270.4, 'S/ 1 894', 'por usuario · por validar'], ['Sede central MIDIS', 168.3, 132.3, '', ''], ['PAÍS (Tambos)', 87.4, 80.0, '', '']];
+const MX = 2544.1;
+document.getElementById('prog').innerHTML = '<div class="f cab"><span></span><span></span><span class="m">Dev. / PIM</span><span class="m">Avance</span><span class="m">Por usuario 2026</span></div>' + P.map(([n, pim, dev, gu, un]) => `<div class="f"><b class="nm">${n}</b><div class="t" style="width:${Math.max(6, 100 * pim / MX)}%"><i style="width:${100 * dev / pim}%"></i></div>`
+  + `<div class="m"><b>${F(dev, 1)}</b> / ${F(pim, 1)}</div><div class="p">${Sala.pct(100 * dev / pim)}</div><div class="gu">${gu ? `<b>${gu}</b><small>${un}</small>` : ''}</div></div>`).join('')
+  + '<div class="ley"><i style="background:#143F6B;margin-left:0"></i>Devengado<i style="background:#E6ECF3"></i>PIM (largo de la barra proporcional al presupuesto)</div>';
+
+document.fonts.ready.then(() => {
+  const el = document.getElementById('mes'), W = el.clientWidth, H = el.clientHeight, pl = 50, pr = 14, pt = 22, pb = 26;
+  const M = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Set', 'Oct', 'Nov', 'Dic'];
+  const v = [382.0, 539.0, 466.2, 521.1, 778.5, 766.2, 672.3, 501.4, 698.5, 705.8, 913.4, 67.3];
+  const max = 1000, y = t => pt + (H - pt - pb) * (1 - t / max), cw = (W - pl - pr) / 12, bw = cw * .62;
+  let g = `<defs><pattern id="ray" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><rect width="3" height="6" fill="#9CC8EA"/></pattern></defs>`;
+  for (let t = 0; t <= max; t += 250) g += `<line x1="${pl}" x2="${W - pr}" y1="${y(t)}" y2="${y(t)}" stroke="#E8EBF0"/><text x="${pl - 8}" y="${y(t) + 4}" text-anchor="end" font-size="12" fill="#5B6675">${F(t)}</text>`;
+  v.forEach((d, i) => {
+    const cx = pl + cw * i + cw / 2, par = i === 11;
+    g += `<rect x="${cx - bw / 2}" y="${y(d)}" width="${bw}" height="${y(0) - y(d)}" fill="${par ? 'url(#ray)' : '#143F6B'}" ${par ? 'stroke="#0590D3"' : ''}/>`
+      + `<text x="${cx}" y="${y(d) - 6}" text-anchor="middle" font-size="13" font-weight="700" fill="${par ? '#0379B3' : '#143F6B'}">${F(d, 0)}${par ? ' · parcial' : ''}</text>`
+      + `<text x="${cx}" y="${H - 7}" text-anchor="middle" font-size="13" font-weight="600" fill="#3D4652">${M[i]}</text>`;
+  });
+  el.innerHTML = `<svg width="${W}" height="${H}" font-family="Public Sans">${g}</svg>`;
+
+  const nrm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
+  const cod = Object.fromEntries(D.cob_u26.P65.map(r => [nrm(r.nombre), r.cod]));
+  const av = {};
+  D.ejec_dep.forEach(r => {
+    const n = nrm(r.dep);
+    if (n === 'LIMA') { av.LM = r.av; av.LP = r.av; }
+    else if (n.includes('CALLAO')) av['07'] = r.av;
+    else if (cod[n]) av[cod[n]] = r.av;
+  });
+  const ESC = Sala.SEQ([88, 90, 92, 94], t => t + ' %');
+  Sala.mapa(document.getElementById('mapa'), { nivel: 'u26', valor: c => av[c] ?? null, escala: ESC });
+  Sala.leyenda(document.getElementById('ley'), ESC, null);
+});
+</script>
+<script>window.PRES={"tablero":"04","nombre":"Programas sociales","vista":6,"archivos":["V1-resumen-social.html","V2-cobertura.html","V3-bonos.html","V4-focalizacion.html","V5-vaso-de-leche.html","V6-ejecucion.html","V7-metodologia.html"],"titulos":["Resumen social","Cobertura por programa","Bonos","Focalización","Vaso de Leche (anónima)","Ejecución presupuestal","Metodología"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

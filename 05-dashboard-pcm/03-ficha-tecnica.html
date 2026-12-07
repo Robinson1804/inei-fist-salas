@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>05-PCM · V3 Ficha técnica</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/sala.js"></script>
+<style>
+  .cuerpo { grid-template-columns: 1fr 1fr 1fr; }
+  .sec { background: #fff; border: 1px solid var(--linea); border-radius: var(--r); display: flex; flex-direction: column; min-height: 0; }
+  .sec h3 { display: flex; align-items: center; gap: 10px; font: 700 14px 'Montserrat'; text-transform: uppercase; letter-spacing: .4px; color: #fff; background: var(--marino); padding: 9px 14px; }
+  .sec h3 .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: var(--marino); font-size: 12px; }
+  .sec dl { display: grid; grid-template-columns: 150px 1fr; font: 14px/1.4 'Public Sans'; }
+  .sec dt { padding: 7px 14px; color: var(--suave); font-weight: 600; border-top: 1px solid #EDF0F4; }
+  .sec dd { padding: 7px 14px 7px 0; border-top: 1px solid #EDF0F4; }
+  .sec dl > dt:first-child, .sec dl > dt:first-child + dd { border-top: 0; }
+  .falta { color: #8A6D00; font-style: italic; }
+  .falta::before { content: 'Por definir · '; font-style: normal; font-weight: 700; }
+  .valor { display: flex; align-items: baseline; gap: 14px; padding: 12px 14px; }
+  .valor .cifra { font: 800 56px/1 'Montserrat'; color: var(--marino); }
+  .valor .cifra small { font-size: 28px; }
+  .valor div { font: 14px/1.4 'Public Sans'; color: var(--suave); }
+  .aviso { margin: 0 14px 12px; padding: 8px 12px; background: #FFF8E6; border-left: 4px solid var(--amarillo); font: 13px/1.4 'Public Sans'; }
+  .codigo { font: 600 13px 'Public Sans'; background: #F1F4F8; padding: 2px 6px; border-radius: 3px; }
+  .descargas { display: flex; gap: 8px; padding: 10px 14px; flex-wrap: wrap; }
+  .descargas span { border: 1px solid var(--marino); color: var(--marino); font: 700 13px 'Public Sans'; padding: 6px 12px; border-radius: 3px; }
+  .cita { margin: 0 14px 12px; padding: 8px 12px; background: #F4F6F9; font: 13px/1.4 'Public Sans'; }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div id="preg"></div>
+    <section class="col">
+      <div class="sec">
+        <h3><span class="n">1</span>Qué mide</h3>
+        <dl>
+          <dt>Indicador</dt><dd><b>DIS-B1-01</b> · Población con discapacidad (número y %), umbral del Grupo de Washington</dd>
+          <dt>Definición</dt><dd>Persona de 5+ años con "mucha dificultad" o que "no puede" en al menos 1 de 7 actividades: ver, oír, hablar, caminar, usar brazos y manos, recordar, relacionarse</dd>
+          <dt>Universo</dt><dd>Población censada de 5 años y más; informante calificado (proxy)</dd>
+          <dt>Unidad</dt><dd>% y personas</dd>
+          <dt>Sentido</dt><dd><span class="falta">indicador estructural: no se pinta como semáforo</span></dd>
+        </dl>
+      </div>
+      <div class="sec">
+        <h3><span class="n">2</span>Cómo se calcula</h3>
+        <dl>
+          <dt>Fórmula</dt><dd><span class="codigo">PcD 5+ ÷ población censada 5+ × 100</span></dd>
+          <dt>Numerador</dt><dd>PcD de 5+ · Censo 2025, tabulados Discapacidad.xlsx y REDATAM CPV2025</dd>
+          <dt>Denominador</dt><dd>Población censada de 5+ (regla R1 del modelo común)</dd>
+        </dl>
+      </div>
+      <div class="sec" style="flex:1">
+        <h3><span class="n">3</span>Valor actual y progreso</h3>
+        <div class="valor"><span class="cifra">5,3<small> %</small></span><div><b style="color:var(--texto)">1 637 090</b> de 30 692 308 personas de 5+<br>Corte: 15 jul 2026</div></div>
+        <div class="aviso"><b>No comparable en nivel con 2017</b> (11,2 % de 5+, pregunta sí/no). 2017 y 2025 usan preguntas distintas: se compara la estructura (tipos, edad, territorio), no el nivel.</div>
+        <dl><dt>Meta</dt><dd><span class="falta">sin meta normada</span></dd></dl>
+      </div>
+    </section>
+    <section class="col">
+      <div class="sec">
+        <h3><span class="n">4</span>Semáforo</h3>
+        <dl>
+          <dt>Tipo de umbral</dt><dd>No aplica: es una magnitud, se muestra en un solo tono azul, sin semáforo. En la portada, el tablero 01 usa la <b>brecha de registro</b> (DIS-B3-11): verde&nbsp;≥&nbsp;50&nbsp;%, amarillo 35–50&nbsp;%, naranja 20–35&nbsp;%, rojo&nbsp;&lt;&nbsp;20&nbsp;%</dd>
+          <dt>Estado del umbral</dt><dd><span class="tag prelim">Propuesta · en validación</span></dd>
+        </dl>
+      </div>
+      <div class="sec">
+        <h3><span class="n">5</span>Desagregación</h3>
+        <dl>
+          <dt>Grupos</dt><dd>Tipo (7), sexo, grupo de edad, área urbana/rural, lengua materna, autoidentificación étnica, 2 o más tipos</dd>
+          <dt>Nivel de inferencia</dt><dd>Distrito (1 893)</dd>
+        </dl>
+      </div>
+      <div class="sec">
+        <h3><span class="n">6</span>Fechas</h3>
+        <dl>
+          <dt>Fecha de corte</dt><dd>15 jul 2026 (límites del Censo 2025)</dd>
+          <dt>Frecuencia</dt><dd>Censal (decenal)</dd>
+          <dt>Rezago</dt><dd><span class="falta">rezago en días</span></dd>
+          <dt>Próxima actualización</dt><dd><span class="falta">no anunciada</span></dd>
+        </dl>
+      </div>
+      <div class="sec" style="flex:1">
+        <h3><span class="n">7</span>Calidad</h3>
+        <dl>
+          <dt>Tipo de fuente</dt><dd>Censo (sin error de muestreo; CV no aplica)</dd>
+          <dt>Supresión</dt><dd>Conteos de 1 a 9 por distrito (dato sensible): se muestran "&lt;10" y no se colorean. Regla común: &lt;10 en discapacidad y víctimas, &lt;5 en el resto <span class="tag real">Decidido 07 dic</span></dd>
+          <dt>Estado del dato</dt><dd><span class="tag real">D · Definitivo</span></dd>
+        </dl>
+      </div>
+    </section>
+    <section class="col">
+      <div class="sec">
+        <h3><span class="n">8</span>Fuente y base legal</h3>
+        <dl>
+          <dt>Fuente</dt><dd>INEI · Censos Nacionales 2025, Publicación nacional y REDATAM CPV2025 (acceso abierto)</dd>
+          <dt>Base legal</dt><dd><span class="falta">no redactada</span></dd>
+          <dt>UBIGEO</dt><dd>SISCONCODE 2026</dd>
+          <dt>Eje PGG</dt><dd>Eje 3: desarrollo de las personas y población vulnerable (PGG 2026-2031, DS 127-2026-PCM)</dd>
+        </dl>
+      </div>
+      <div class="sec">
+        <h3><span class="n">9</span>Limitaciones</h3>
+        <dl>
+          <dt>Comparabilidad</dt><dd>No comparable en nivel con 2017</dd>
+          <dt>Cobertura</dt><dd>"Recordar" no incluye "entender o aprender"</dd>
+          <dt>Distritos chicos</dt><dd>Prevalencias de 25–30 % sobre pocos cientos de personas: leer con cautela</dd>
+        </dl>
+      </div>
+      <div class="sec" style="flex:1">
+        <h3><span class="n">10</span>Descargas y cita</h3>
+        <div class="descargas"><span>⬇ CSV del indicador</span><span>⬇ Metadatos JSON (DCAT-AP)</span><span>Ver correcciones</span></div>
+        <div class="cita">Cita: "INEI con datos de los Censos Nacionales 2025". Licencia propuesta: ODC-BY.</div>
+        <dl>
+          <dt>Responsable</dt><dd><span class="falta">sin asignar</span></dd>
+          <dt>Versión / fecha</dt><dd><span class="falta">versión de la ficha</span></dd>
+        </dl>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+Sala.pregunta(document.getElementById('preg'), 'Ficha técnica · DIS-B1-01',
+  'Población con discapacidad: <b>5,3 %</b> de las personas de 5 y más años (<b>1 637 090</b>), Censos Nacionales 2025. Diez secciones fijas, iguales para todos los indicadores de los 4 tableros.');
+Sala.marco({
+  titulo: 'Ficha técnica de indicador', sub: 'Qué mide, cómo se calcula, de dónde viene y cuándo se actualiza',
+  corte: '15 jul 2026', actualizacion: '07 dic 2026', fuente: 'dim_indicador (modelo común 05)', frecuencia: 'Censal (decenal)',
+  tablero: '05', vista: 3, territorio: ['Perú'], periodo: 'Censo 2025', estado: 'preliminar',
+  pie: ['Secciones según dim_indicador (modelo-datos-comun.md §3.5), orden ABS + OWID', '"Por definir": campo vacío en la ficha, se completa con el responsable del indicador'],
+});
+</script>
+<script>window.PRES={"tablero":"05","nombre":"Portada PCM","vista":3,"archivos":["01-portada-pcm.html","02-ficha-territorial.html","03-ficha-tecnica.html","04-portada-celular.html"],"titulos":["Portada PCM","Ficha territorial","Ficha técnica","Portada en celular"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

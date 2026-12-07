@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>01-DIS · V3 Cómo viven</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/peru-geo.js"></script>
+<script src="../_comun/sala.js"></script>
+<script src="datos-v2v5.js"></script>
+<style>
+  .cuerpo.con-pregunta { grid-template-rows: auto 1fr; }
+  .der { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr auto; gap: 12px; min-height: 0; height: 100%; }
+  .der .ancho { grid-column: 1 / -1; }
+  /* Barras pareadas PcD / sin discapacidad */
+  .par { display: grid; gap: 16px; padding: 16px 20px; flex: 1; align-content: center; }
+  .par .f { display: grid; grid-template-columns: 300px 1fr; align-items: center; gap: 16px; }
+  .par .nom b { display: block; font: 700 17px 'Public Sans'; color: var(--texto); }
+  .par .nom span { font: 13px 'Public Sans'; color: var(--suave); }
+  .par .bb { display: grid; gap: 5px; }
+  .par .ln { display: grid; grid-template-columns: 1fr 78px; align-items: center; gap: 10px; }
+  .par .t { height: 20px; background: #EEF1F5; border-radius: 2px; overflow: hidden; }
+  .par .t i { display: block; height: 100%; }
+  .par .ln b { font: 800 18px 'Montserrat'; text-align: right; }
+  .ley2 { display: flex; gap: 22px; font: 600 13px 'Public Sans'; padding: 0 20px 12px; color: var(--suave); }
+  .ley2 i { display: inline-block; width: 14px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: middle; }
+  .brechas { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--linea); }
+  .brechas > div { padding: 14px 20px; display: flex; align-items: baseline; gap: 14px; }
+  .brechas > div + div { border-left: 1px solid var(--linea); }
+  .brechas b { font: 800 34px 'Montserrat'; color: var(--marino); white-space: nowrap; }
+  .brechas span { font: 500 14px/1.35 'Public Sans'; color: var(--suave); }
+  #serie { flex: 1; min-height: 0; padding: 12px 0 6px 0; position: relative; overflow: hidden; }
+  .sec2 { font: 500 13px/1.35 'Public Sans'; color: var(--suave); }
+  .kpi .cifra.m { font-size: 52px; }
+  .vs { font: 700 15px 'Public Sans'; color: var(--texto); }
+  .vs span { color: var(--suave); font-weight: 500; }
+  .mini { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+  .mini > div { padding: 4px 14px; }
+  .mini > div + div { border-left: 1px solid var(--linea); }
+  .mini b { display: block; font: 800 46px 'Montserrat'; color: var(--marino); margin: 6px 0; }
+  .ur { display: grid; gap: 4px; width: 100%; margin-top: 8px; }
+  .ur .f { display: grid; grid-template-columns: 62px 1fr 58px; align-items: center; gap: 8px; font: 600 13px 'Public Sans'; color: var(--suave); }
+  .ur .t { height: 12px; background: #EEF1F5; border-radius: 2px; overflow: hidden; } .ur .t i { display: block; height: 100%; }
+  .ur b { text-align: right; font: 700 14px 'Public Sans'; color: var(--marino); }
+  .mini .rot { font: 700 15px/1.3 'Public Sans'; color: var(--texto); margin-bottom: 4px; min-height: 40px; }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div class="pregunta" id="preg"></div>
+    <section class="col">
+      <div class="panel" style="flex:0 0 auto">
+        <div class="banda">Brechas entre personas con y sin discapacidad <small>ENAHO 2025 · nacional · %</small></div>
+        <div class="par" id="par"></div>
+        <div class="ley2"><span><i style="background:#143F6B"></i>Con discapacidad</span><span><i style="background:#9CC8EA"></i>Sin discapacidad</span></div>
+        <div class="brechas">
+          <div><b id="bAlf"></b><span>de brecha en <b style="font:700 14px 'Public Sans';color:var(--texto)">alfabetismo</b> (15 años y más), en contra de las PcD</span></div>
+          <div><b id="bEst"></b><span>menos de <b style="font:700 14px 'Public Sans';color:var(--texto)">estudios</b> en promedio que las personas sin discapacidad</span></div>
+        </div>
+      </div>
+      <div class="panel" style="flex:1">
+        <div class="banda">Pobreza monetaria de las personas con discapacidad <small>% · ENAHO · sin dato publicado en 2020 y 2021</small></div>
+        <div id="serie"></div>
+      </div>
+    </section>
+    <section class="der">
+      <div class="kpi">
+        <div class="banda">Pobreza · 2025</div>
+        <div class="cuerpo-kpi" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:6px">
+          <div class="cifra m">25,8<small> %</small></div>
+          <div class="sec">de las personas con discapacidad es pobre<br><b>1 de cada 4</b></div>
+          <div class="ur" data-u="23.4" data-r="34.4" data-max="40"></div>
+        </div>
+      </div>
+      <div class="kpi">
+        <div class="banda">Ingreso laboral mensual · 2024</div>
+        <div class="cuerpo-kpi" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:6px">
+          <div class="cifra m"><small>S/ </small>1 078,6</div>
+          <div class="vs">frente a <b>S/ 1 662,4</b> <span>sin discapacidad</span></div>
+          <div class="sec">Las PcD ganan <b>35 % menos</b></div>
+        </div>
+      </div>
+      <div class="kpi">
+        <div class="banda celeste">Trabajo independiente · 2025</div>
+        <div class="cuerpo-kpi" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:6px">
+          <div class="cifra m">53,2<small> %</small></div>
+          <div class="sec">de las PcD ocupadas trabaja por cuenta propia</div>
+          <div class="vs">frente a <b>36,3 %</b> <span>sin discapacidad</span></div>
+          <div class="ur" data-u="52.4" data-r="55.2" data-max="60"></div>
+        </div>
+      </div>
+      <div class="kpi">
+        <div class="banda celeste">Programas alimentarios · 2025</div>
+        <div class="cuerpo-kpi" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:6px">
+          <div class="cifra m">31,9<small> %</small></div>
+          <div class="sec">de los hogares con PcD recibe algún programa alimentario</div>
+          <div class="vs" style="font-size:14px;white-space:nowrap">Desayuno escolar <b>18,2&nbsp;%</b> · Vaso de Leche <b>12,0&nbsp;%</b></div>
+          <div class="ur" data-u="30.6" data-r="36.0" data-max="40"></div>
+        </div>
+      </div>
+      <div class="kpi ancho">
+        <div class="banda gris">Complemento censal · llega hasta distrito <small>Censos Nacionales 2025 · umbral oficial</small></div>
+        <div class="cuerpo-kpi" style="padding:16px 0 18px"><div class="mini">
+          <div><div class="rot">PcD de 15+ que no saben leer ni escribir</div><b>24,3 %</b><span class="sec2">381 015 personas</span></div>
+          <div><div class="rot">PcD que usan internet, celular o computadora</div><b>43,4 %</b><span class="sec2">710 231 personas</span></div>
+          <div><div class="rot">Hogares con al menos una PcD</div><b>13,2 %</b><span class="sec2">1 392 791 hogares</span></div>
+        </div></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+const V = window.DATOS_V2V5, { fmt, pct } = Sala, E = V.enaho;
+Sala.marco({
+  titulo: 'Condiciones de vida', sub: 'Pobreza, empleo, educación y protección social de las personas con discapacidad',
+  corte: '31 dic 2025 (ENAHO 2025)', actualizacion: '07 dic 2026', fuente: 'INEI · ENAHO 2023–2025 y CPV 2025', frecuencia: 'Anual (ENAHO)',
+  tablero: '01', vista: 3, territorio: ['Perú'], periodo: 'ENAHO 2025', estado: 'real',
+  pie: ['ENAHO: pregunta sí/no (P401H1–6); no comparable en nivel con el Censo 2025.', 'Departamental solo con años apilados y CV ≤ 15 %.', 'Fuente: «Caracterización de las condiciones de vida de la PcD» 2023–2025 (INEI).'],
+});
+Sala.pregunta(document.getElementById('preg'), '¿Cómo viven las personas con discapacidad?',
+  `Solo <b>4 de cada 10</b> personas con discapacidad participan en el mercado laboral, frente a 7 de cada 10 sin discapacidad; <b>1 de cada 4</b> es pobre (25,8 %).`);
+const F = [['Participan en el mercado laboral', 'PEA, 14 años y más', E.pea], ['Tienen seguro de salud', 'cualquier seguro', E.seguro], ['Aportan a un sistema de pensiones', 'afiliación', E.pension], ['Empleo informal', 'ocupados · dato de 2023', E.informal]];
+document.getElementById('par').innerHTML = F.map(([t, s, [a, b]]) => `<div class="f"><div class="nom"><b>${t}</b><span>${s}</span></div><div class="bb">
+  <div class="ln"><div class="t"><i style="width:${a}%;background:#143F6B"></i></div><b style="color:#143F6B">${fmt(a, 1)} %</b></div>
+  <div class="ln"><div class="t"><i style="width:${b}%;background:#9CC8EA"></i></div><b style="color:#5B6675">${fmt(b, 1)} %</b></div></div></div>`).join('');
+document.getElementById('bAlf').textContent = fmt(E.alfabBrecha, 1) + ' pp';
+document.getElementById('bEst').textContent = fmt(E.estudiosBrecha, 1) + ' años';
+const el = document.getElementById('serie');
+// Serie propia: eje desde 0 con marcas regulares cada 10 puntos
+{ const w = el.clientWidth, h = el.clientHeight - 62, pl = 44, pr = 30, pt = 30, pb = 28, MAX = 40;
+  const et = E.pobreza.map(p => p[0]), x = i => pl + i * (w - pl - pr) / (et.length - 1), y = v => pt + (h - pt - pb) * (1 - v / MAX);
+  let g = [0, 10, 20, 30, 40].map(t => `<line x1="${pl}" x2="${w - pr}" y1="${y(t)}" y2="${y(t)}" stroke="${t ? '#E8EBF0' : '#9AA4B2'}"/><text x="${pl - 8}" y="${y(t) + 4}" text-anchor="end" font-size="12" fill="#5B6675">${t}</text>`).join('');
+  g += et.map((e, i) => `<text x="${x(i)}" y="${h - 6}" text-anchor="middle" font-size="12" fill="#5B6675">${e}</text>`).join('');
+  let d = '', pen = false;
+  E.pobreza.forEach(([, v], i) => { if (v === null) { pen = false; g += `<text x="${x(i)}" y="${y(4)}" text-anchor="middle" font-size="11" fill="#9AA4B2">sin dato</text>`; return; } d += (pen ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); pen = true; });
+  g += `<path d="${d}" fill="none" stroke="#143F6B" stroke-width="3" stroke-linejoin="round"/>`;
+  E.pobreza.forEach(([, v], i) => { if (v !== null) g += `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="#143F6B"/><text x="${x(i)}" y="${y(v) - 12}" text-anchor="middle" font-size="15" font-weight="800" fill="#143F6B" font-family="Montserrat">${fmt(v, 1)}</text>`; });
+  el.innerHTML = `<svg width="${w}" height="${h}" font-family="Public Sans">${g}</svg><div class="serie-ley"><span><i style="background:#143F6B"></i>Pobreza monetaria de las PcD (%)</span></div>`; }
+document.querySelectorAll('.ur').forEach(u => { const m = +u.dataset.max; u.innerHTML = [['Urbano', +u.dataset.u], ['Rural', +u.dataset.r]].map(([t, v]) => `<div class="f"><span>${t}</span><div class="t"><i style="width:${100 * v / m}%;background:${t === 'Urbano' ? '#4F9BD6' : '#143F6B'}"></i></div><b>${fmt(v, 1)} %</b></div>`).join(''); });
+</script>
+<script>window.PRES={"tablero":"01","nombre":"Discapacidad","vista":3,"archivos":["01-poblacion-discapacidad.html","02-tipos-perfiles.html","03-como-viven.html","04-brecha-atencion.html","05-consulta-territorial.html","06-metodologia.html"],"titulos":["Población con discapacidad","Tipos y perfiles","Cómo viven","Brecha de atención","Consulta territorial","Metodología"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

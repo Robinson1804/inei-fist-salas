@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>01-DIS · V4 Brecha de atención</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/peru-geo.js"></script>
+<script src="../_comun/sala.js"></script>
+<script src="datos-discapacidad.js"></script>
+<script src="datos-v2v5.js"></script>
+<style>
+  .cuerpo.con-pregunta { grid-template-rows: auto 1fr; }
+  .der { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; gap: 12px; min-height: 0; height: 100%; }
+  .der .ancho { grid-column: 1 / -1; }
+  #emb { padding: 14px 18px 6px; }
+  .gbar { gap: 12px; } .gbar .f { grid-template-columns: 330px 1fr 130px; } .gbar .t { height: 30px; } .gbar .v { font: 800 24px 'Montserrat'; color: var(--marino); }
+  .gbar b { display: block; font: 700 16px 'Public Sans'; } .gbar small { font: 12.5px 'Public Sans'; color: var(--suave); }
+  .embudo .paso { grid-template-columns: 300px 1fr 150px; }
+  .embudo .et b { font-size: 16px; } .embudo .et span { font-size: 12.5px; }
+  .embudo .barra { min-height: 34px; }
+  .embudo .num { font-size: 24px; }
+  .nota-emb { font: 500 13px 'Public Sans'; color: #7A5600; background: #FFF4D6; border: 1px solid #F2C230; border-radius: 4px; margin: 4px 18px 12px; padding: 6px 10px; }
+  .mapas .etq { font-size: 13px; }
+  .conv { position: absolute; inset: auto 0 14px 0; text-align: center; }
+  .conv span { display: inline-block; font: 700 13px 'Public Sans'; color: #3D4652; background: #fff; border: 1px dashed #9AA4B2; border-radius: 4px; padding: 6px 12px; }
+  .sec2 { font: 500 13px/1.35 'Public Sans'; color: var(--suave); }
+  .tag.aprox { background: #EEF1F5; color: #143F6B; border: 1px solid #9CC8EA; }
+  #sev .f { grid-template-columns: 100px 1fr 80px; font-size: 15px; } #sev .t { height: 16px; }
+  #anual { flex: none; height: 170px; overflow: hidden; }
+  .rk2 { display: grid; grid-template-columns: 1fr 1fr; }
+  .rk2 > div + div { border-left: 1px solid var(--linea); }
+  .rk2 h4 { font: 700 13px 'Montserrat'; text-transform: uppercase; color: var(--marino); padding: 10px 14px 4px; letter-spacing: .3px; }
+  .rk2 table { width: 100%; border-collapse: collapse; font: 15px 'Public Sans'; }
+  .rk2 td { padding: 9px 14px; border-bottom: 1px solid #EEF1F5; white-space: nowrap; }
+  .rk2 td.n { text-align: right; color: var(--suave); }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div class="pregunta" id="preg"></div>
+    <section class="col">
+      <div class="panel" style="flex:0 0 auto">
+        <div class="banda">De la población censada a los registros del Estado <small>personas · cada barra tiene su propio universo y corte</small></div>
+        <div id="emb"></div>
+        <div class="nota-emb">⚠ No es un embudo de cobertura: los registros se acumulan desde 2000 (RNPCD) y 2010 (certificados), incluyen menores de 5 años y no descuentan fallecidos.</div>
+      </div>
+      <div class="panel" style="flex:1">
+        <div class="duo"><div class="banda">RNPCD / PcD censadas <small>stock 31 oct 2026</small></div><div class="banda gris">Atención del Estado por distrito <small>1 893 distritos</small></div></div>
+        <div class="mapas"><div id="mapaReg"></div><div id="mapaDist"><div class="conv"><span>Por convenio · stock RNPCD por domicilio (CONADIS)</span></div></div></div>
+        <div class="leyenda" id="ley"></div>
+      </div>
+    </section>
+    <section class="der">
+      <div class="kpi">
+        <div class="banda">Contigo frente a severidad extrema</div>
+        <div class="cuerpo-kpi" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:4px">
+          <div><span class="tag aprox">Aproximación</span></div>
+          <div class="cifra m">43,7<small> %</small></div>
+          <div class="sec"><b>138 063</b> usuarios de Contigo / <b>315 932</b> personas que «no pueden» realizar alguna actividad</div>
+          <div class="sec2">Contigo exige además pobreza: universos distintos.</div>
+        </div>
+      </div>
+      <div class="kpi">
+        <div class="banda celeste">Certificados MINSA · 2026</div>
+        <div class="cuerpo-kpi" style="flex-direction:column;align-items:stretch;justify-content:center;gap:8px">
+          <div class="cifra m" id="kCert"></div>
+          <div class="barras" id="sev"></div>
+          <div class="sec2">Enero al 03 dic 2026 · por establecimiento certificador</div>
+        </div>
+      </div>
+      <div class="kpi ancho" style="min-height:0">
+        <div class="banda">Inscripciones anuales al RNPCD <small>miles de nuevas inscripciones · 2020: pandemia</small></div>
+        <div class="cuerpo-kpi" style="padding:6px 14px 8px;flex-direction:column;align-items:stretch"><div id="anual" style="height:190px"></div></div>
+      </div>
+      <div class="kpi ancho">
+        <div class="banda gris">Inscritos RNPCD / PcD censadas por región <small>no es cobertura · sin semáforo</small></div>
+        <div class="rk2"><div><h4>Relación más baja</h4><table id="bajo"></table></div><div><h4>Relación más alta</h4><table id="alto"></table></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+const D = window.DATOS_DISC, V = window.DATOS_V2V5, { fmt, pct } = Sala;
+Sala.marco({
+  titulo: 'Brecha de atención', sub: 'Personas con discapacidad censadas frente a las certificadas, inscritas y atendidas por el Estado',
+  corte: 'Censo 2025 · registros oct 2026', actualizacion: '07 dic 2026', fuente: 'INEI, MINSA, CONADIS, MIDIS', frecuencia: 'Censal · mensual (registros)',
+  tablero: '01', vista: 4, territorio: ['Perú', 'Todos los departamentos'], periodo: 'Corte 2026', estado: 'preliminar',
+  pie: ['Mapa y tabla: inscritos acumulados RNPCD por región (Observatorio CONADIS, 31 oct 2026) ÷ PcD censadas. Puede superar 100 %: incluye fallecidos, menores de 5 y grados leves.', 'Distrito: por convenio.'],
+});
+Sala.pregunta(document.getElementById('preg'), '¿A cuántas personas con discapacidad atiende el Estado?',
+  `Por cada <b>10</b> personas con discapacidad censadas hay unos <b>4</b> registros acumulados en el CONADIS y <b>4</b> certificados MINSA (universos distintos); la relación va de <b>29 %</b> en Puno a más de <b>95 %</b> en Tumbes y Pasco.`);
+const n = D.nac;
+const PASOS = [
+  ['Censo 2025 · PcD de 5+ años', n.e, 'Umbral oficial · corte 15 jul 2026'],
+  ['MINSA · personas certificadas', 688934, 'Acumulado desde 2010 · corte 16 oct 2026'],
+  ['CONADIS · inscritos en el RNPCD', 656320, 'Acumulado desde 2000 · corte 31 oct 2026'],
+  ['MIDIS · usuarios de Contigo', 138063, 'Discapacidad severa y pobreza · padrón IV-2026']];
+document.getElementById('emb').innerHTML = '<div class="barras gbar">' + PASOS.map(([t, v, s], i) =>
+  `<div class="f"><span><b>${t}</b><small>${s}</small></span><div class="t"><i style="width:${100 * v / n.e}%;background:${i ? '#0590D3' : '#143F6B'}"></i></div><span class="v">${fmt(v)}</span></div>`).join('') + '</div>';
+
+const ratio = u => V.rnpcdStock[u] && D.agg[u] ? 100 * V.rnpcdStock[u] / D.agg[u].e : null;
+const ESC = Sala.SEQ([35, 45, 55, 70], v => fmt(v) + ' %');
+Sala.mapa(document.getElementById('mapaReg'), { nivel: 'u26', valor: ratio, escala: ESC });
+Sala.mapa(document.getElementById('mapaDist'), { nivel: 'dist', valor: () => null, escala: ESC });
+Sala.leyenda(document.getElementById('ley'), ESC, 'Sin dato · por convenio');
+
+const C = V.registros.cert2026, tc = C.severa + C.moderada + C.leve;
+document.getElementById('kCert').textContent = fmt(tc);
+document.getElementById('sev').innerHTML = [['Severa', C.severa], ['Moderada', C.moderada], ['Leve', C.leve]].map(([t, v]) =>
+  `<div class="f"><span>${t}</span><div class="t"><i style="width:${100 * v / C.severa}%;background:#0590D3"></i></div><span class="v">${fmt(v)}</span></div>`).join('');
+
+const A = V.rnpcdAnual, el = document.getElementById('anual');
+const mx = Math.max(...A.map(a => a[1])), W = el.clientWidth, H = 170, bw = W / A.length;
+el.innerHTML = `<svg width="${W}" height="${H}" font-family="Public Sans">` + A.map(([y, v], i) => {
+  const h = (H - 46) * v / mx, x = i * bw + bw * .15, yy = H - 20 - h;
+  return `<rect x="${x}" y="${yy}" width="${bw * .7}" height="${h}" fill="${y === '2020' ? '#9CC8EA' : '#143F6B'}"/><text x="${x + bw * .35}" y="${yy - 5}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#191C1E">${fmt(v / 1000, 1)}</text><text x="${x + bw * .35}" y="${H - 5}" text-anchor="middle" font-size="11.5" fill="#5B6675">${y}</text>`;
+}).join('') + `</svg>`;
+
+const nom = u => D.unidadNombre[u];
+const R = Object.keys(D.agg).map(u => [nom(u), ratio(u)]).filter(r => r[1] !== null).sort((a, b) => a[1] - b[1]);
+const fila = ([t, v]) => `<tr><td>${t}</td><td class="n">${Sala.barraCelda(Math.min(v, 105), 105, pct(v, 1), '#9CC8EA')}</td></tr>`;
+document.getElementById('bajo').innerHTML = R.slice(0, 6).map(fila).join('');
+document.getElementById('alto').innerHTML = R.slice(-6).reverse().map(fila).join('');
+</script>
+<script>window.PRES={"tablero":"01","nombre":"Discapacidad","vista":4,"archivos":["01-poblacion-discapacidad.html","02-tipos-perfiles.html","03-como-viven.html","04-brecha-atencion.html","05-consulta-territorial.html","06-metodologia.html"],"titulos":["Población con discapacidad","Tipos y perfiles","Cómo viven","Brecha de atención","Consulta territorial","Metodología"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

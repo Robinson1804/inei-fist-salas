@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>INEI-FIST · Salas situacionales PCM</title>
+<style>
+  @font-face { font-family:'Montserrat'; src:url('_comun/fonts/Montserrat.woff2') format('woff2'); font-weight:400 800; }
+  @font-face { font-family:'Public Sans'; src:url('_comun/fonts/PublicSans.woff2') format('woff2'); font-weight:400 700; }
+  :root { --azul:#143F6B; --celeste:#0590D3; --fondo:#F4F6F9; --linea:#D5DCE5; --texto:#1F2A37; --suave:#4A5868; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Public Sans',system-ui,sans-serif; background:var(--fondo); color:var(--texto); }
+  a { color:inherit; }
+  .barra { display:flex; align-items:center; gap:12px; height:72px; padding:0 32px; background:#fff; border-bottom:3px solid var(--azul); }
+  .barra img { height:40px; }
+  .barra .t { font:700 16px Montserrat,sans-serif; color:var(--azul); letter-spacing:.02em; }
+  .barra .t span { display:block; font:400 13px 'Public Sans',sans-serif; color:var(--suave); letter-spacing:0; }
+  main { max-width:1440px; margin:0 auto; padding:36px 32px 48px; }
+  h1 { margin:0 0 6px; font:700 28px Montserrat,sans-serif; color:var(--azul); }
+  main > p { margin:0 0 28px; color:var(--suave); font-size:15px; }
+  .rejilla { display:grid; grid-template-columns:repeat(4, 1fr); gap:20px; }
+  .tarjeta { display:flex; flex-direction:column; background:#fff; border:1px solid var(--linea); border-radius:6px; overflow:hidden; transition:border-color .15s, box-shadow .15s; }
+  .tarjeta:hover { border-color:var(--celeste); box-shadow:0 6px 18px rgba(0,0,0,.08); }
+  .cubre { display:block; border-bottom:1px solid var(--linea); }
+  .cubre img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; object-position:top; }
+  .pie { padding:16px 18px 18px; }
+  .num { font:700 12px Montserrat,sans-serif; color:var(--celeste); letter-spacing:.08em; }
+  h2 { margin:4px 0 2px; font:700 19px Montserrat,sans-serif; color:var(--azul); }
+  h2 a { text-decoration:none; }
+  h2 a:hover { text-decoration:underline; }
+  .pie > p { margin:0 0 12px; font-size:14px; color:var(--suave); }
+  .vistas { list-style:none; margin:0; padding:0; border-top:1px solid var(--linea); }
+  .vistas li { border-bottom:1px solid #EDF1F5; }
+  .vistas a { display:flex; gap:10px; padding:8px 4px; font-size:14px; text-decoration:none; color:var(--texto); }
+  .vistas a:hover { color:var(--celeste); background:#F4F8FC; }
+  .vistas b { min-width:24px; font:700 12px Montserrat,sans-serif; color:var(--celeste); padding-top:2px; }
+  a:focus-visible { outline:3px solid var(--celeste); outline-offset:2px; }
+  .tarjeta.destacada { grid-column:1 / -1; flex-direction:row; }
+  .tarjeta.destacada .cubre { width:58%; flex:none; border-bottom:0; border-right:1px solid var(--linea); }
+  .tarjeta.destacada .pie { flex:1; padding:28px 32px; display:flex; flex-direction:column; justify-content:center; }
+  .tarjeta.destacada h2 { font-size:26px; }
+  .aviso { background:#FFF6DB; border-bottom:1px solid #E9D48A; color:#5C4A00; font-size:14px; padding:10px 32px; }
+  .aviso b { font-weight:700; }
+  .ayuda { margin-top:28px; font-size:13px; color:var(--suave); line-height:1.6; }
+  kbd { font:600 12px 'Public Sans',sans-serif; padding:1px 6px; border:1px solid var(--linea); border-bottom-width:2px; border-radius:3px; background:#fff; }
+  @media (max-width:1100px) { .rejilla { grid-template-columns:repeat(2, 1fr); } .tarjeta.destacada { flex-direction:column; } .tarjeta.destacada .cubre { width:100%; border-right:0; border-bottom:1px solid var(--linea); } }
+  @media (max-width:640px) { .rejilla { grid-template-columns:1fr; } main { padding:24px 16px; } }
+</style>
+</head>
+<body>
+<header class="barra">
+  <img src="img/logo-inei.png" alt="INEI">
+  <div class="t">INEI-FIST<span>Salas situacionales para la PCM</span></div>
+</header>
+<div class="aviso" role="note"><b>Maqueta de diseño · no oficial.</b> Prototipo en revisión; no es un producto ni una publicación oficial del INEI. Las cifras marcadas «Ejemplo» o «Previsto» no son reales.</div>
+<main>
+  <h1>Salas situacionales PCM</h1>
+  <p>Elige un tablero o entra directo a una de sus vistas. Dentro de cada vista, las pestañas V1, V2… cambian de vista y el botón «Menú» te trae de vuelta aquí.</p>
+  <div class="rejilla">
+  <article class="tarjeta destacada">
+    <a class="cubre" href="05-dashboard-pcm/01-portada-pcm.html" aria-label="Abrir Portada PCM"><img src="img/05.png" alt=""></a>
+    <div class="pie">
+      <div class="num">TABLERO 05</div>
+      <h2><a href="05-dashboard-pcm/01-portada-pcm.html">Portada PCM</a></h2>
+      <p>Monitoreo integral de los 4 tableros</p>
+      <ol class="vistas"><li><a href="05-dashboard-pcm/01-portada-pcm.html"><b>V1</b> Portada PCM</a></li><li><a href="05-dashboard-pcm/02-ficha-territorial.html"><b>V2</b> Ficha territorial</a></li><li><a href="05-dashboard-pcm/03-ficha-tecnica.html"><b>V3</b> Ficha técnica</a></li><li><a href="05-dashboard-pcm/04-portada-celular.html"><b>V4</b> Portada en celular</a></li></ol>
+    </div>
+  </article>
+  <article class="tarjeta">
+    <a class="cubre" href="01-discapacidad/01-poblacion-discapacidad.html" aria-label="Abrir Discapacidad"><img src="img/01.png" alt=""></a>
+    <div class="pie">
+      <div class="num">TABLERO 01</div>
+      <h2><a href="01-discapacidad/01-poblacion-discapacidad.html">Discapacidad</a></h2>
+      <p>Población con discapacidad y brecha de atención</p>
+      <ol class="vistas"><li><a href="01-discapacidad/01-poblacion-discapacidad.html"><b>V1</b> Población con discapacidad</a></li><li><a href="01-discapacidad/02-tipos-perfiles.html"><b>V2</b> Tipos y perfiles</a></li><li><a href="01-discapacidad/03-como-viven.html"><b>V3</b> Cómo viven</a></li><li><a href="01-discapacidad/04-brecha-atencion.html"><b>V4</b> Brecha de atención</a></li><li><a href="01-discapacidad/05-consulta-territorial.html"><b>V5</b> Consulta territorial</a></li><li><a href="01-discapacidad/06-metodologia.html"><b>V6</b> Metodología</a></li></ol>
+    </div>
+  </article>
+  <article class="tarjeta">
+    <a class="cubre" href="02-fen/V1-situacion-del-dia.html" aria-label="Abrir Fenómeno El Niño"><img src="img/02.png" alt=""></a>
+    <div class="pie">
+      <div class="num">TABLERO 02</div>
+      <h2><a href="02-fen/V1-situacion-del-dia.html">Fenómeno El Niño</a></h2>
+      <p>Sala de situación FEN</p>
+      <ol class="vistas"><li><a href="02-fen/V1-situacion-del-dia.html"><b>V1</b> Situación del día</a></li><li><a href="02-fen/V2-amenaza-72h.html"><b>V2</b> Amenaza a 72 h</a></li><li><a href="02-fen/V3-exposicion.html"><b>V3</b> Exposición</a></li><li><a href="02-fen/V4-emergencias.html"><b>V4</b> Emergencias, vías y salud</a></li><li><a href="02-fen/V5-bonos.html"><b>V5</b> Bonos</a></li><li><a href="02-fen/V6-presupuesto-obras.html"><b>V6</b> Presupuesto y obras</a></li><li><a href="02-fen/V7-sequia-sur.html"><b>V7</b> Sequía sur</a></li><li><a href="02-fen/V8-metodologia.html"><b>V8</b> Metodología</a></li></ol>
+    </div>
+  </article>
+  <article class="tarjeta">
+    <a class="cubre" href="03-criminalidad/V1-resumen-metas.html" aria-label="Abrir Criminalidad"><img src="img/03.png" alt=""></a>
+    <div class="pie">
+      <div class="num">TABLERO 03</div>
+      <h2><a href="03-criminalidad/V1-resumen-metas.html">Criminalidad</a></h2>
+      <p>Observatorio de criminalidad</p>
+      <ol class="vistas"><li><a href="03-criminalidad/V1-resumen-metas.html"><b>V1</b> Resumen de seguridad</a></li><li><a href="03-criminalidad/V2-homicidios-conciliados.html"><b>V2</b> Homicidios conciliados</a></li><li><a href="03-criminalidad/V3-mapa-territorial.html"><b>V3</b> Mapa territorial</a></li><li><a href="03-criminalidad/V4-extorsion-cifra-oculta.html"><b>V4</b> Extorsión y cifra oculta</a></li><li><a href="03-criminalidad/V5-otros-delitos.html"><b>V5</b> Otros delitos</a></li><li><a href="03-criminalidad/V6-confianza-metodo.html"><b>V6</b> Confianza y método</a></li></ol>
+    </div>
+  </article>
+  <article class="tarjeta">
+    <a class="cubre" href="04-programas/V1-resumen-social.html" aria-label="Abrir Programas sociales"><img src="img/04.png" alt=""></a>
+    <div class="pie">
+      <div class="num">TABLERO 04</div>
+      <h2><a href="04-programas/V1-resumen-social.html">Programas sociales</a></h2>
+      <p>Bonos y programas sociales</p>
+      <ol class="vistas"><li><a href="04-programas/V1-resumen-social.html"><b>V1</b> Resumen social</a></li><li><a href="04-programas/V2-cobertura.html"><b>V2</b> Cobertura por programa</a></li><li><a href="04-programas/V3-bonos.html"><b>V3</b> Bonos</a></li><li><a href="04-programas/V4-focalizacion.html"><b>V4</b> Focalización</a></li><li><a href="04-programas/V5-vaso-de-leche.html"><b>V5</b> Vaso de Leche (anónima)</a></li><li><a href="04-programas/V6-ejecucion.html"><b>V6</b> Ejecución presupuestal</a></li><li><a href="04-programas/V7-metodologia.html"><b>V7</b> Metodología</a></li></ol>
+    </div>
+  </article></div>
+  <p class="ayuda">Teclado dentro de una vista: <kbd>←</kbd> <kbd>→</kbd> vista anterior o siguiente · <kbd>F</kbd> pantalla completa · <kbd>Esc</kbd> volver al menú.<br>
+  Maquetas de diseño en HTML · versión del 07 dic. 2026 · Mapa base no oficial, solo para maqueta · Las cifras rotuladas como «Ejemplo» o «Previsto» no son oficiales · Vaso de Leche en versión anónima.</p>
+</main>
+</body>
+</html>

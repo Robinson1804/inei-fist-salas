@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>04-Programas · V2 Cobertura por programa</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/sala.js"></script>
+<script src="../_comun/peru-geo.js"></script>
+<script src="datos-04.js"></script>
+<style>
+  .izq { display: grid; grid-template-rows: 1fr auto; gap: 12px; min-height: 0; }
+  .der { display: grid; grid-template-rows: 1fr auto; gap: 12px; min-height: 0; }
+  .cuatro { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); min-height: 0; }
+  .cuatro > div { display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--linea); }
+  .cuatro > div:first-child { border-left: none; }
+  .cuatro h3 { font: 800 15px 'Montserrat'; color: var(--marino); text-align: center; padding: 10px 6px 2px; }
+  .cuatro .den { font: 500 12.5px 'Public Sans'; color: var(--suave); text-align: center; }
+  .cuatro .m { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 4px; }
+  .cuatro .m svg { height: 100%; max-width: 100%; }
+  .cuatro .leyenda { flex-direction: column; align-items: flex-start; gap: 3px; font-size: 12.5px; padding: 8px 14px; }
+  .kfila { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .kc { background: #fff; border: 1px solid var(--linea); border-radius: var(--r); overflow: hidden; }
+  .kc .banda { font-size: 13px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; }
+  .kc .b { padding: 8px 12px 10px; }
+  .kc .c { font: 800 36px/1.05 'Montserrat'; color: var(--marino); }
+  .kc .s { font: 500 13px/1.35 'Public Sans'; color: var(--suave); }
+  .kc .s b { color: var(--texto); }
+  .tag.validar { background: #FFF4D6; color: #7A5600; border: 1px solid #F2C230; }
+  table.rk td { padding: 2.5px 8px; font-size: 14px; }
+  table.rk th { padding: 6px 8px; font-size: 11.5px; text-align: center; }
+  table.rk th:first-child { text-align: left; }
+  .bc { grid-template-columns: 1fr 50px; min-width: 0; gap: 5px; }
+  .bc .tr { height: 13px; }
+  .bc b { font-size: 13px; }
+  .previstos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pv { border: 1px dashed #9AA4B2; border-radius: var(--r); padding: 9px 12px; background: repeating-linear-gradient(135deg, #F6F7F9 0 8px, #EEF1F5 8px 16px); font: 500 13px/1.4 'Public Sans'; }
+  .pv b { display: block; font: 700 14px 'Public Sans'; color: var(--marino); margin-bottom: 3px; }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div id="preg"></div>
+    <section class="izq">
+      <div class="panel">
+        <div class="banda">Cobertura bruta por región · cuatro programas <small>usuarios ÷ población del tramo de edad (Censo 2025) · cada mapa con su escala</small></div>
+        <div class="cuatro" id="cuatro"></div>
+      </div>
+      <div class="kfila" id="kfila"></div>
+    </section>
+    <section class="der">
+      <div class="panel">
+        <div class="banda">Las 26 unidades · cobertura bruta <small>ordenadas por Pensión 65</small></div>
+        <table class="rk" id="tab"></table>
+      </div>
+      <div class="previstos">
+        <div class="pv"><span class="tag previsto">Previsto</span><b>Alimentación escolar (PAE)</b>4 162 227 escolares atendidos; falta la matrícula pública por escuela (ESCALE-MINEDU) como denominador.</div>
+        <div class="pv"><span class="tag previsto">Por convenio</span><b>Cobertura sobre la población objetivo</b>Requiere pobres o pobres extremos por distrito: CSE del PGH (MIDIS) o un mapa de pobreza con el Censo 2025. El de 2018 solo trae un intervalo.</div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+const F = Sala.fmt, D = window.D04;
+Sala.pregunta(document.getElementById('preg'), '¿Llegan los programas a quien deben atender?',
+  'Pensión 65 equivale a <b>1 de cada 4</b> personas de 65+ (sobre <b>toda</b> la población de 65+; el programa solo atiende a pobres extremos) y a <b>2 de cada 3</b> en Huancavelica y Apurímac. Cuna Más (cuidado diurno) <b>no opera en 1 346</b> de los 1 893 distritos.');
+Sala.marco({
+  titulo: 'Cobertura de los programas sociales', sub: 'Usuarios frente a la población del Censo 2025, por región y distrito',
+  corte: 'Usuarios oct 2026 · Censo 15 jul 2026', actualizacion: '07 dic 2026', fuente: 'InfoMIDIS · Censos 2025 (REDATAM)', frecuencia: 'Mensual',
+  tablero: '04', vista: 2, territorio: ['Perú'], periodo: 'Oct 2026', estado: 'preliminar', version: 'Final v5',
+  pie: ['Cobertura <b>bruta</b>: el denominador es toda la población del tramo, no la población objetivo pobre.', 'Distrito sin usuarios = «sin intervención» (gris), no 0 %.', '> 100 % = alerta de dato.'],
+});
+
+const P = [
+  { k: 'P65', n: 'Pensión 65', den: 'usuarios ÷ población de 65+', cortes: [15, 30, 45, 60], nac: 24.0, med: 57.6, sin: 3, mas: 17, v: true },
+  { k: 'JUNTOS', n: 'Juntos', den: 'miembros objetivo ÷ población 0-19', cortes: [5, 10, 20, 30], nac: 15.7, med: 33.6, sin: 10, mas: 1 },
+  { k: 'CUNA_SCD', n: 'Cuna Más', den: 'niños en cuidado diurno ÷ 0-2 años', cortes: [2, 5, 10, 15], nac: 5.8, med: 15.3, sin: 1346, mas: 5 },
+  { k: 'CONTIGO', n: 'Contigo', den: 'usuarios ÷ PcD 5+, umbral oficial (1 637 090)', cortes: [5, 10, 15, 20], nac: 8.7, med: 11.9, sin: 41, mas: 3, v: true },
+];
+const cu = document.getElementById('cuatro');
+P.forEach(p => {
+  const d = document.createElement('div');
+  d.innerHTML = `<h3>${p.n}</h3><div class="den">${p.den}</div><div class="m"></div><div class="leyenda"></div>`;
+  cu.appendChild(d);
+  const esc = Sala.SEQ(p.cortes, v => v + ' %');
+  const u = Object.fromEntries(D.cob_u26[p.k].map(r => [r.cod, r.cob]));
+  Sala.mapa(d.querySelector('.m'), { nivel: 'u26', valor: c => u[c], escala: esc, trazo: 1.2 });
+  Sala.leyenda(d.querySelector('.leyenda'), esc, null);
+});
+document.getElementById('kfila').innerHTML = P.map(p => `<div class="kc"><div class="banda${p.v ? ' gris' : ''}">${p.n}${p.v ? '<span class="tag validar">Por validar</span>' : ''}</div>`
+  + `<div class="b"><div class="c">${Sala.pct(p.nac)}</div><div class="s">nacional · mediana distrital <b>${Sala.pct(p.med)}</b><br>sin intervención: <b>${F(p.sin)}</b> distritos · &gt; 100 %: <b>${p.mas}</b></div></div></div>`).join('');
+
+const by = k => Object.fromEntries(D.cob_u26[k].map(r => [r.nombre, r.cob]));
+const T = { P65: by('P65'), JUNTOS: by('JUNTOS'), CUNA_SCD: by('CUNA_SCD'), CONTIGO: by('CONTIGO') };
+const orden = [...D.cob_u26.P65].sort((a, b) => b.cob - a.cob).map(r => r.nombre);
+const MAX = { P65: 70, JUNTOS: 45, CUNA_SCD: 25, CONTIGO: 27 };
+document.getElementById('tab').innerHTML = '<thead><tr><th>Región</th><th>Pensión 65</th><th>Juntos</th><th>Cuna Más</th><th>Contigo</th></tr></thead><tbody>'
+  + orden.map(n => `<tr><td class="dist">${n}</td>` + ['P65', 'JUNTOS', 'CUNA_SCD', 'CONTIGO'].map(k => `<td>${Sala.barraCelda(T[k][n], MAX[k], Sala.pct(T[k][n]), '#4F9BD6')}</td>`).join('') + '</tr>').join('') + '</tbody>';
+</script>
+<script>window.PRES={"tablero":"04","nombre":"Programas sociales","vista":2,"archivos":["V1-resumen-social.html","V2-cobertura.html","V3-bonos.html","V4-focalizacion.html","V5-vaso-de-leche.html","V6-ejecucion.html","V7-metodologia.html"],"titulos":["Resumen social","Cobertura por programa","Bonos","Focalización","Vaso de Leche (anónima)","Ejecución presupuestal","Metodología"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

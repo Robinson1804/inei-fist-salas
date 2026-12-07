@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>01-DIS · V6 Metodología</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/peru-geo.js"></script>
+<script src="../_comun/sala.js"></script>
+<style>
+  .cuerpo.con-pregunta { grid-template-rows: auto 1fr; grid-template-columns: 52fr 48fr; }
+  .der { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+  .txt { padding: 14px 20px; font: 500 15px/1.5 'Public Sans'; color: var(--texto); }
+  .cita { border-left: 4px solid var(--celeste); background: #F4F8FC; padding: 10px 14px; font: 600 15px/1.45 'Public Sans'; color: var(--marino); margin-bottom: 10px; }
+  .items { display: grid; grid-template-columns: 1fr 1.25fr; grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 5px 24px; margin: 6px 0 14px; font: 500 15px 'Public Sans'; }
+  .items span::before { content: attr(data-n) '. '; font-weight: 800; color: var(--marino); }
+  .grados { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .grados div { border: 1px solid var(--linea); border-radius: 4px; padding: 10px 8px; text-align: center; font: 700 14px/1.3 'Public Sans'; }
+  .grados small { display: block; font: 600 12px 'Public Sans'; margin-top: 6px; }
+  .g1 { background: #F4F6F9; color: #5B6675; } .g2 { background: #DCEBF7; color: #143F6B; } .g3, .g4 { background: #143F6B; color: #fff; }
+  .llave { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 8px; margin-top: 6px; font: 700 12.5px 'Public Sans'; text-align: center; }
+  .llave div { padding: 5px; border-radius: 3px; }
+  .cmp { width: 100%; border-collapse: collapse; font: 15px 'Public Sans'; }
+  .cmp th { background: var(--marino); color: #fff; font: 700 12px 'Montserrat'; text-transform: uppercase; padding: 8px 12px; text-align: left; }
+  .cmp td { padding: 12px 12px; border-bottom: 1px solid #E8EBF0; vertical-align: top; }
+  .cmp td.n { text-align: right; font: 800 20px 'Montserrat'; color: var(--marino); white-space: nowrap; }
+  .cmp tr:nth-child(even) td { background: #F8F9FB; }
+  .aviso { margin: 10px 18px 14px; padding: 10px 14px; background: #FFF4D6; border: 1px solid #F2C230; border-radius: 4px; font: 600 14px/1.4 'Public Sans'; color: #5A4100; }
+  .fu { width: 100%; border-collapse: collapse; font: 14.5px 'Public Sans'; }
+  .fu th { background: #6B7684; color: #fff; font: 700 11.5px 'Montserrat'; text-transform: uppercase; padding: 7px 10px; text-align: left; }
+  .fu td { padding: 13px 10px; border-bottom: 1px solid #E8EBF0; }
+  .fu td:first-child { font-weight: 700; color: var(--marino); }
+  .tg { display: inline-block; font: 700 11px 'Public Sans'; padding: 2px 7px; border-radius: 3px; text-transform: uppercase; }
+  .tg.ab { background: #F4F6F9; color: #3D4652; border: 1px solid #9AA4B2; } .tg.cv { background: #EEF1F5; color: #5B6675; border: 1px dashed #9AA4B2; }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div class="pregunta" id="preg"></div>
+    <section class="col">
+      <div class="panel">
+        <div class="banda">La pregunta del Censo 2025 <small>Cédula censal · Sección V · pregunta 8 · para todas las personas</small></div>
+        <div class="txt">
+          <div class="cita">«Si persona con discapacidad es aquella que tiene dificultad física, sensorial o mental de forma permanente que le impide realizar sus actividades diarias… (……) ¿tiene dificultad permanente para:»</div>
+          <div class="items"><span data-n="1">Ver, incluso cuando usa lentes</span><span data-n="2">Oír, incluso cuando usa audífono</span><span data-n="3">Hablar o comunicarse, incluso con lengua de señas</span><span data-n="4">Caminar o subir y bajar escaleras</span><span data-n="5">Usar brazos y manos para comer, vestirse, bañarse</span><span data-n="6">Recordar y/o concentrarse</span><span data-n="7">Relacionarse con los demás (pensamientos, emociones, conductas)</span></div>
+          <div class="grados">
+            <div class="g1">No, sin dificultad</div>
+            <div class="g2">Sí, con poca dificultad</div>
+            <div class="g3">Sí, con mucha dificultad</div>
+            <div class="g4">No puede realizar esta actividad</div>
+          </div>
+          <div class="llave">
+            <div style="background:#F4F6F9;color:#5B6675">Sin discapacidad</div>
+            <div style="background:#DCEBF7;color:#143F6B">Umbral amplio · 16,2 %</div>
+            <div style="background:#143F6B;color:#fff">Umbral oficial (Grupo de Washington) · 5,3 %</div>
+          </div>
+        </div>
+      </div>
+      <div class="panel" style="flex:1">
+        <div class="banda">Fuentes del tablero <small>verificadas el 07 dic 2026</small></div>
+        <table class="fu">
+          <thead><tr><th>Fuente</th><th>Qué aporta</th><th>Nivel</th><th>Corte</th><th>Acceso</th></tr></thead>
+          <tbody>
+            <tr><td>Censo 2025 · REDATAM y tabulados</td><td>Cuántos, qué tipo, grado, edad, sexo, área</td><td>Distrito</td><td>15 jul 2026</td><td><span class="tg ab">Abierta</span></td></tr>
+            <tr><td>ENAHO 2023–2025</td><td>Pobreza, empleo, educación, seguro</td><td>Nacional, área</td><td>2025</td><td><span class="tg ab">Abierta</span></td></tr>
+            <tr><td>ENEDIS 2012</td><td>Línea de base: causas, ayudas, barreras</td><td>Departamento</td><td>2012</td><td><span class="tg ab">Abierta</span></td></tr>
+            <tr><td>CONADIS · RNPCD</td><td>Inscritos (stock por región; flujo por distrito)</td><td>Región</td><td>31 oct 2026</td><td><span class="tg ab">Abierta</span> <span class="tg cv">Distrito: convenio</span></td></tr>
+            <tr><td>MINSA · certificación</td><td>Personas certificadas, severidad</td><td>Establecimiento</td><td>03 dic 2026</td><td><span class="tg cv">Residencia: convenio</span></td></tr>
+            <tr><td>MIDIS · Contigo</td><td>Usuarios de la pensión</td><td>Nacional</td><td>Padrón IV-2026</td><td><span class="tg cv">Distrito: convenio</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="der">
+      <div class="panel">
+        <div class="banda">¿Se puede comparar con 2017? <small>población de 5 y más años</small></div>
+        <table class="cmp">
+          <thead><tr><th>Medición</th><th>Pregunta</th><th style="text-align:right">Prevalencia</th></tr></thead>
+          <tbody>
+            <tr><td><b>Censo 2017</b></td><td>Sí / No: «¿tiene alguna dificultad o limitación permanente?» (6 tipos)</td><td class="n">11,2 %</td></tr>
+            <tr><td><b>Censo 2025 · oficial</b></td><td>4 grados; cuenta «mucha dificultad» o «no puede» (7 tipos)</td><td class="n">5,3 %</td></tr>
+            <tr><td><b>Censo 2025 · amplio</b></td><td>4 grados; cuenta «poca dificultad» o más</td><td class="n">16,2 %</td></tr>
+          </tbody>
+        </table>
+        <div class="aviso">2017 y 2025 miden con preguntas distintas: se compara la <b>estructura</b> (tipos, edad, territorio), <b>no el nivel</b>. La diferencia de nivel no es una caída real de la discapacidad.</div>
+      </div>
+      <div class="panel" style="flex:1">
+        <div class="banda gris">Reglas de lectura</div>
+        <div class="txt" style="display:grid;gap:10px;align-content:start;flex:1;font-size:15.5px;padding-top:14px">
+          <div>• <b>Umbral oficial:</b> persona con «mucha dificultad» o que «no puede» en al menos uno de los 7 tipos (identificador WG disability3).</div>
+          <div>• <b>Una persona puede tener varios tipos:</b> los porcentajes por tipo no suman el total.</div>
+          <div>• <b>Registros ≠ cobertura:</b> RNPCD y certificados son acumulados, incluyen fallecidos y menores de 5 años; Contigo atiende solo discapacidad severa en pobreza.</div>
+          <div>• <b>ENAHO</b> usa una pregunta sí/no (P401H1–6): sirve para condiciones de vida, no para el nivel.</div>
+          <div>• <b>Celdas pequeñas:</b> distritos con menos de 1 000 habitantes de 5+ o menos de 20 PcD llevan la marca «pocos casos».</div>
+          <div>• <b>Supresión:</b> los conteos de 1 a 9 personas con discapacidad no se muestran (se lee «&lt;10» o «—») ni se colorean en los mapas.</div>
+          <div>• <b>Color:</b> la prevalencia usa un solo tono azul; rojo y naranja solo donde hay meta o umbral normativo. Las razones registro / censo no llevan semáforo.</div>
+          <div>• <b>Fichas técnicas</b> de cada indicador (definición, fórmula, fuente, corte) en la portada PCM · Ficha técnica.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+Sala.marco({
+  titulo: 'Metodología', sub: 'Cómo se mide la discapacidad en este tablero: pregunta, umbral, fuentes y comparabilidad',
+  corte: '15 jul 2026 (Censo 2025)', actualizacion: '07 dic 2026', fuente: 'INEI · Cédula y Manual CPV 2025', frecuencia: 'Se actualiza con cada fuente',
+  tablero: '01', vista: 6, territorio: ['Perú'], periodo: 'Censo 2025', estado: 'real',
+  pie: ['Cédula Censal CPV 2025, P-8 · Manual del Censista, cap. 13 · Nota de los tabulados de discapacidad (INEI).', 'Catálogo: 01-discapacidad/fuentes-consumibles.csv'],
+});
+Sala.pregunta(document.getElementById('preg'), '¿Cómo se mide la discapacidad?',
+  'El Censo 2025 pregunta por <b>7 actividades</b> con <b>4 grados</b> de dificultad. Es persona con discapacidad quien tiene <b>«mucha dificultad» o «no puede»</b> en al menos una: <b>5,3 %</b> de la población de 5 y más años.');
+</script>
+<script>window.PRES={"tablero":"01","nombre":"Discapacidad","vista":6,"archivos":["01-poblacion-discapacidad.html","02-tipos-perfiles.html","03-como-viven.html","04-brecha-atencion.html","05-consulta-territorial.html","06-metodologia.html"],"titulos":["Población con discapacidad","Tipos y perfiles","Cómo viven","Brecha de atención","Consulta territorial","Metodología"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

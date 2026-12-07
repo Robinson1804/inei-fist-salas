@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>03-Criminalidad · V6 Confianza y método</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/sala.js"></script>
+<style>
+  .der { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+  table.rk.d td { white-space: normal; font-size: 13px; line-height: 1.3; padding: 5px 10px; vertical-align: top; }
+  table.rk.d th { font-size: 11px; padding: 7px 10px; }
+  table.rk.d td.f { white-space: nowrap; color: var(--suave); }
+  table.rk.d td.fu { font-weight: 700; color: var(--marino); white-space: nowrap; }
+  .chip.s { min-width: 0; font-size: 11.5px; padding: 2px 8px; white-space: nowrap; }
+  .chip.neutro { background: #EEF1F5; color: #3D4652; }
+  .pasos { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 8px; padding: 12px 16px 6px; }
+  .pasos .p { border: 1px solid var(--linea); border-top: 5px solid; border-radius: 3px; padding: 8px 10px; }
+  .pasos .p b { display: block; font: 800 16px 'Montserrat'; }
+  .pasos .p span { font: 12.5px/1.3 'Public Sans'; color: var(--suave); }
+  .pasos .fl { font: 800 20px 'Montserrat'; color: #5B6675; }
+  .nota { font: 12.5px/1.4 'Public Sans'; color: var(--suave); padding: 6px 16px 10px; }
+  .ficha { padding: 10px 16px; font: 14px/1.45 'Public Sans'; }
+  .ficha p + p { margin-top: 6px; }
+  .ficha q { font-weight: 700; color: var(--marino); }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div id="preg"></div>
+    <section class="col">
+      <div class="panel" style="flex:1.25">
+        <div class="banda">Registro de correcciones y rupturas <small>casos reales detectados · formato SESNSP (México)</small></div>
+        <table class="rk d"><thead><tr><th>Fecha</th><th>Fuente</th><th>Qué cambió</th><th>Efecto en la cifra</th><th>Tipo</th></tr></thead><tbody id="corr"></tbody></table>
+      </div>
+      <div class="panel" style="flex:1">
+        <div class="banda">Fecha de corte por fuente <small>frescura a 07 dic 2026</small></div>
+        <table class="rk d"><thead><tr><th>Fuente</th><th>Qué publica</th><th>Último corte</th><th>Frecuencia</th><th>Frescura</th></tr></thead><tbody id="cortes"></tbody></table>
+        <div class="nota">Umbral de frescura: <b>verde</b>, corte del último mes cerrado (≤ 1 mes de rezago) · <b>amarillo</b>, 2 a 11 meses de rezago · <b>rojo</b>, congelada o 12 meses o más sin actualizar.</div>
+      </div>
+    </section>
+
+    <section class="der">
+      <div class="panel">
+        <div class="banda">Semáforo de calidad · Protocolo de Bogotá <small>umbrales externos</small></div>
+        <table class="rk d"><thead><tr><th>Criterio</th><th>Umbral</th><th>Valor actual</th><th>Resultado</th></tr></thead><tbody id="cal"></tbody></table>
+      </div>
+      <div class="panel">
+        <div class="banda celeste">Estado de cada cifra <span class="tag previsto">Propuesta al CEIC</span></div>
+        <div class="pasos">
+          <div class="p" style="border-top-color:#F2C230"><b>P · Preliminar</b><span>corte a t + 15 días</span></div><div class="fl">→</div>
+          <div class="p" style="border-top-color:#0590D3"><b>R · Revisada</b><span>a t + 90 días</span></div><div class="fl">→</div>
+          <div class="p" style="border-top-color:#143F6B"><b>D · Definitiva</b><span>marzo del año siguiente, tras la sesión del CEIC</span></div>
+        </div>
+        <div class="nota">Modelo Colombia: provisional hasta marzo. Hoy la tasa 2025 sigue en «E» (estimada) a 11 meses del cierre. Publicación mensual en fecha fija (día 15), sin cifras semanales públicas.</div>
+      </div>
+      <div class="panel" style="flex:1">
+        <div class="banda gris">Definición · UNODC ICCS 0101</div>
+        <div class="ficha">
+          <p><b style="color:var(--marino)">«Muerte ilícita causada a una persona con la intención de causarle la muerte o lesiones graves».</b></p>
+          <p><b>Incluye:</b> asesinato, feminicidio, infanticidio, agresión grave que causa la muerte. <b>Código Penal:</b> art. 106–110, 108-A, 108-B, 108-C.</p>
+          <p><b>Excluye:</b> homicidio culposo (art. 111), tentativas y suicidio.</p>
+          <p><b>Unidad:</b> víctima, por fecha del hecho y lugar de ocurrencia (UBIGEO). Fuente: UNODC, ICCS v1.0 en español (2016).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+Sala.marco({
+  titulo: 'Confianza y método', sub: 'Cada cifra con su fecha de corte, su versión y su historial de cambios',
+  corte: '07 dic 2026', actualizacion: '07 dic 2026', fuente: 'Observatorio · CEIC/INEI', frecuencia: 'Con cada publicación',
+  tablero: '03', vista: 6, territorio: ['Perú'], periodo: 'Vigente', estado: 'real', version: 'Final v7',
+  pie: ['Referentes: SESNSP (registro de correcciones) · Colombia (estados P/R/D) · Uruguay MI–Fiscalía (conciliación) · Protocolo de Bogotá.'],
+});
+Sala.pregunta(document.getElementById('preg'), '¿Por qué creer esta cifra?',
+  'Policía y salud convergen dentro del umbral (<b>14 %</b>), pero el <b>23 %</b> de las muertes violentas tiene intención ignorada y la tasa 2025 sigue <b>estimada</b>. Cada cambio de las fuentes queda registrado abajo.');
+const nb = t => t.replace(/(\d) (\d)/g, '$1 $2');
+const chip = (c, t) => `<span class="chip s ${c}">${t}</span>`;
+const C = [
+  ['jul 2026', 'PNP · SIDPOL', 'Nuevo glosario: salen tentativa, frustrado, chantaje y robo de vehículos', 'Extorsión 2019: 3 865 → 3 705; robo 2019: 102 524 → 94 793', chip('neutro', 'Definición')],
+  ['1.er sem. 2026', 'PNP · MININTER', 'Deduplicación de registros aplicada solo a 2025', 'Variaciones 2024 → 2025 no comparables', chip('neutro', 'Ruptura')],
+  ['feb 2026', 'PNP · OBNASEC', 'Homicidio sale de la serie SIDPOL; tabla DIVCOP del PDF congelada', 'No citar «421 casos ene–jul»', chip('neutro', 'Error de publicación')],
+  ['dic 2025 → dic 2026', 'MINSA · SINADEF', 'Rezago de registro', '2025: 2 212 → 2 255 (+1,9 %); ene–jun 2026: 1 071 → 1 084', chip('neutro', 'Revisión normal')],
+  ['2025 → 2026', 'MP · feminicidio', 'Casos pasan de Tipo I a formalizados', '2025: 37 + 103 (parcial) → 99 + 38', chip('neutro', 'Revisión normal')],
+  ['2024', 'INEI · ENAPRES', 'La victimización incluye la tentativa de extorsión', 'La serie de extorsión empieza en 2024', chip('neutro', 'Definición')],
+  ['2023', 'MP', 'Trata pasa del art. 153 al art. 129-A', 'Sin mapeo, la serie se corta', chip('neutro', 'Codificación')],
+  ['2022', 'CEIC', 'Metodología oficial (aprobada el 16 jul 2021)', '2019–2021 no estrictamente comparables', chip('neutro', 'Ruptura')],
+  ['pendiente', 'INEI', 'Proyecciones de población con el Censo 2025', 'Tasa 2025: 10,7 → ≈10,8 (cálculo propio)', chip('gris', 'Previsto')],
+];
+document.getElementById('corr').innerHTML = C.map(r => `<tr><td class="f">${r[0]}</td><td class="fu">${r[1]}</td><td>${r[2]}</td><td>${nb(r[3])}</td><td>${r[4]}</td></tr>`).join('');
+const K = [
+  ['PNP · DIVCOP', 'Víctimas de homicidio', '31 oct 2026', 'Mensual', chip('verde', 'Al día')],
+  ['PNP · SIDPOL', 'Denuncias por distrito y mes', 'oct 2026', 'Mensual', chip('verde', 'Al día')],
+  ['MINSA · SINADEF', 'Muertes violentas (tablero)', '5 dic 2026', 'Diaria', chip('verde', 'Al día')],
+  ['MINSA · SINADEF', 'Microdato abierto (CSV)', '5 may 2024', '—', chip('rojo', 'Congelado')],
+  ['Ministerio Público', 'Delitos denunciados', 'oct 2026', 'Mensual', chip('verde', 'Al día')],
+  ['INEI · ENAPRES', 'Victimización', 'set 2026', 'Semestre móvil', chip('amarillo', '2 meses')],
+  ['PJ · INPE', 'Condenas · población penal', 'set 2026', 'Trim. · mensual', chip('amarillo', '2–3 meses')],
+  ['CEIC/INEI', 'Tasa oficial de homicidios', '2024 · 2025 E', 'Anual', chip('rojo', '+12 meses')],
+];
+document.getElementById('cortes').innerHTML = K.map(r => `<tr><td class="fu">${r[0]}</td><td>${r[1]}</td><td class="f">${r[2]}</td><td class="f">${r[3]}</td><td>${r[4]}</td></tr>`).join('');
+const Q = [
+  ['Convergencia policía–salud', '≤ 20 %', '14 % (ene–oct 2026)', chip('verde', '✓ Cumple')],
+  ['Intención «ignorada» (SINADEF)', 'sin umbral acordado', '23,1 % (2025)', chip('neutro', 'Seguimiento')],
+  ['Rezago de la cifra oficial', '≤ 6 meses prelim. · ≤ 18 def.', '2025 aún estimada', chip('amarillo', '! Alerta')],
+  ['Unidad de conteo = víctima', 'sí', 'CEIC, DIVCOP, SINADEF sí; SIDPOL, MP no', chip('amarillo', '◐ Parcial')],
+  ['Microdato anonimizado público', 'sí', 'SIDPOL reservado; SINADEF congelado', chip('rojo', '✗ No cumple')],
+];
+document.getElementById('cal').innerHTML = Q.map(r => `<tr><td class="fu" style="white-space:normal">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+</script>
+<script>window.PRES={"tablero":"03","nombre":"Criminalidad","vista":6,"archivos":["V1-resumen-metas.html","V2-homicidios-conciliados.html","V3-mapa-territorial.html","V4-extorsion-cifra-oculta.html","V5-otros-delitos.html","V6-confianza-metodo.html"],"titulos":["Resumen de seguridad","Homicidios conciliados","Mapa territorial","Extorsión y cifra oculta","Otros delitos","Confianza y método"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

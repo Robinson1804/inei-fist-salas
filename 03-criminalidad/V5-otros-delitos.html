@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>03-Criminalidad · V5 Otros delitos</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/sala.js"></script>
+<style>
+  .der { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+  .grafico { flex: 1; min-height: 0; padding: 6px 14px 8px; display: flex; flex-direction: column; }
+  .grafico .lienzo { flex: 1; min-height: 0; position: relative; }
+  .grafico .lienzo svg { position: absolute; inset: 0; display: block; }
+  .ley2 { display: flex; flex-wrap: wrap; gap: 4px 20px; font: 600 13px 'Public Sans'; padding: 4px 0 0 64px; }
+  .ley2 span { display: inline-flex; align-items: center; gap: 7px; }
+  .ley2 i { display: inline-block; width: 22px; border-top: 4px solid; }
+  .ley2 i.q { width: 14px; height: 14px; border: none; border-radius: 2px; }
+  .ley2 i.h { width: 12px; height: 12px; border-radius: 50%; border: 2.5px solid; background: #fff; }
+  .nota { font: 12.5px/1.4 'Public Sans'; color: var(--suave); padding: 8px 16px 10px; border-top: 1px solid #E8EBF0; }
+  .cuatro { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #E8EBF0; }
+  .cuatro > div { background: #fff; padding: 12px 16px; }
+  .cuatro b { display: block; font: 800 32px 'Montserrat'; color: var(--marino); }
+  .cuatro span { font: 13px/1.3 'Public Sans'; color: var(--suave); }
+  table.pj td { font-size: 15px; padding: 7px 14px; }
+  .inpe { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 6px; padding: 4px 16px; min-height: 0; }
+  .cab-inpe { display: flex; align-items: center; gap: 18px; }
+  .cab-inpe .cifra { font: 800 34px/1 'Montserrat'; color: var(--marino); white-space: nowrap; }
+  .cab-inpe .sec { font: 500 13.5px/1.35 'Public Sans'; color: var(--suave); }
+  .cab-inpe .sec b { color: var(--texto); }
+  .inpe .barras { padding: 0; }
+  .inpe .barras .f { grid-template-columns: 200px 1fr 70px; font-size: 14px; }
+  .inpe .barras .t { height: 14px; }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div id="preg"></div>
+    <section class="col">
+      <div class="panel" style="flex:1.15">
+        <div class="banda">Robo y hurto denunciados, 2019–2026 <small>PNP · SIDPOL · definición vigente (jul 2026)</small></div>
+        <div class="grafico"><div class="lienzo" id="rh"></div>
+          <div class="ley2"><span><i style="border-color:#143F6B"></i>Hurto</span><span><i style="border-color:#0590D3"></i>Robo</span><span><i class="h" style="border-color:#5B6675"></i>2026 ene–oct: parcial, sin línea</span></div>
+        </div>
+      </div>
+      <div class="panel" style="flex:1">
+        <div class="banda">Feminicidio: tres registros, tres unidades <small>víctimas · casos atendidos · personas condenadas</small></div>
+        <div class="grafico"><div class="lienzo" id="fem"></div>
+          <div class="ley2"><span><i class="q" style="background:#143F6B"></i>MP · víctimas (formalizado + Tipo I)</span><span><i class="q" style="background:#0590D3"></i>MIMP · casos CEM con características de feminicidio</span><span><i class="q" style="background:#9CC8EA"></i>PJ · condenados (ene–set de cada año; puede incluir tentativas y hechos previos)</span><span><i class="q" style="background:repeating-linear-gradient(45deg,#fff 0 3px,#5B6675 3px 6px);outline:1.5px solid #5B6675"></i>2026 ene–oct: año parcial</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="der">
+      <div class="panel">
+        <div class="banda">Trata de personas · 2025 <span class="tag prelim">Por conciliar</span></div>
+        <div class="cuatro">
+          <div><b>1 640</b><span>víctimas rescatadas en operativos (PNP)</span></div>
+          <div><b>536</b><span>casos en los sistemas de denuncia PNP</span></div>
+          <div><b>939</b><span>delitos denunciados al MP (art. 129-A y antiguo 153)</span></div>
+          <div><b>96</b><span>personas sentenciadas (Poder Judicial)</span></div>
+        </div>
+        <div class="nota">Reporte de seguimiento de la Política Nacional frente a la Trata, AF-2025, p. 4; MP: dataset de delitos denunciados. El dataset del MININTER da 458 casos frente a los 536 del reporte: cifra por conciliar.</div>
+      </div>
+      <div class="panel">
+        <div class="banda">Condenas por delito · Poder Judicial <small>ene–set de cada año</small></div>
+        <table class="rk pj"><thead><tr><th>Delito</th><th class="n">2024</th><th class="n">2025</th><th class="n">2026</th></tr></thead>
+          <tbody><tr><td>Extorsión (art. 200–201)</td><td class="n">201</td><td class="n">316</td><td class="n"><b>337</b></td></tr>
+          <tr><td>Homicidio calificado (art. 108)</td><td class="n">234</td><td class="n">250</td><td class="n"><b>261</b></td></tr>
+          <tr><td>Feminicidio (art. 108-B)</td><td class="n">143</td><td class="n">247</td><td class="n"><b>171</b></td></tr>
+          <tr><td>Sicariato (art. 108-C)</td><td class="n">18</td><td class="n">27</td><td class="n"><b>26</b></td></tr></tbody></table>
+        <div class="nota">Estadística de la Criminalidad 2026-III (Registro Nacional de Condenas), tablas 2.2, 2.8 y 3.1; corte 30 set 2026.</div>
+      </div>
+      <div class="panel" style="flex:1">
+        <div class="banda gris">Población penitenciaria · INPE <span class="tag real">Real</span></div>
+        <div class="inpe">
+          <div class="cab-inpe"><div class="cifra">107 227</div><div class="sec">internos en 69 penales (set 2026)<br>capacidad 41 764 · <b>sobrepoblación 157 %</b><br>63 % sentenciados (67 178) · 37 % procesados (40 049)</div></div>
+          <div class="barras" id="inpe"></div>
+        </div>
+        <div class="nota">Internos por delito: Informe Estadístico Penitenciario INPE, set 2026, p. 25.</div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+const F = Sala.fmt;
+Sala.marco({
+  titulo: 'Robo, hurto, feminicidio y trata', sub: 'Denuncias, víctimas y respuesta de la justicia · Perú',
+  corte: 'Oct 2026 · PJ e INPE set 2026', actualizacion: '07 dic 2026', fuente: 'PNP · MP · MIMP · PJ · INPE', frecuencia: 'Mensual (PJ: trimestral)',
+  tablero: '03', vista: 5, territorio: ['Perú'], periodo: '2019–2026', estado: 'real', version: 'Final v6',
+  pie: ['Robo y hurto por distrito y mes: calculable desde datosabiertos (CSV SIDPOL a oct 2026).', 'MIMP y MP Tipo I 2026: preliminares.', 'MP 2025 ene–oct: boletín oct 2025 (37 + 103).'],
+});
+Sala.pregunta(document.getElementById('preg'), '¿Qué pasa con los demás delitos?',
+  'El hurto es el delito más denunciado (<b>180 604</b> en 2025). La baja del robo en 2025 (<b>−46 %</b>) coincide con la deduplicación aplicada solo a ese año: <b>no es comparable</b>. En feminicidio, cada registro cuenta algo distinto.');
+document.fonts.ready.then(() => {
+  // Robo y hurto
+  (function () {
+    const el = document.getElementById('rh'), W = el.clientWidth, H = el.clientHeight, pl = 64, pr = 40, pt = 18, pb = 28;
+    const A = ['2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026*'];
+    const hur = [165659, 103375, 133421, 170583, 231464, 220864, 180604], rob = [94793, 47114, 59717, 82958, 141708, 105251, 57200];
+    const max = 250000, x = i => pl + i * (W - pl - pr) / 7, y = v => pt + (H - pt - pb) * (1 - v / max);
+    let g = '';
+    for (let t = 0; t <= max; t += 50000) g += `<line x1="${pl}" x2="${W - pr}" y1="${y(t)}" y2="${y(t)}" stroke="#E8EBF0"/><text x="${pl - 8}" y="${y(t) + 4}" text-anchor="end" font-size="12" fill="#5B6675">${F(t)}</text>`;
+    A.forEach((a, i) => g += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="13" font-weight="600" fill="#3D4652">${a}</text>`);
+    const rx = (x(5) + x(6)) / 2;
+    g += `<line x1="${rx}" x2="${rx}" y1="${pt}" y2="${H - pb}" stroke="#5B6675" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${rx + 6}" y="${y(240000)}" font-size="12" font-weight="700" fill="#3D4652" paint-order="stroke" stroke="#fff" stroke-width="4">2025: deduplicación solo en este año</text>`;
+    const ln = (d, c, w) => `<path d="${d.map((v, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(v)).join('')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
+    g += ln(hur, '#143F6B', 4.5) + ln(rob, '#0590D3', 3.5);
+    const lab = (v, i, c, dy) => `<text x="${x(i)}" y="${y(v) + dy}" text-anchor="middle" font-size="13" font-weight="800" fill="${c}" paint-order="stroke" stroke="#fff" stroke-width="4">${F(v)}</text>`;
+    hur.forEach((v, i) => g += `<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="#143F6B"/>` + lab(v, i, '#143F6B', -12));
+    rob.forEach((v, i) => g += `<circle cx="${x(i)}" cy="${y(v)}" r="4.5" fill="#0590D3"/>` + lab(v, i, '#0379B3', 22));
+    g += `<circle cx="${x(7)}" cy="${y(150152)}" r="7" fill="#fff" stroke="#143F6B" stroke-width="3"/>` + lab(150152, 7, '#143F6B', -14);
+    g += `<circle cx="${x(7)}" cy="${y(41843)}" r="7" fill="#fff" stroke="#0590D3" stroke-width="3"/>` + lab(41843, 7, '#0379B3', 24);
+    { const bw = 330, bx = x(0) + 10, by = y(248000);
+    g += `<rect x="${bx}" y="${by}" width="${bw}" height="60" rx="3" fill="#fff" stroke="#D5DAE1"/>`
+      + `<text x="${bx + 10}" y="${by + 19}" font-size="12" font-weight="800" fill="#143F6B">2026 frente a igual periodo 2025 (ene–oct)</text>`
+      + `<text x="${bx + 10}" y="${by + 39}" font-size="12" fill="#1C2430">Hurto: 151 933 → 147 367 · <tspan font-weight="800">−3,0 %</tspan></text>`
+      + `<text x="${bx + 10}" y="${by + 54}" font-size="10.5" fill="#5B6675">Tableau PNP al 31 oct 2026 · robo: sin dato del mismo corte</text>`; }
+    el.innerHTML = `<svg width="${W}" height="${H}" font-family="Public Sans">${g}</svg>`;
+  })();
+  // Feminicidio: barras agrupadas
+  (function () {
+    const el = document.getElementById('fem'), W = el.clientWidth, H = el.clientHeight, pl = 64, pr = 20, pt = 22, pb = 28;
+    const A = ['2022', '2023', '2024', '2025', '2026*'];
+    const S = [[146, 139, 152, 137, 160], [130, 170, 162, 134, 117], [238, 216, 143, 247, 171]], C = ['#143F6B', '#0590D3', '#9CC8EA'], T = ['#143F6B', '#0379B3', '#3D6E99'];
+    const max = 390, y = v => pt + (H - pt - pb) * (1 - v / max), cw = (W - pl - pr) / A.length, bw = cw * .24;
+    let g = `<defs>${C.slice(0, 2).map((c, k) => `<pattern id="ray${k}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><rect width="3.5" height="7" fill="${c}"/></pattern>`).join('')}</defs>`;
+    for (let t = 0; t <= 250; t += 50) g += `<line x1="${pl}" x2="${W - pr}" y1="${y(t)}" y2="${y(t)}" stroke="#E8EBF0"/><text x="${pl - 8}" y="${y(t) + 4}" text-anchor="end" font-size="12" fill="#5B6675">${t}</text>`;
+    A.forEach((a, i) => {
+      const cx = pl + cw * i + cw / 2;
+      g += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="13" font-weight="600" fill="#3D4652">${a}</text>`;
+      S.forEach((s, k) => { const bx = cx + (k - 1) * (bw + 4) - bw / 2, parc = i === 4 && k < 2; g += `<rect x="${bx}" y="${y(s[i])}" width="${bw}" height="${y(0) - y(s[i])}" fill="${parc ? `url(#ray${k})` : C[k]}" ${parc ? `stroke="${C[k]}" stroke-width="2"` : ''}/><text x="${bx + bw / 2}" y="${y(s[i]) - 5}" text-anchor="middle" font-size="12.5" font-weight="800" fill="${T[k]}">${s[i]}</text>`; });
+    });
+    { const bw2 = 300, bx = pl + cw * 2 - bw2 / 2 + cw / 2, by = y(385);
+    g += `<rect x="${bx}" y="${by}" width="${bw2}" height="62" rx="3" fill="#fff" stroke="#D5DAE1"/>`
+      + `<text x="${bx + 10}" y="${by + 18}" font-size="12" font-weight="800" fill="#143F6B">2026 frente a igual periodo 2025</text>`
+      + `<text x="${bx + 10}" y="${by + 36}" font-size="12" fill="#1C2430">MP ene–oct (corte 31 oct): 140 → 160 · <tspan font-weight="800">+14,3 %</tspan></text>`
+      + `<text x="${bx + 10}" y="${by + 54}" font-size="12" fill="#1C2430">PJ ene–set: 247 → 171 · <tspan font-weight="800">−30,8 %</tspan></text>`; }
+    el.innerHTML = `<svg width="${W}" height="${H}" font-family="Public Sans">${g}</svg>`;
+  })();
+  document.getElementById('inpe').innerHTML = [['Robo agravado', 21115], ['Homicidio calificado', 3428], ['Extorsión', 1717]]
+    .map(r => `<div class="f"><span>${r[0]}</span><div class="t"><i style="width:${100 * r[1] / 21115}%;background:#6B7684"></i></div><span class="v">${F(r[1])}</span></div>`).join('');
+});
+</script>
+<script>window.PRES={"tablero":"03","nombre":"Criminalidad","vista":5,"archivos":["V1-resumen-metas.html","V2-homicidios-conciliados.html","V3-mapa-territorial.html","V4-extorsion-cifra-oculta.html","V5-otros-delitos.html","V6-confianza-metodo.html"],"titulos":["Resumen de seguridad","Homicidios conciliados","Mapa territorial","Extorsión y cifra oculta","Otros delitos","Confianza y método"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

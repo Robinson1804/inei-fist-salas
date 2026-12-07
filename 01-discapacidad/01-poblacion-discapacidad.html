@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>01-DIS · V1 Población con discapacidad</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/peru-geo.js"></script>
+<script src="../_comun/sala.js"></script>
+<script src="datos-discapacidad.js"></script>
+<style>
+  .der { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr auto; gap: 12px; min-height: 0; }
+  .der .ancho { grid-column: 1 / -1; }
+  .tabla { flex: none; }
+  #tipos { height: 100%; grid-auto-rows: 1fr; align-items: center; }
+  #tipos .f { grid-template-columns: 250px 1fr 90px 64px; font-size: 16px; }
+  #brechaCuerpo .barras .f { grid-template-columns: 250px 1fr 92px 64px; }
+  #brechaCuerpo .barras .p { text-align: right; color: var(--suave); font-weight: 600; }
+  .fecha { font: 12px 'Public Sans'; color: var(--suave); }
+  #tipos .t { height: 22px; }
+  #tipos .p { text-align: right; color: var(--suave); font-weight: 600; }
+  .nota-tipos { font: 13px 'Public Sans'; color: var(--suave); padding: 0 16px 10px; }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div id="preg"></div>
+    <section class="col">
+      <div class="filtros">
+        Umbral:
+        <div class="seg"><span class="on">Oficial (mucha dificultad o no puede)</span><span>Amplio (poca dificultad o más)</span></div>
+        <div class="esp"></div>
+        Ordenar por: <span class="sel">% prevalencia oficial</span>
+      </div>
+      <div class="panel" style="flex:1">
+        <div class="duo"><div class="banda">Prevalencia a nivel regional <small>26 unidades</small></div><div class="banda">Prevalencia a nivel distrital <small>1 893 distritos</small></div></div>
+        <div class="mapas"><div id="mapaReg"></div><div id="mapaDist"></div></div>
+        <div class="leyenda" id="ley"></div>
+      </div>
+      <div class="panel tabla">
+        <table class="rk">
+          <thead><tr><th>Región</th><th>Provincia</th><th>Distrito</th><th class="n">Población 5+</th><th class="n">PcD</th><th>Prevalencia oficial</th><th class="n">Prevalencia amplia</th></tr></thead>
+          <tbody id="rank"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="der">
+      <div class="kpi">
+        <div class="banda">Prevalencia oficial</div>
+        <div class="cuerpo-kpi"><div class="cifra" id="kOf"></div><div class="sec"><b id="kOfN"></b><br>personas con mucha dificultad o que no pueden</div></div>
+      </div>
+      <div class="kpi">
+        <div class="banda celeste">Prevalencia amplia</div>
+        <div class="cuerpo-kpi"><div class="cifra" id="kAm"></div><div class="sec"><b id="kAmN"></b><br>personas con poca dificultad o más</div></div>
+      </div>
+      <div class="kpi">
+        <div class="banda">Con 2 o más tipos</div>
+        <div class="cuerpo-kpi"><div class="cifra m" id="k2"></div><div class="sec"><b id="k2p"></b> de las personas con discapacidad (umbral oficial)</div></div>
+      </div>
+      <div class="kpi">
+        <div class="banda gris">Urbano y rural</div>
+        <div class="cuerpo-kpi" style="justify-content:space-around">
+          <div><div class="cifra m" id="kUrb"></div><div class="sec">Urbano (2025)</div></div>
+          <div><div class="cifra m" id="kRur"></div><div class="sec">Rural (2025)</div></div>
+        </div>
+      </div>
+      <div class="kpi ancho">
+        <div class="banda">Por tipo de dificultad <small>personas · umbral oficial</small></div>
+        <div class="cuerpo-kpi"><div class="barras" id="tipos"></div></div>
+        <div class="nota-tipos">% sobre las 1 637 090 personas con discapacidad. Una persona puede tener más de un tipo: los porcentajes no suman 100.</div>
+      </div>
+      <div class="kpi ancho" id="brecha">
+        <div class="banda gris">Brecha de atención <small>personas · universos distintos</small></div>
+        <div class="cuerpo-kpi" id="brechaCuerpo"></div>
+      </div>
+    </section>
+  </main>
+
+</div>
+
+<script>
+const D = window.DATOS_DISC, { fmt, pct, clase } = Sala;
+// Prevalencia = magnitud, no desempeño: escala de un solo tono azul (decisión del manager, 7-dic-2026)
+const ESC = Sala.SEQ([3, 5, 7, 10], v => fmt(v) + ' %');
+const prevU = u => D.agg[u] ? 100 * D.agg[u].e / D.agg[u].pob : null;
+const prevD = u => Sala.prevDist(D, u);
+Sala.mapa(document.getElementById('mapaReg'), { nivel: 'u26', valor: prevU, escala: ESC });
+Sala.mapa(document.getElementById('mapaDist'), { nivel: 'dist', valor: prevD, escala: ESC });
+Sala.leyenda(document.getElementById('ley'), ESC);
+
+const filas = Object.entries(D.dist).filter(([u, r]) => r[0] >= 2000)
+  .map(([u, r]) => ({ u, pob: r[0], e: r[1], a: r[2], p: 100 * r[1] / r[0], pa: 100 * r[2] / r[0] }))
+  .sort((x, y) => y.p - x.p).slice(0, 5);
+const tit = s => s.toLowerCase().replace(/(^|\s|-)(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/ (De|Del|La|Las|Los|Y)\b/g, w => w.toLowerCase());
+document.getElementById('rank').innerHTML = filas.map(f => {
+  const [dist, prov, dep] = D.nombres[f.u];
+  return `<tr><td>${tit(dep)}</td><td>${tit(prov)}</td><td class="dist">${tit(dist)}</td><td class="n">${fmt(f.pob)}</td><td class="n">${Sala.suprimido(f.e, 10) ? '&lt;10' : fmt(f.e)}</td><td style="width:190px">${Sala.barraCelda(f.p, filas[0].p, pct(f.p), '#1F6FB2')}</td><td class="n">${pct(f.pa)}</td></tr>`;
+}).join('');
+
+const n = D.nac;
+document.getElementById('kOf').innerHTML = fmt(100 * n.e / n.pob, 1) + '<small> %</small>';
+document.getElementById('kOfN').textContent = fmt(n.e);
+document.getElementById('kAm').innerHTML = fmt(100 * n.a / n.pob, 1) + '<small> %</small>';
+document.getElementById('kAmN').textContent = fmt(n.a);
+document.getElementById('k2').textContent = fmt(n.e2);
+document.getElementById('k2p').textContent = pct(100 * n.e2 / n.e);
+document.getElementById('kUrb').innerHTML = fmt(100 * D.area.URBANA[1] / D.area.URBANA[0], 1) + '<small> %</small>';
+document.getElementById('kRur').innerHTML = fmt(100 * D.area.RURAL[1] / D.area.RURAL[0], 1) + '<small> %</small>';
+
+const T = [['caminar', 'Caminar o subir escaleras'], ['ver', 'Ver'], ['oir', 'Oír'], ['brazos_manos', 'Usar brazos y manos'], ['recordar', 'Recordar o concentrarse'], ['relacionarse', 'Relacionarse'], ['hablar', 'Hablar o comunicarse']];
+const mx = Math.max(...T.map(([k]) => D.tipos[k]));
+document.getElementById('tipos').innerHTML = T.map(([k, t]) =>
+  `<div class="f"><span>${t}</span><div class="t"><i style="width:${100 * D.tipos[k] / mx}%"></i></div><span class="v">${fmt(D.tipos[k])}</span><span class="p">${pct(100 * D.tipos[k] / D.nac.e, 0)}</span></div>`).join('');
+
+// Brecha de atención (cifras reales; cada fuente con su corte; no es una cobertura: universos distintos)
+const B = [['Censo 2025 · PcD 5+ (oficial)', n.e, '15 jul 2026'], ['MINSA · certificados (2010-2026)', 688934, '16 oct 2026'], ['CONADIS · inscritos en el RNPCD', 656320, '31 oct 2026'], ['Contigo · usuarios (padrón IV-2026)', 138063, '19 ago 2026']];
+document.getElementById('brechaCuerpo').innerHTML = '<div class="barras">' + B.map(([t, v, f], i) =>
+  `<div class="f"><span>${t}<br><span class="fecha">Corte: ${f}</span></span><div class="t"><i style="width:${100 * v / n.e}%;background:${i ? '#0590D3' : '#143F6B'}"></i></div><span class="v">${fmt(v)}</span><span class="p">${i ? pct(100 * v / n.e, 0) : '100 %'}</span></div>`).join('') + '</div>';
+
+Sala.pregunta(document.getElementById('preg'), '¿Cuántas personas con discapacidad hay y dónde?',
+  '<b>1 637 090 personas</b> de 5 y más años (<b>5,3 %</b>) tienen mucha dificultad o no pueden realizar al menos una actividad. Puno tiene la mayor proporción (<b>8,4 %</b>) y Lima Metropolitana el mayor número (<b>429 983</b>).');
+Sala.marco({
+  titulo: 'Población con discapacidad', sub: 'Personas de 5 y más años con dificultad permanente, por ámbito territorial',
+  corte: '15 jul 2026 (Censo 2025)', actualizacion: '07 dic 2026', fuente: 'INEI · CPV 2025 (REDATAM)', frecuencia: 'Censal (decenal)',
+  tablero: '01', vista: 1, territorio: ['Perú', 'Todos los departamentos'], periodo: 'Censo 2025', estado: 'real',
+  pie: ['Ranking: distritos con 2 000+ habitantes de 5+; conteos &lt;10 suprimidos (dato sensible).',
+        '2017 y 2025 usan preguntas distintas: no se compara el nivel.',
+        'Límites referenciales (3 distritos aproximados); capa oficial Censo 2025 pendiente.'],
+});
+</script>
+<script>window.PRES={"tablero":"01","nombre":"Discapacidad","vista":1,"archivos":["01-poblacion-discapacidad.html","02-tipos-perfiles.html","03-como-viven.html","04-brecha-atencion.html","05-consulta-territorial.html","06-metodologia.html"],"titulos":["Población con discapacidad","Tipos y perfiles","Cómo viven","Brecha de atención","Consulta territorial","Metodología"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>04-Programas · V1 Resumen social</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/sala.js"></script>
+<script src="../_comun/peru-geo.js"></script>
+<script src="datos-04.js"></script>
+<style>
+  .izq { display: grid; grid-template-rows: 1fr 252px; gap: 12px; min-height: 0; }
+  .der { display: grid; grid-template-rows: 1fr auto auto; gap: 12px; min-height: 0; }
+  .nota-den { font: 500 13px/1.35 'Public Sans'; color: var(--texto); padding: 7px 14px; background: #F8F9FB; border-top: 1px solid var(--linea); }
+  .nota-den b { color: var(--marino); }
+  .grid8 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 1fr); gap: 10px; min-height: 0; }
+  .grid8 .kpi .banda { display: flex; justify-content: space-between; align-items: center; font-size: 13px; padding: 8px 12px; }
+  .grid8 .kpi .cuerpo-kpi { gap: 12px; padding: 6px 12px; }
+  .grid8 .kpi .cifra.m { font-size: 32px; }
+  .grid8 .kpi .sec { font-size: 13px; }
+  .k8 { background: #fff; border: 1px solid var(--linea); border-left: 5px solid var(--marino); border-radius: var(--r); padding: 8px 12px; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+  .k8 .p { font: 700 12.5px 'Montserrat'; color: var(--marino); text-transform: uppercase; letter-spacing: .4px; display: flex; align-items: center; gap: 8px; }
+  .k8 .c { font: 800 34px/1.1 'Montserrat'; color: var(--marino); }
+  .k8 .s { font: 500 13px/1.3 'Public Sans'; color: var(--suave); }
+  .k8 .s b { color: var(--texto); }
+  .k8.validar { border-left-color: var(--amarillo); }
+  .tag.validar { background: #FFF4D6; color: #7A5600; border: 1px solid #F2C230; }
+  .gasto { padding: 10px 16px 12px; display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; align-items: center; }
+  .gasto .c { font: 800 40px/1 'Montserrat'; color: var(--marino); }
+  .gasto .s { font: 500 14px/1.35 'Public Sans'; color: var(--suave); }
+  .gasto .s b { color: var(--texto); }
+  .avance { grid-column: 1 / -1; height: 16px; background: #EEF1F5; border-radius: 2px; overflow: hidden; }
+  .avance i { display: block; height: 100%; background: var(--marino); }
+  .bonos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 10px 12px 12px; }
+  .bono { border: 1px solid var(--linea); border-radius: var(--r); padding: 7px 9px; font: 500 12.5px/1.3 'Public Sans'; color: var(--suave); }
+  .bono b { display: block; font: 700 13.5px 'Public Sans'; color: var(--marino); white-space: nowrap; }
+  .est { display: block; width: max-content; white-space: nowrap; margin-top: 5px; font: 700 11px 'Public Sans'; padding: 2px 7px; border-radius: 10px; }
+  .est.pago, .est.norma, .est.sin { background: #fff; color: #3D4652; border: 1px solid #9AA4B2; }
+  table.rk td { padding: 4px 12px; }
+  .tabla2 { display: grid; grid-template-columns: 1fr 1fr; }
+  .tabla2 > table + table { border-left: 1px solid var(--linea); }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div id="preg"></div>
+    <section class="izq">
+      <div class="panel">
+        <div class="duo"><div class="banda">Pensión 65 · cobertura bruta por región <small>26 unidades</small></div><div class="banda">Por distrito <small>1 893 distritos</small></div></div>
+        <div class="mapas"><div id="m1"><span class="etq">Usuarios / población de 65+</span></div><div id="m2"><span class="etq">Gris: sin intervención (0 usuarios)</span></div></div>
+        <div class="leyenda" id="ley"></div>
+        <div class="nota-den"><b>Denominador:</b> toda la población de 65+ del Censo 2025 (3 440 272). Pensión 65 solo atiende a adultos mayores en <b>pobreza extrema</b>: la cobertura sobre su población objetivo queda <span class="tag previsto">Por convenio</span> (CSE del PGH o mapa de pobreza 2025). <span class="tag validar">Por validar</span> el total de usuarios.</div>
+      </div>
+      <div class="panel">
+        <div class="banda">Ranking de las 26 unidades · cobertura bruta de Pensión 65 <small>mayor y menor cobertura</small></div>
+        <div class="tabla2" id="rk"></div>
+      </div>
+    </section>
+
+    <section class="der">
+      <div class="grid8" id="k8"></div>
+      <div class="kpi">
+        <div class="banda">Gasto del MIDIS 2026 <small>pliego 040 · al 6 de diciembre</small></div>
+        <div class="gasto">
+          <div class="c">91,8 %</div>
+          <div class="s">Devengado <b>S/ 7 011,7 millones</b> de un PIM de <b>S/ 7 640,5 millones</b>. Diciembre es parcial (mes en curso).</div>
+          <div class="avance"><i style="width:91.8%"></i></div>
+        </div>
+      </div>
+      <div class="kpi">
+        <div class="banda celeste">Estado de los bonos <small>al 7 de diciembre · detalle en V3</small></div>
+        <div class="bonos">
+          <div class="bono"><b>ONP S/&nbsp;200</b>~689 mil pensionistas<span class="est pago">En pago · 7-dic</span></div>
+          <div class="bono"><b>Pescador S/&nbsp;1&nbsp;500</b>55 878 aptos<span class="est norma">1.ª armada · 15-dic</span></div>
+          <div class="bono"><b>P65 adicional S/&nbsp;350</b>824 351 usuarios<span class="est pago">En pago · 30-nov</span></div>
+          <div class="bono"><b>FEN S/&nbsp;200</b>DU 021-2026<span class="est norma">Padrón pendiente</span></div>
+          <div class="bono"><b>FEN S/&nbsp;500</b>Damnificados<span class="est sin">Sin norma</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+const F = Sala.fmt, D = window.D04;
+Sala.pregunta(document.getElementById('preg'), '¿A cuántos peruanos atienden los programas sociales?',
+  'Al 6 de diciembre el MIDIS devengó el <b>91,8 %</b> de sus <b>S/ 7 640 millones</b>. Atiende a <b>4,2 millones</b> de escolares, <b>784 mil</b> hogares Juntos y <b>824 mil</b> adultos mayores (cifra por validar).');
+Sala.marco({
+  titulo: 'Bonos y programas sociales', sub: 'Usuarios, gasto y cobertura de los programas del MIDIS · Perú, 2026',
+  corte: 'Usuarios oct 2026 · gasto 6 dic 2026', actualizacion: '07 dic 2026', fuente: 'InfoMIDIS · MEF · Censos 2025', frecuencia: 'Mensual (gasto: diaria)',
+  tablero: '04', vista: 1, territorio: ['Perú'], periodo: '2026', estado: 'preliminar', version: 'Final v5',
+  pie: ['Las unidades no se suman entre programas (hogares, personas, niños, escuelas).', 'Cobertura bruta = usuarios ÷ toda la población del tramo de edad (Censo 2025, población censada).', 'InfoMIDIS: cierre oct-2026 o bimestre V-2026.'],
+});
+
+const ESC = Sala.SEQ([15, 30, 45, 60], v => v + ' %');
+const u = Object.fromEntries(D.cob_u26.P65.map(r => [r.cod, r.cob]));
+Sala.mapa(document.getElementById('m1'), { nivel: 'u26', valor: c => u[c], escala: ESC });
+Sala.mapa(document.getElementById('m2'), { nivel: 'dist', valor: c => D.cob_dist.P65[c] ?? null, escala: ESC });
+Sala.leyenda(document.getElementById('ley'), ESC, 'Sin intervención o sin dato');
+
+const ord = [...D.cob_u26.P65].sort((a, b) => b.cob - a.cob);
+const tabla = (filas, titulo, ini) => `<table class="rk"><thead><tr><th>#</th><th>${titulo}</th><th class="n">Usuarios</th><th>Cobertura bruta</th></tr></thead><tbody>`
+  + filas.map((r, i) => `<tr><td>${ini + i}</td><td class="dist">${r.nombre}</td><td class="n">${F(r.usuarios)}</td><td>${Sala.barraCelda(r.cob, 70, Sala.pct(r.cob), '#1F6FB2')}</td></tr>`).join('') + '</tbody></table>';
+document.getElementById('rk').innerHTML = tabla(ord.slice(0, 6), 'Mayor cobertura', 1) + tabla(ord.slice(-6), 'Menor cobertura', 21);
+
+const K = [
+  ['Pensión 65', '824 351', 'usuarios con transferencia', 'validar'],
+  ['Juntos', '783 935', 'hogares afiliados · <b>738 887</b> abonados', ''],
+  ['Contigo', '142 771', 'personas con discapacidad severa', 'validar'],
+  ['Cuna Más', '65 065', 'niños en cuidado diurno · <b>277 381</b> familias', ''],
+  ['Alimentación escolar (PAE)', '4 162 227', 'escolares · <b>66 431</b> escuelas', ''],
+  ['FONCODES', '155 209', 'hogares en proyectos productivos', ''],
+  ['PAÍS (Tambos)', '566 365', 'usuarios únicos en el año', ''],
+  ['Complementación alimentaria', '802 940', 'en centros · <b>275 431</b> en ollas comunes', ''],
+];
+document.getElementById('k8').innerHTML = K.map(([p, c, s, v]) => `<div class="kpi"><div class="banda${v ? ' gris' : ''}">${p}${v ? '<span class="tag validar">Por validar</span>' : ''}</div><div class="cuerpo-kpi"><div class="cifra m">${c}</div><div class="sec">${s}</div></div></div>`).join('');
+</script>
+<script>window.PRES={"tablero":"04","nombre":"Programas sociales","vista":1,"archivos":["V1-resumen-social.html","V2-cobertura.html","V3-bonos.html","V4-focalizacion.html","V5-vaso-de-leche.html","V6-ejecucion.html","V7-metodologia.html"],"titulos":["Resumen social","Cobertura por programa","Bonos","Focalización","Vaso de Leche (anónima)","Ejecución presupuestal","Metodología"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

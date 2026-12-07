@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>03-Criminalidad · V3 Mapa territorial</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/peru-geo.js"></script>
+<script src="../_comun/sala.js"></script>
+<style>
+  .kfila { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .kpi .cuerpo-kpi { padding: 10px 14px; }
+  .kpi .cifra { font-size: 42px; }
+  .kpi .sec { font-size: 13.5px; }
+  .mapas .etq { font: 700 14px 'Montserrat'; color: var(--marino); }
+  table.rk.c26 td { padding: 2.5px 10px; font-size: 13.5px; line-height: 1.25; }
+  table.rk.c26 th { padding: 7px 10px; font-size: 11px; }
+  table.rk.c26 td.var2 { font-weight: 700; text-align: right; }
+  .chip.s { min-width: 0; font-size: 11.5px; padding: 1px 8px; white-space: nowrap; }
+  .sube2 { color: #B0182B; } .baja2 { color: #1E6B39; }
+  .nota-t { font: 12px/1.35 'Public Sans'; color: var(--suave); padding: 7px 12px 9px; border-top: 1px solid #E8EBF0; }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div id="preg"></div>
+    <section class="col">
+      <div class="filtros">Nivel:
+        <div class="seg"><span class="on">Departamento (26 unidades)</span><span>Provincia · calculable</span><span>Distrito · por convenio</span></div>
+        <div class="esp"></div>Indicador: <span class="sel">Tasa de homicidios por 100 mil</span>
+      </div>
+      <div class="panel" style="flex:1">
+        <div class="duo"><div class="banda">Tasa 2024 <small>oficial · CEIC · magnitud</small></div><div class="banda">Tasa 2025 <small>estimada · solo SIDPOL · magnitud</small></div></div>
+        <div class="mapas"><div id="m24"></div><div id="m25"></div></div>
+        <div class="leyenda" id="ley"></div>
+      </div>
+      <div class="kfila" id="kfila"></div>
+    </section>
+    <section class="col">
+      <div class="panel" style="flex:1">
+        <div class="banda">Ranking de las 26 unidades <small>por 100 mil · ordenado por 2025 E</small></div>
+        <table class="rk c26"><thead><tr><th>#</th><th>Unidad</th><th class="n">2023</th><th class="n">2024</th><th>2025 E</th><th class="n">Víct. 2024</th><th class="n">Δ 25/24</th><th>vs. nivel meta 8,5</th></tr></thead><tbody id="rank"></tbody></table>
+        <div class="nota-t">Mapa en un solo tono: es de magnitud. El semáforo (✓ ≤ 8,5 · ! 8,5–10,1 · ▲ 10,1–15 · ● &gt; 15) compara con la meta nacional 2028, igual que la Portada PCM. 2023–2024: oficiales (MV 2022–2024, Cuadros 2.2 y 2.3, p. 20–21). 2025: estimada con SIDPOL, sin integrar con el Registro INEI (IT CEIC 2022–2025, p. 8). Departamentos pequeños (Madre de Dios, Tumbes, Pasco, Moquegua) varían mucho entre años.</div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+Sala.marco({
+  titulo: 'Homicidios por territorio', sub: 'Tasa de víctimas de homicidio por 100 mil habitantes · 26 unidades territoriales',
+  corte: '2024 oficial · 2025 estimada', actualizacion: '07 dic 2026', fuente: 'CEIC/INEI (PNP, MP, INEI)', frecuencia: 'Anual',
+  tablero: '03', vista: 3, territorio: ['Perú', 'Todos los departamentos'], periodo: '2022–2025', estado: 'preliminar', version: 'Final v6',
+  pie: ['Población: proyecciones con el Censo 2017; con el Censo 2025 las tasas cambiarán levemente.', 'Provincia: calculable (MV 2022–2024, Cuadro 2.4). Distrito: top 30 en MV p. 29–30; serie mensual por convenio.'],
+});
+document.fonts.ready.then(() => {
+  // [nombre, 2022, 2023, 2024, 2025E, víctimas 2024]
+  const T = { '01': ['Amazonas', 6.3, 5.3, 7.0, 4.1, 30], '02': ['Áncash', 7.5, 5.5, 9.1, 7.2, 109], '03': ['Apurímac', 5.4, 3.5, 4.9, 3.8, 21], '04': ['Arequipa', 5.3, 8.4, 8.5, 9.2, 137],
+    '05': ['Ayacucho', 6.9, 6.3, 4.3, 4.0, 29], '06': ['Cajamarca', 5.8, 6.1, 4.9, 5.3, 71], '07': ['Callao', 16.0, 17.1, 20.3, 23.6, 245], '08': ['Cusco', 5.2, 5.1, 6.7, 6.9, 93],
+    '09': ['Huancavelica', 6.8, 4.4, 4.8, 5.3, 16], '10': ['Huánuco', 9.8, 7.9, 5.8, 10.5, 43], '11': ['Ica', 12.0, 13.4, 13.5, 10.8, 143], '12': ['Junín', 8.4, 10.7, 6.0, 10.1, 83],
+    '13': ['La Libertad', 12.0, 15.5, 16.1, 14.5, 344], '14': ['Lambayeque', 4.0, 6.4, 5.4, 6.4, 73], 'LM': ['Lima Metropolitana', 9.5, 9.4, 11.8, 11.4, 1219], 'LP': ['Región Lima', 14.2, 14.7, 15.8, 23.1, 160],
+    '16': ['Loreto', 3.7, 4.1, 3.4, 3.4, 36], '17': ['Madre de Dios', 26.4, 24.6, 17.8, 24.6, 35], '18': ['Moquegua', 3.5, 6.0, 8.5, 6.0, 17], '19': ['Pasco', 5.6, 20.2, 13.2, 10.8, 35],
+    '20': ['Piura', 8.4, 8.7, 8.3, 10.1, 179], '21': ['Puno', 8.5, 8.0, 11.5, 14.8, 139], '22': ['San Martín', 3.8, 6.3, 4.9, 9.8, 46], '23': ['Tacna', 6.2, 3.1, 4.8, 3.3, 19],
+    '24': ['Tumbes', 11.9, 17.1, 18.0, 20.6, 48], '25': ['Ucayali', 10.1, 8.4, 8.8, 5.1, 56] };
+  const MAG = Sala.SEQ([5, 10, 15, 20]);  // escala común de magnitud (sala.js)
+  const ESC = [{ hasta: 8.5001, color: 'verde', texto: '✓ ≤ 8,5' }, { hasta: 10.1001, color: 'amarillo', texto: '! 8,5–10,1' }, { hasta: 15.0001, color: 'naranja', texto: '▲ 10,1–15' }, { hasta: Infinity, color: 'rojo', texto: '● > 15' }];
+  Sala.mapa(document.getElementById('m24'), { nivel: 'u26', valor: c => T[c]?.[3] ?? null, escala: MAG });
+  Sala.mapa(document.getElementById('m25'), { nivel: 'u26', valor: c => T[c]?.[4] ?? null, escala: MAG });
+  Sala.leyenda(document.getElementById('ley'), MAG, false);
+  const F = Sala.fmt, filas = Object.values(T).sort((a, b) => b[4] - a[4]);
+  document.getElementById('rank').innerHTML = filas.map((r, i) => {
+    const d = r[4] - r[3], cls = d > 0.05 ? 'sube2' : d < -0.05 ? 'baja2' : '';
+    return `<tr><td>${i + 1}</td><td class="dist">${r[0]}</td><td class="n">${F(r[2], 1)}</td><td class="n">${F(r[3], 1)}</td><td>${Sala.barraCelda(r[4], 25, F(r[4], 1), '#1F6FB2')}</td><td class="n">${F(r[5])}</td><td class="var2 ${cls}">${d > 0 ? '▲ +' : d < 0 ? '▼ ' : ''}${F(d, 1)}</td><td><span class="chip s ${Sala.clase(r[4], ESC)}">${ESC.find(e => r[4] < e.hasta).texto}</span></td></tr>`;
+  }).join('');
+  // KPI calculados con la misma tabla
+  const v24 = Object.values(T).reduce((s, r) => s + r[5], 0);
+  const limaCallao = T.LM[5] + T['07'][5];
+  const sobre20 = filas.filter(r => r[4] >= 20).map(r => r[0]);
+  const bajoMeta = filas.filter(r => r[4] <= 8.5).length;
+  const suben = filas.filter(r => r[4] - r[3] > 0.05).length;
+  const K = [
+    ['banda', 'Lima Met. + Callao', Sala.fmt(100 * limaCallao / v24, 0) + '<small> %</small>', `de las víctimas 2024<br><b>${F(limaCallao)}</b> de ${F(v24)}`],
+    ['banda', 'Tasa de 20 o más', String(sobre20.length), sobre20.join(', ') + ' (2025 E)'],
+    ['banda verde', 'En el nivel meta', String(bajoMeta), 'unidades con tasa ≤ 8,5, nivel de la meta nacional (2025 E)'],
+    ['banda celeste', 'Suben en 2025', String(suben), 'de 26 unidades frente a 2024 (estimada frente a oficial)'],
+  ];
+  document.getElementById('kfila').innerHTML = K.map(k => `<div class="kpi"><div class="${k[0]}">${k[1]}</div><div class="cuerpo-kpi"><div class="cifra">${k[2]}</div><div class="sec">${k[3]}</div></div></div>`).join('');
+  Sala.pregunta(document.getElementById('preg'), '¿Dónde se concentran los homicidios?',
+    `Lima Metropolitana y Callao suman el <b>${F(100 * limaCallao / v24, 0)} %</b> de las víctimas de 2024. Las tasas más altas (2025, estimadas) están en <b>${sobre20.join(', ')}</b>, con 20 o más por 100&nbsp;mil.`);
+});
+</script>
+<script>window.PRES={"tablero":"03","nombre":"Criminalidad","vista":3,"archivos":["V1-resumen-metas.html","V2-homicidios-conciliados.html","V3-mapa-territorial.html","V4-extorsion-cifra-oculta.html","V5-otros-delitos.html","V6-confianza-metodo.html"],"titulos":["Resumen de seguridad","Homicidios conciliados","Mapa territorial","Extorsión y cifra oculta","Otros delitos","Confianza y método"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

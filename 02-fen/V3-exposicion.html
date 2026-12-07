@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>02-FEN · V3 Exposición</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/peru-geo.js"></script>
+<script src="../_comun/sala.js"></script>
+<script src="datos-fen.js"></script>
+<style>
+  .col { gap: 10px; }
+  .tabla { flex: none; }
+  table.rk td { padding: 5px 12px; }
+  .der { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr auto; gap: 10px; min-height: 0; }
+  .der .ancho { grid-column: 1 / -1; }
+  .kpi .cuerpo-kpi { padding: 10px 16px; }
+  .kpi.principal .cifra { font-size: 64px; }
+  .kpi.principal .sec { font-size: 16px; }
+  .fte { font: 600 12.5px 'Public Sans'; color: #5B6675; padding: 0 16px 8px; }
+  #dep { height: 100%; grid-auto-rows: 1fr; align-items: center; }
+  #dep .f { grid-template-columns: 130px 1fr 96px 74px; font-size: 16px; }
+  #dep .t { height: 18px; }
+  #dep .p { text-align: right; color: var(--suave); font-weight: 600; }
+  .niveles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 10px 16px; }
+  .niveles div { border-radius: 4px; padding: 8px 10px; border: 1px solid var(--linea); }
+  .niveles b { display: block; font: 800 26px 'Montserrat'; color: var(--marino); }
+  .niveles span { font: 600 13px 'Public Sans'; color: var(--suave); }
+  .vul { padding: 10px 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .vul1 { padding: 10px 16px; font: 600 15px/1.4 'Public Sans'; color: #3D4652; }
+  .vul div { border: 1px dashed #9AA4B2; border-radius: 4px; padding: 8px 10px; background: repeating-linear-gradient(135deg, #F4F6F9 0 8px, #ECEFF3 8px 16px); }
+  .vul b { display: block; font: 800 22px 'Montserrat'; color: #5B6675; }
+  .vul span { font: 600 13px/1.3 'Public Sans'; color: #3D4652; }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div id="preg"></div>
+    <section class="col">
+      <div class="filtros">
+        Peligro:
+        <div class="seg"><span class="on">Inundación</span><span>Movimientos en masa</span></div>
+        <div class="esp"></div>
+        Escenario: <span class="sel">CENEPRED · lluvias dic 2026 – feb 2027</span>
+      </div>
+      <div class="panel" style="flex:1">
+        <div class="duo"><div class="banda">Población en zona inundable <small>riesgo alto y muy alto · 26 unidades</small></div><div class="banda">Nivel de riesgo por distrito <small>1 893 distritos</small></div></div>
+        <div class="mapas"><div id="mReg"></div><div id="mDist"></div></div>
+        <div class="duo" style="border-top:1px solid var(--linea)"><div class="leyenda" id="lReg" style="border:0"></div><div class="leyenda" id="lDist" style="border:0;border-left:1px solid var(--linea)"></div></div>
+      </div>
+      <div class="panel tabla">
+        <div class="banda">Distritos con más población en zona inundable <small>riesgo muy alto</small></div>
+        <table class="rk">
+          <thead><tr><th>Región</th><th>Provincia</th><th>Distrito</th><th>Población en zona inundable</th><th class="n">Viviendas</th><th class="n">EE. SS.</th><th class="n">II. EE.</th></tr></thead>
+          <tbody id="rank"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="der">
+      <div class="kpi principal ancho"><div class="banda">Población en zona inundable · distritos de riesgo muy alto</div>
+        <div class="cuerpo-kpi"><div class="cifra" id="kPob"></div><div class="sec">personas en <b id="kDist"></b> distritos · <b id="kViv"></b> viviendas<br>Con riesgo alto: <b id="kPobA"></b> personas</div></div>
+        <div class="fte">CENEPRED, escenario dic-2026 a feb-2027, doc. 23732 · población Censo 2025</div></div>
+      <div class="kpi"><div class="banda">Servicios críticos expuestos</div>
+        <div class="cuerpo-kpi"><div><div class="cifra m" id="kEess"></div><div class="sec">establecimientos de salud</div></div><div><div class="cifra m" id="kIiee"></div><div class="sec">locales educativos</div></div></div>
+        <div class="fte">en zona inundable · riesgo muy alto</div></div>
+      <div class="kpi"><div class="banda">Movimientos en masa</div>
+        <div class="cuerpo-kpi"><div class="cifra m" id="kMm"></div><div class="sec">personas en zona susceptible · <b id="kMmD"></b> distritos de riesgo muy alto</div></div>
+        <div class="fte">huaicos y deslizamientos · mismo escenario</div></div>
+      <div class="kpi ancho"><div class="banda">Por departamento <small>población en zona inundable · riesgo muy alto</small></div>
+        <div class="cuerpo-kpi"><div class="barras" id="dep"></div></div></div>
+      <div class="kpi ancho"><div class="banda gris">Grupos vulnerables expuestos</div>
+        <div class="vul1"><span class="tag previsto">Previsto</span> Menores de 5 años, personas de 65 y más y personas con discapacidad en zona inundable: el INEI calculará la cifra por manzana.</div>
+        <div class="fte">Cálculo por manzana: sistema FEN del INEI (pedido a OTIN/DNCE) o manzanas SIGRID (token CENEPRED)</div></div>
+    </section>
+  </main>
+</div>
+<script>
+const D = window.DATOS_FEN, { fmt, pct } = Sala;
+const tit = s => s.toLowerCase().replace(/(^|\s|-)(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/ (De|Del|La|Las|Los|Y)\b/g, w => w.toLowerCase());
+const RI = [ { hasta: 1, color: 'verde', texto: 'Bajo · 1 011' }, { hasta: 2, color: 'amarillo', texto: 'Medio · 440' }, { hasta: 3, color: 'naranja', texto: 'Alto · 289' }, { hasta: Infinity, color: 'rojo', texto: 'Muy alto · 153' } ];
+const SEQ = [ { hasta: 50000, color: 's1', texto: '< 50 mil' }, { hasta: 200000, color: 's2', texto: '50–200 mil' }, { hasta: 500000, color: 's3', texto: '200–500 mil' }, { hasta: 1000000, color: 's4', texto: '0,5–1 mill.' }, { hasta: Infinity, color: 's5', texto: '1 mill. o más' } ];
+
+const u = {}, dep = {};
+for (const [ub, v] of Object.entries(D.dist)) {
+  const k = Sala.unidadDe(ub);
+  if (v[0] >= 2) u[k] = (u[k] ?? 0) + v[1];
+  if (v[0] === 3) { const n = D.nombres[ub][2]; dep[n] = (dep[n] ?? 0) + v[1]; }
+}
+Sala.mapa(document.getElementById('mReg'), { nivel: 'u26', valor: k => u[k] ?? 0, escala: SEQ });
+Sala.mapa(document.getElementById('mDist'), { nivel: 'dist', valor: x => D.dist[x] ? D.dist[x][0] : null, escala: RI });
+Sala.leyenda(document.getElementById('lReg'), SEQ, null);
+Sala.leyenda(document.getElementById('lDist'), RI);
+
+const mu = Object.entries(D.dist).filter(([, v]) => v[0] === 3);
+const alto = Object.entries(D.dist).filter(([, v]) => v[0] === 2);
+const sum = (a, i) => a.reduce((s, [, v]) => s + v[i], 0);
+document.getElementById('kPob').textContent = fmt(sum(mu, 1));
+document.getElementById('kDist').textContent = fmt(mu.length);
+document.getElementById('kViv').textContent = fmt(sum(mu, 2));
+document.getElementById('kPobA').textContent = fmt(sum(alto, 1));
+document.getElementById('kEess').textContent = fmt(sum(mu, 7));
+document.getElementById('kIiee').textContent = fmt(sum(mu, 8));
+const mm = Object.values(D.dist).filter(v => v[3] === 3);
+document.getElementById('kMm').textContent = fmt(mm.reduce((s, v) => s + v[4], 0));
+document.getElementById('kMmD').textContent = fmt(mm.length);
+
+const topD = mu.sort((a, b) => b[1][1] - a[1][1]).slice(0, 6), mx = topD[0][1][1];
+document.getElementById('rank').innerHTML = topD.map(([ub, v]) => {
+  const [d, p, de] = D.nombres[ub];
+  return `<tr><td>${tit(de)}</td><td>${tit(p)}</td><td class="dist">${tit(d)}</td><td style="width:32%">${Sala.barraCelda(v[1], mx, fmt(v[1]), '#0590D3')}</td><td class="n">${fmt(v[2])}</td><td class="n">${fmt(v[7])}</td><td class="n">${fmt(v[8])}</td></tr>`;
+}).join('');
+
+const total = sum(mu, 1), deps = Object.entries(dep).sort((a, b) => b[1] - a[1]).slice(0, 7), mxd = deps[0][1];
+document.getElementById('dep').innerHTML = deps.map(([n, v]) =>
+  `<div class="f"><span>${tit(n)}</span><div class="t"><i style="width:${100 * v / mxd}%"></i></div><span class="v">${fmt(v)}</span><span class="p">${pct(100 * v / total, 0)}</span></div>`).join('');
+
+const pl = (dep['PIURA'] ?? 0) + (dep['LAMBAYEQUE'] ?? 0);
+Sala.pregunta(document.getElementById('preg'), '¿Quién vive en zonas de riesgo?',
+  `<b>${fmt(total)} personas</b> viven en zona inundable dentro de los <b>${mu.length} distritos de riesgo muy alto</b>; Piura y Lambayeque concentran <b>${fmt(pl / 1e6, 1)} millones</b>, y en esa zona hay <b>${fmt(sum(mu, 7))}</b> establecimientos de salud.`);
+
+Sala.marco({
+  titulo: 'Exposición al Fenómeno El Niño', sub: 'Población, viviendas y servicios en zonas susceptibles a inundación y movimientos en masa',
+  corte: 'Escenario dic 2026 – feb 2027', actualizacion: '07 dic 2026', fuente: 'CENEPRED (doc. 23732) · INEI Censo 2025', frecuencia: 'Por escenario (trimestral)',
+  tablero: '02', vista: 3, pestanas: ['Situación del día', 'Amenaza a 72 h', 'Exposición', 'Emergencias, vías y salud', 'Bonos', 'Presupuesto y obras', 'Sequía sur', 'Metodología'],
+  territorio: ['Perú', 'Todos los departamentos'], periodo: 'Dic 2026 – feb 2027', estado: 'real', version: 'Final v3 · 7-dic-2026',
+  pie: ['Zona susceptible según el escenario CENEPRED; no es la "zona de potencial afectación" del sistema FEN del INEI (sin URL pública).',
+        'Límites referenciales (no oficiales).'],
+});
+</script>
+<script>window.PRES={"tablero":"02","nombre":"Fenómeno El Niño","vista":3,"archivos":["V1-situacion-del-dia.html","V2-amenaza-72h.html","V3-exposicion.html","V4-emergencias.html","V5-bonos.html","V6-presupuesto-obras.html","V7-sequia-sur.html","V8-metodologia.html"],"titulos":["Situación del día","Amenaza a 72 h","Exposición","Emergencias, vías y salud","Bonos","Presupuesto y obras","Sequía sur","Metodología"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

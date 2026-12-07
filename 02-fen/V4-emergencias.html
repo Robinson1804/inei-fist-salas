@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>02-FEN · V4 Emergencias, vías y salud</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/peru-geo.js"></script>
+<script src="../_comun/sala.js"></script>
+<script src="datos-v4.js"></script>
+<style>
+  .col { gap: 10px; }
+  .arriba { flex: 1; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 10px; min-height: 0; }
+  .arriba .panel { min-height: 0; }
+  .mapa1 { flex: 1; display: flex; align-items: center; justify-content: center; padding: 8px; min-height: 0; }
+  .mapa1 svg { height: 100%; max-width: 100%; }
+  #serie { flex: 1; padding: 12px 0 0; min-height: 0; }
+  .tabla { flex: none; }
+  table.rk td, table.rk th { padding: 7px 10px; }
+  .conv td { color: #5B6675; }
+  .rayado { background: repeating-linear-gradient(135deg, #F4F6F9 0 8px, #E6EAF0 8px 16px) !important; }
+  .der { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto 1fr; gap: 10px; min-height: 0; }
+  #deps { height: 100%; grid-auto-rows: 1fr; align-items: center; }
+  #deps .f { grid-template-columns: 150px 1fr 60px; font-size: 15px; }
+  .der .ancho { grid-column: 1 / -1; }
+  .kpi .cuerpo-kpi { padding: 10px 16px; }
+  .kpi .cifra { font-size: 46px; }
+  .fte { font: 600 12.5px 'Public Sans'; color: #5B6675; padding: 0 16px 8px; }
+  .vias { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 16px 10px; }
+  .vias div { border: 1px solid var(--linea); border-radius: 4px; padding: 6px 10px; border-left-width: 5px; }
+  .vias b { display: block; font: 800 24px 'Montserrat'; color: var(--marino); }
+  .vias span { font: 600 13px 'Public Sans'; color: var(--suave); }
+  .vacia { margin: 12px 16px; border: 1px dashed #9AA4B2; border-radius: 4px; padding: 14px; text-align: center; font: 700 15px/1.4 'Public Sans'; color: #3D4652;
+    background: repeating-linear-gradient(135deg, #F4F6F9 0 8px, #E6EAF0 8px 16px); }
+  .vacia small { display: block; font: 500 13px 'Public Sans'; color: #5B6675; }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div id="preg"></div>
+    <section class="col">
+      <div class="arriba">
+        <div class="panel"><div class="banda">Emergencias por lluvias <small>nov – dic · 26 unidades</small></div>
+          <div class="mapa1" id="mapa"></div><div class="leyenda" id="ley"></div></div>
+        <div class="panel"><div class="banda">Emergencias por lluvias, por semana <small>mar – dic 2026 · SINPAD</small></div>
+          <div id="serie"></div></div>
+      </div>
+      <div class="panel tabla">
+        <div class="banda">Daños por departamento, estilo COEN <span class="tag previsto" style="background:#fff">Requiere convenio INDECI</span></div>
+        <table class="rk">
+          <thead><tr><th>Departamento</th><th class="n">Afectados</th><th class="n">Damnificados</th><th class="n">Fallecidos</th><th class="n">Viv. inhabit.</th><th class="n">Viv. destruidas</th><th class="n">EE. SS.</th><th>Fuente</th></tr></thead>
+          <tbody>
+            <tr><td class="dist">Piura</td><td class="n">—</td><td class="n"><b>947</b></td><td class="n">—</td><td class="n"><b>539</b></td><td class="n"><b>16</b></td><td class="n"><b>28</b></td><td><span class="tag prelim">Preliminar</span> Comando FEN</td></tr>
+            <tr class="conv"><td class="dist">Cajamarca</td><td class="n rayado">—</td><td class="n rayado">—</td><td class="n rayado">—</td><td class="n rayado">—</td><td class="n rayado">—</td><td class="n rayado">—</td><td>Por convenio</td></tr>
+            <tr class="conv"><td class="dist">Áncash</td><td class="n rayado">—</td><td class="n rayado">—</td><td class="n rayado">—</td><td class="n rayado">—</td><td class="n rayado">—</td><td class="n rayado">—</td><td>Por convenio</td></tr>
+            <tr class="conv"><td class="dist">Junín</td><td class="n rayado">—</td><td class="n rayado">—</td><td class="n rayado">—</td><td class="n rayado">—</td><td class="n rayado">—</td><td class="n rayado">—</td><td>Por convenio</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="der">
+      <div class="kpi"><div class="banda">Emergencias por lluvias intensas</div>
+        <div class="cuerpo-kpi"><div class="cifra" id="kTot"></div><div class="sec">desde el 1 de marzo · de <b>16 968</b> de todo tipo</div></div>
+        <div class="fte">INDECI · SINPAD (API pública) · 06 dic</div></div>
+      <div class="kpi"><div class="banda">Última semana (30 nov – 06 dic)</div>
+        <div class="cuerpo-kpi"><div class="cifra" id="kSem"></div><div class="sec"><span class="var" id="kVar" style="background:#E3EEF8;color:#143F6B"></span><br>frente a la semana anterior</div></div>
+        <div class="fte"><b id="kAct"></b> emergencias por lluvias siguen activas</div></div>
+      <div class="kpi ancho"><div class="banda">Red vial nacional con emergencia <small>Provías · 07 dic</small></div>
+        <div class="cuerpo-kpi"><div class="cifra">277</div><div class="sec">tramos con emergencia vigente</div></div>
+        <div class="vias"><div style="border-left-color:#D7263D"><b>5</b><span>Interrumpidos</span></div><div style="border-left-color:#F28C28"><b>252</b><span>Restringidos</span></div><div style="border-left-color:#BDBDBD"><b>20</b><span>Por confirmar</span></div></div></div>
+      <div class="kpi"><div class="banda celeste">Dengue 2026</div>
+        <div class="cuerpo-kpi"><div class="cifra m">143 114</div><div class="sec">casos · <b>176</b> fallecidos</div></div>
+        <div class="fte">CDC-MINSA · sala situacional · 04 dic</div></div>
+      <div class="kpi"><div class="banda gris">Damnificados (nacional)</div>
+        <div class="vacia">Sin dato abierto<small>SINPAD publica la lista de emergencias, no los daños. Se pide réplica diaria a INDECI.</small></div></div>
+      <div class="kpi ancho"><div class="banda">Emergencias por lluvias desde noviembre <small>por departamento · SINPAD</small></div>
+        <div class="cuerpo-kpi"><div class="barras" id="deps"></div></div></div>
+    </section>
+  </main>
+</div>
+<script>
+const V = window.DATOS_V4, { fmt, pct } = Sala;
+const SEQ = [ { hasta: 1, color: 's1', texto: '0' }, { hasta: 20, color: 's2', texto: '1–19' }, { hasta: 50, color: 's3', texto: '20–49' }, { hasta: 100, color: 's4', texto: '50–99' }, { hasta: Infinity, color: 's5', texto: '100 o más' } ];
+Sala.mapa(document.getElementById('mapa'), { nivel: 'u26', valor: k => V.novdic[k] ?? 0, escala: SEQ });
+Sala.leyenda(document.getElementById('ley'), SEQ, null);
+const s = V.semanas, n = s.length;
+const MES = ['mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct', 'nov', 'dic'];
+const et = s.map((_, i) => { const d = new Date(2026, 2, 2 + 7 * i); return (d.getDate() <= 7) ? MES[d.getMonth() - 2] : ''; });
+
+const NOM = { '20': 'Piura', '06': 'Cajamarca', '02': 'Áncash', '12': 'Junín', '01': 'Amazonas', '08': 'Cusco', '13': 'La Libertad', '09': 'Huancavelica', '14': 'Lambayeque', '10': 'Huánuco', '05': 'Ayacucho', '03': 'Apurímac', '24': 'Tumbes', '21': 'Puno', '04': 'Arequipa', '11': 'Ica', '19': 'Pasco', '16': 'Loreto', '22': 'San Martín', 'LM': 'Lima Metropolitana', 'LP': 'Lima Provincias', '07': 'Callao', '15': 'Lima', '17': 'Madre de Dios', '18': 'Moquegua', '23': 'Tacna', '25': 'Ucayali' };
+const dd = Object.entries(V.novdic).filter(([k]) => k !== 'null').sort((a, b) => b[1] - a[1]).slice(0, 7), mxd = dd[0][1];
+document.getElementById('deps').innerHTML = dd.map(([k, v]) => `<div class="f"><span>${NOM[k] ?? k}</span><div class="t"><i style="width:${100 * v / mxd}%"></i></div><span class="v">${fmt(v)}</span></div>`).join('');
+document.getElementById('kTot').textContent = fmt(V.total);
+document.getElementById('kSem').textContent = fmt(s[n - 1]);
+document.getElementById('kVar').textContent = '+' + pct(100 * (s[n - 1] / s[n - 2] - 1), 0);
+document.getElementById('kAct').textContent = fmt(V.activasTotal);
+Sala.pregunta(document.getElementById('preg'), '¿Qué pasó y a quién?',
+  `Las emergencias por lluvias vuelven a subir: <b>${fmt(s[n - 1])} en la última semana</b> (+${pct(100 * (s[n - 1] / s[n - 2] - 1), 0)}), la mayor desde mediados de abril; <b>Piura</b> lidera desde noviembre. Hay <b>5 tramos viales interrumpidos</b>. Los daños consolidados <b>requieren convenio con INDECI</b>.`);
+Sala.marco({
+  titulo: 'Emergencias, vías y salud', sub: 'Emergencias registradas en SINPAD, red vial nacional y dengue',
+  corte: '06 dic 2026', actualizacion: '07 dic 2026', fuente: 'INDECI SINPAD · Provías · CDC-MINSA', frecuencia: 'Diaria',
+  tablero: '02', vista: 4, pestanas: ['Situación del día', 'Amenaza a 72 h', 'Exposición', 'Emergencias, vías y salud', 'Bonos', 'Presupuesto y obras', 'Sequía sur', 'Metodología'],
+  territorio: ['Perú', 'Todos los departamentos'], periodo: 'Mar – dic 2026', estado: 'preliminar', version: 'Final v3 · 7-dic-2026',
+  pie: ['Emergencias: tipo de peligro "lluvias intensas" (SINPAD 693); no incluye huaicos ni inundaciones registrados aparte.', 'La capa SINPAD con daños está detenida desde el 12 may 2026.', 'Límites referenciales.'],
+});
+const elS = document.getElementById('serie'); Sala.serie(elS, { etiquetas: et, series: [{ nombre: 'Emergencias por lluvias intensas (semana)', color: '#143F6B', datos: s }], dec: 0, redondo: true, alto: elS.clientHeight - 58 });
+</script>
+<script>window.PRES={"tablero":"02","nombre":"Fenómeno El Niño","vista":4,"archivos":["V1-situacion-del-dia.html","V2-amenaza-72h.html","V3-exposicion.html","V4-emergencias.html","V5-bonos.html","V6-presupuesto-obras.html","V7-sequia-sur.html","V8-metodologia.html"],"titulos":["Situación del día","Amenaza a 72 h","Exposición","Emergencias, vías y salud","Bonos","Presupuesto y obras","Sequía sur","Metodología"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>02-FEN · V6 Presupuesto y obras</title>
+<link rel="stylesheet" href="../_comun/sala.css">
+<script src="../_comun/peru-geo.js"></script>
+<script src="../_comun/sala.js"></script>
+<script src="datos-v6.js"></script>
+<style>
+  .col { gap: 10px; }
+  .arriba { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-height: 0; }
+  .mapa1 { flex: 1; display: flex; align-items: center; justify-content: center; padding: 8px; min-height: 0; }
+  .mapa1 svg { height: 100%; max-width: 100%; }
+  .tabla { flex: none; }
+  table.rk td, table.rk th { padding: 6px 10px; }
+  .clases { padding: 10px 16px; display: grid; gap: 8px; }
+  .clases .f { grid-template-columns: 150px 1fr 56px; font-size: 15px; }
+  .ejec { padding: 12px 16px; display: grid; gap: 12px; flex: 1; align-content: space-evenly; }
+  .ejec .fila { display: grid; grid-template-columns: 290px 1fr 70px; align-items: center; gap: 10px; font: 600 14px/1.25 'Public Sans'; }
+  .ejec .fila small { display: block; font: 500 12.5px 'Public Sans'; color: var(--suave); }
+  .ejec .tr { height: 22px; background: #EEF1F5; border-radius: 2px; overflow: hidden; }
+  .ejec .tr i { display: block; height: 100%; background: var(--marino); }
+  .ejec .p { font: 800 18px 'Montserrat'; color: var(--marino); text-align: right; }
+  .der { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; gap: 10px; min-height: 0; }
+  .der .ancho { grid-column: 1 / -1; }
+  .kpi .cuerpo-kpi { padding: 10px 16px; }
+  .kpi .cifra { font-size: 40px; }
+  .fte { font: 600 12.5px 'Public Sans'; color: #5B6675; padding: 0 16px 8px; }
+  table.cum { width: 100%; border-collapse: collapse; font: 14px 'Public Sans'; }
+  table.cum th { background: #F4F6F9; font: 700 12px 'Montserrat'; text-transform: uppercase; color: var(--marino); padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--linea); }
+  table.cum td { padding: 13px 10px; border-bottom: 1px solid #EEF1F5; }
+  table.cum td.c, table.cum th.c { text-align: center; }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <main class="cuerpo con-pregunta">
+    <div id="preg"></div>
+    <section class="col">
+      <div class="arriba">
+        <div class="panel"><div class="banda">Ejecución por distrito <small>893 priorizados</small></div>
+          <div class="mapa1" id="mapa"></div><div class="leyenda" id="ley"></div></div>
+        <div class="panel"><div class="banda">¿Cuánto se ha gastado? <small>devengado / presupuesto</small></div>
+          <div class="ejec" id="ejec"></div>
+          <div class="banda gris" style="margin-top:auto">Distritos por estado de ejecución <small>GeoPerú · 07 dic</small></div>
+          <div class="clases"><div class="barras" id="clases"></div></div></div>
+      </div>
+      <div class="panel tabla">
+        <div class="banda">Distritos sin ejecución con mayor presupuesto FEN <small>gobiernos locales · actividades de emergencia</small></div>
+        <table class="rk">
+          <thead><tr><th>Región</th><th>Distrito</th><th>Presupuesto (PIM)</th><th class="n">Devengado</th><th class="n">Emergencias por lluvias activas</th></tr></thead>
+          <tbody id="rank"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="der">
+      <div class="kpi"><div class="banda">Marco FEN 2026</div>
+        <div class="cuerpo-kpi"><div class="cifra m">S/&nbsp;2&nbsp;865<small> mill.</small></div><div class="sec"><b>29,8 %</b> devengado (S/&nbsp;852,4&nbsp;mill.)</div></div>
+        <div class="fte">MEF · BI Emergencia FEN · 05 dic</div></div>
+      <div class="kpi"><div class="banda celeste">Obras de ANIN (FEN) <span class="tag previsto" style="background:#fff">En observación</span></div>
+        <div class="cuerpo-kpi"><div class="cifra m" id="kAnin"></div><div class="sec"><b id="kAninP"></b> proyectos en <b id="kAninD"></b> departamentos</div></div>
+        <div class="fte">Avance según GeoPerú. En Consulta Amigable ANIN figura con solo S/&nbsp;191 mill. de presupuesto; se pidió al MEF cuál es la cifra válida.</div></div>
+      <div class="kpi"><div class="banda">Obras paralizadas</div>
+        <div class="cuerpo-kpi"><div class="cifra m">1 529</div><div class="sec">en INFObras (06 dic) · <b>1 508</b> en puntos críticos según la Contraloría (11 nov)</div></div>
+        <div class="fte">Lista de la Contraloría: por pedir (Ley 27806)</div></div>
+      <div class="kpi"><div class="banda">IOARR de emergencia</div>
+        <div class="cuerpo-kpi"><div class="cifra m">3 288</div><div class="sec">inversiones · <b>S/&nbsp;222,8</b> de S/&nbsp;664,7&nbsp;mill. devengados (33,5 %)</div></div>
+        <div class="fte">Invierte.pe · 04 dic</div></div>
+      <div class="kpi ancho"><div class="banda gris">Puntos críticos: listas oficiales y avance <span class="tag previsto" style="background:#fff">Brecha</span></div>
+        <table class="cum">
+          <thead><tr><th>Norma</th><th>Responsable</th><th class="c">Puntos</th><th class="c">Lista abierta</th><th class="c">Avance físico publicado</th></tr></thead>
+          <tbody>
+            <tr><td>DS 180-2026-EF</td><td>MVCS</td><td class="c"><b>55</b></td><td class="c"><span class="si">✓</span></td><td class="c"><span class="no">✗</span></td></tr>
+            <tr><td>DS 164-2026-EF</td><td>MIDAGRI</td><td class="c"><b>383</b></td><td class="c"><span class="si">✓</span></td><td class="c"><span class="no">✗</span></td></tr>
+            <tr><td>DU 008-2026</td><td>ANA</td><td class="c"><b>70</b></td><td class="c"><span class="si">✓</span></td><td class="c"><span class="no">✗</span></td></tr>
+            <tr><td>Capa PC_DU_2026</td><td>ANA</td><td class="c"><b>107</b></td><td class="c"><span class="si">✓</span></td><td class="c"><span class="no">✗</span></td></tr>
+          </tbody>
+        </table>
+        <div class="fte" style="padding-top:8px">Se propone que la PCM pida a cada sector un reporte semanal de avance físico por punto.</div></div>
+    </section>
+  </main>
+</div>
+<script>
+const V = window.DATOS_V6, { fmt, pct } = Sala;
+const tit = s => s.toLowerCase().replace(/(^|\s|-)(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/ (De|Del|La|Las|Los|Y)\b/g, w => w.toLowerCase()).replace(/\bMartin\b/g, 'Martín').replace(/\bJose\b/g, 'José').replace(/\bTupac\b/g, 'Túpac');
+const COD = { adecuado: 5, alto: 4, medio: 3, bajo: 2, sin_ejecucion: 1, sin_programacion: 0 };
+const ES = [ { hasta: 0, color: 's1', texto: 'No priorizado' }, { hasta: 1, color: 'gris', texto: 'Sin programación' }, { hasta: 2, color: 'rojo', texto: 'Sin ejecución' }, { hasta: 3, color: 'naranja', texto: 'Bajo' }, { hasta: 4, color: 'amarillo', texto: 'Medio' }, { hasta: 5, color: 'verde', texto: 'Alto' }, { hasta: Infinity, color: 'azul', texto: 'Adecuado' } ];
+Sala.mapa(document.getElementById('mapa'), { nivel: 'dist', valor: u => V.estado[u] !== undefined ? COD[V.estado[u]] : -1, escala: ES });
+Sala.leyenda(document.getElementById('ley'), ES, null);
+const C = [['adecuado', 'Adecuado', '#2F80ED'], ['alto', 'Alto', '#3BA55C'], ['medio', 'Medio', '#F2C230'], ['bajo', 'Bajo', '#F28C28'], ['sin_ejecucion', 'Sin ejecución', '#D7263D'], ['sin_programacion', 'Sin programación', '#BDBDBD']];
+document.getElementById('clases').innerHTML = C.map(([k, t, c]) => `<div class="f"><span>${t}</span><div class="t"><i style="width:${100 * V.por_clase[k] / 309}%;background:${c}"></i></div><span class="v">${fmt(V.por_clase[k])}</span></div>`).join('');
+const r = V.resumen;
+const E = [['Marco FEN (todos los dispositivos)', 'MEF · BI · 05 dic', 29.8], ['PP 0068 gestión de riesgos', 'Consulta Amigable · PIM S/&nbsp;5 243,5 mill.', 54.4], ['Actividad 5006144 (emergencias)', 'PIM S/&nbsp;2 293,5 mill.', 42.6], ['Distritos priorizados (gob. locales)', `GeoPerú · PIM S/&nbsp;${fmt(r.pim / 1e6, 1)} mill.`, r.avance]];
+document.getElementById('ejec').innerHTML = E.map(([t, s, p]) => `<div class="fila"><span>${t}<small>${s}</small></span><div class="tr"><i style="width:${p}%"></i></div><span class="p">${fmt(p, 1)} %</span></div>`).join('');
+document.getElementById('rank').innerHTML = V.sinej.map(([u, d, dep, pim, dev, em]) =>
+  `<tr><td>${tit(dep)}</td><td class="dist">${tit(d)}</td><td style="width:34%">${Sala.barraCelda(pim, V.sinej[0][3], 'S/ ' + fmt(pim / 1e6, 2) + ' mill.', '#9CC8EA')}</td><td class="n">S/&nbsp;0</td><td class="n">${em ? `<b style="color:#143F6B">${em}</b>` : '0'}</td></tr>`).join('');
+const a = V.anin;
+document.getElementById('kAnin').innerHTML = pct(100 * a.dev / a.pim);
+document.getElementById('kAninP').textContent = fmt(a.proy);
+document.getElementById('kAninD').textContent = fmt(a.deps);
+Sala.pregunta(document.getElementById('preg'), '¿Cuánto se ha gastado y en qué?',
+  `Del marco FEN de S/&nbsp;2 865 millones se ha devengado el <b>29,8 %</b>; <b>${V.por_clase.sin_ejecucion} distritos priorizados no ejecutan</b> y <b>${V.por_clase.sin_programacion} no programaron</b>. Cristo Nos Valga (Piura) tiene <b>10 emergencias activas y S/&nbsp;0 gastado</b>. Ningún sector publica el avance físico de los puntos críticos.`);
+Sala.marco({
+  titulo: 'Presupuesto y obras FEN', sub: 'Ejecución del gasto, distritos priorizados, obras y puntos críticos',
+  corte: '05 dic 2026', actualizacion: '07 dic 2026', fuente: 'MEF · GeoPerú · INFObras', frecuencia: 'Diaria (SIAF)',
+  tablero: '02', vista: 6, pestanas: ['Situación del día', 'Amenaza a 72 h', 'Exposición', 'Emergencias, vías y salud', 'Bonos', 'Presupuesto y obras', 'Sequía sur', 'Metodología'],
+  territorio: ['Perú', 'Todos los departamentos'], periodo: '2026', estado: 'real', version: 'Final v3 · 7-dic-2026',
+  pie: ['Estado de ejecución según la clasificación de GeoPerú PP 0068 (DS 097 y 124-2026-PCM).', 'La cabecera del BI del MEF dice "12 jun 2026"; el dato es del 05 dic.', 'Límites referenciales.'],
+});
+</script>
+<script>window.PRES={"tablero":"02","nombre":"Fenómeno El Niño","vista":6,"archivos":["V1-situacion-del-dia.html","V2-amenaza-72h.html","V3-exposicion.html","V4-emergencias.html","V5-bonos.html","V6-presupuesto-obras.html","V7-sequia-sur.html","V8-metodologia.html"],"titulos":["Situación del día","Amenaza a 72 h","Exposición","Emergencias, vías y salud","Bonos","Presupuesto y obras","Sequía sur","Metodología"]};</script>
+<script src="../_comun/presentacion-nav.js"></script>
+</body>
+</html>
