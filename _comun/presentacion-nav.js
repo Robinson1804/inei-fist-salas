@@ -17,9 +17,6 @@
       font: 700 14px 'Public Sans', sans-serif; color: #fff; background: #143F6B; border: 0; border-radius: 4px; text-decoration: none; white-space: nowrap; }
     .pres-menu:hover, .pestanas a.pres-menu:hover { background: #0590D3; color: #fff; }
     .pres-menu svg { width: 16px; height: 16px; }
-    .cab .marca .pres-aviso { margin-left: 16px; }
-    .pres-aviso { align-self: center; margin-right: 12px; padding: 4px 10px; font: 700 12px 'Public Sans', sans-serif; color: #5C4A00;
-      background: #FFF6DB; border: 1px solid #E9D48A; border-radius: 4px; white-space: nowrap; }
     html.pres-ajuste, html.pres-ajuste body { width: 100vw; height: 100vh; overflow: hidden; background: #DDE3EA; }
     html.pres-ajuste .lamina { position: absolute; top: 0; left: 0; transform-origin: 0 0; box-shadow: 0 2px 16px rgba(0,0,0,.18); }
     .pres-barra { position: sticky; top: 0; z-index: 10; display: flex; gap: 6px; align-items: center; padding: 8px 10px;
@@ -32,7 +29,6 @@
   const icono = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>';
   const menu = () => Object.assign(document.createElement('a'), { className: 'pres-menu', href: MENU, innerHTML: icono + 'Menú', title: 'Volver al menú principal (Esc)' });
 
-  const aviso = () => Object.assign(document.createElement('span'), { className: 'pres-aviso', textContent: 'Maqueta · no oficial', title: 'Prototipo de diseño en revisión; no es una publicación oficial del INEI' });
   const nav = document.querySelector('.pestanas');
   if (nav) {
     nav.querySelectorAll('a').forEach((a, i) => {
@@ -41,12 +37,10 @@
       if (i + 1 === P.vista) a.setAttribute('aria-current', 'page');
     });
     nav.prepend(menu());
-    const marca = document.querySelector('.cab .marca');
-    if (marca) marca.append(aviso()); else nav.prepend(aviso());
   } else {
     // Vistas sin pestañas (versión celular): barra propia arriba
     const barra = document.createElement('nav'); barra.className = 'pres-barra';
-    barra.append(menu(), aviso());
+    barra.append(menu());
     P.titulos.forEach((t, i) => {
       const a = Object.assign(document.createElement('a'), { className: 'v' + (i + 1 === P.vista ? ' on' : ''), href: P.archivos[i], textContent: 'V' + (i + 1), title: t });
       barra.append(a);
